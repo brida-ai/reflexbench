@@ -61,7 +61,7 @@ python3 tools/check_claims.py .
 python3 tools/check_public_release.py .
 ```
 
-For the three Brida-authored v1 corpus lanes, see the [offline receipt review guide](docs/RECEIPT_REVIEW_V1.md). It separates receipt consistency, formal gate passage, and independent inference reproduction. The primary 111-case public-hard lane is separate.
+For the three Brida-authored v1 corpus lanes, see the [offline receipt review guide](docs/RECEIPT_REVIEW_V1.md). It separates receipt consistency, formal gate passage, and independent inference reproduction. The primary 111-case public-hard lane is separate; see the [pinned upstream corpus and reproduction guide](docs/PUBLIC_HARD_V1.md).
 
 ## 6. Open a result PR
 
@@ -74,6 +74,8 @@ A result PR should contain:
 5. a note describing whether the benchmark was used during model/prompt/threshold development.
 
 If the benchmark influenced model selection, tuning, calibration or thresholds, say so. That result may still be useful development evidence, but should not be represented as pristine held-out evidence.
+
+For published external receipts, see the [public submission index](docs/SUBMISSION_INDEX_V1.md). Catalog inclusion alone does not admit a result to the canonical leaderboard.
 
 ## 7. Optional verified badge
 

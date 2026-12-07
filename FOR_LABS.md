@@ -17,7 +17,7 @@ ReflexBench is designed to be a low-friction public evaluation target for System
 
 1. Pin the benchmark tag/version.
 2. Map Binary/Noul, Choice and Score to your engine without changing task semantics.
-3. Run the frozen lane and retain failures/retries.
+3. Run the frozen lane and retain failures/retries. For the primary raw lane, follow the [111-case public-hard guide](docs/PUBLIC_HARD_V1.md); the Brida-authored lanes have a separate [receipt review guide](docs/RECEIPT_REVIEW_V1.md).
 4. Publish the raw receipt.
 5. Fill `templates/result-submission-v1.json`.
 6. Validate it locally:

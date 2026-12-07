@@ -7,9 +7,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: PYTHONPATH=reflexbench python -m unittest discover -s tests -p 'test_*.py' -v
       - run: python tools/check_public_release.py .
       - run: python tools/check_claims.py .
+      - name: Check public submission catalog
+        env:
+          PREVIOUS_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ "$PREVIOUS_SHA" =~ ^[0-9a-f]{40}$ && "$PREVIOUS_SHA" != "0000000000000000000000000000000000000000" ]]; then
+            if git cat-file -e "$PREVIOUS_SHA:submissions/v1/index.json" 2>/dev/null; then
+              git show "$PREVIOUS_SHA:submissions/v1/index.json" > "$RUNNER_TEMP/previous-index.json"
+              args+=(--previous-index "$RUNNER_TEMP/previous-index.json")
+            fi
+          fi
+          if python -c 'import json; import sys; sys.exit(0 if json.load(open("submissions/v1/index.json"))["records"] else 1)'; then
+            registry="$RUNNER_TEMP/reflex-registry"
+            git init --quiet "$registry"
+            git -C "$registry" fetch --quiet --depth 1 https://github.com/brida-ai/reflex.git 8e2eafa413b1312ebc61c93ff4c6ebeb4c6d8ca4
+            git -C "$registry" checkout --quiet --detach FETCH_HEAD
+            curl --fail --silent --show-error --location --max-time 30 --max-filesize 1500000 \
+              https://raw.githubusercontent.com/fstandhartinger/jevbench/609a664e81f46e03731600bd7bd9f1b7a61257c5/datasets/public/hard.jsonl \
+              -o "$RUNNER_TEMP/hard.jsonl"
+            args+=(--registry "$registry" --public-hard-tasks "$RUNNER_TEMP/hard.jsonl")
+          fi
+          python tools/check_submission_index.py "${args[@]}"
