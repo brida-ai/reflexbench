@@ -50,6 +50,7 @@ class TestReceiptReplay(unittest.TestCase):
         self.assertEqual(result["duplicate_source_labels"],1)
         self.assertEqual(result["rescues"],1)
         self.assertEqual(result["summary"]["operational_correct"],2)
+        self.assertEqual(set(result["probability_mass"]),{"rows_with_vector","max_abs_deviation"})
 
     def test_rows_must_follow_corpus_order(self):
         d=copy.deepcopy(self.receipt)
@@ -71,6 +72,17 @@ class TestReceiptReplay(unittest.TestCase):
         audit.validate_answer({"type":"choice","probabilities":{"a":.3,"b":.7}},choice,"choice")
         with self.assertRaises(ValueError):
             audit.validate_answer({"type":"choice"},choice,"choice")
+
+    def test_probability_mass_is_reported_not_judged(self):
+        choice={"questions":{"q":{"type":"choice","criteria":{"a":"A","b":"B"}}},
+                "declarative_policy":{"type":"choice","questionId":"q","branches":{"a":"x","b":"y"}}}
+        # Rounded vectors that the frozen policy uses as given are accepted ...
+        self.assertAlmostEqual(audit.validate_answer({"type":"choice","probabilities":{"a":.33,"b":.66}},
+                                                     choice,"choice"),0.01)
+        self.assertIsNone(audit.validate_answer({"type":"choice","choice":"a"},choice,"choice"))
+        # ... while entries outside [0, 1] are still rejected.
+        with self.assertRaises(ValueError):
+            audit.validate_answer({"type":"choice","probabilities":{"a":1.2,"b":0.0}},choice,"choice")
 
     def test_rejects_tampering(self):
         mutations = [
