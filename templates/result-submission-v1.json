@@ -5,7 +5,7 @@
   "engine": {
     "owner": "example-lab",
     "name": "example-system-one-model",
-    "revision": "immutable-model-or-checkpoint-revision",
+    "revision": "full-40-hex-commit-or-64-hex-weights-digest",
     "url": "https://example.com/model"
   },
   "adapter": {
@@ -31,12 +31,11 @@
   "metrics": {
     "completion_rate": 1.0,
     "semantic_accuracy": 0.0,
-    "operational_accuracy": 0.0,
     "ece": null,
     "p50_latency_ms": null
   },
   "evidence": {
-    "receipt_paths": ["results/v1/example-result.json"],
+    "receipt_paths": ["submissions/v1/example-lab/example-run/receipt.json"],
     "benchmark_used_for_development": false,
     "development_note": ""
   }

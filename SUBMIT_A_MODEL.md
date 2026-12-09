@@ -6,11 +6,14 @@ The goal is simple: if you maintain a System One model, typed decision model, pr
 
 ## 1. Pick the frozen benchmark version
 
-For v1, do not edit tasks or scoring. Use the committed v1 corpora/manifests and verify their hashes before running.
+For v1, do not edit tasks or scoring. Check out a release tag and verify every file against its release manifest before running:
 
 ```bash
-python3 tools/check_public_release.py .
+git checkout v1.1.0
+python3 tools/build_release_manifest.py --manifest release/v1.1-manifest.json --check
 ```
+
+`tools/check_public_release.py` is a separate content scan for forbidden paths and secrets; it does not check hashes.
 
 A material task/scoring change belongs in a future benchmark version, not a v1 result submission.
 
@@ -79,19 +82,19 @@ For the three Brida-authored v1 corpus lanes, see the [offline receipt review gu
 
 A result PR should contain:
 
-1. raw receipt(s) under the appropriate versioned results directory;
+1. raw receipt(s) and the result envelope under `submissions/v1/<lab>/<run>/` (see the [submission catalog](docs/SUBMISSION_INDEX_V1.md));
 2. the exact command/procedure used;
 3. adapter code if a new public adapter is required;
-4. regenerated public result tables/assets, if applicable;
+4. no edits to `RESULTS.md` or `leaderboards/`: leaderboard admission is a separate maintainer review (see [PUBLIC_HARD_V1.md](docs/PUBLIC_HARD_V1.md));
 5. a note describing whether the benchmark was used during model/prompt/threshold development.
 
 If the benchmark influenced model selection, tuning, calibration or thresholds, say so. That result may still be useful development evidence, but should not be represented as pristine held-out evidence.
 
 For published external receipts, see the [public submission index](docs/SUBMISSION_INDEX_V1.md). Catalog inclusion alone does not admit a result to the canonical leaderboard.
 
-## 7. Optional verified badge
+## 7. Optional badge
 
-After a result is accepted, model authors may use:
+After a result is published in the catalog (`submissions/v1/index.json`), model authors may use:
 
 ```markdown
 [![Evaluated on ReflexBench v1](https://img.shields.io/badge/ReflexBench-v1-2eaadc)](https://github.com/brida-ai/reflexbench)

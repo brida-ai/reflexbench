@@ -28,6 +28,8 @@ python3 tools/validate_submission.py path/to/result-submission.json
 
 7. Open a result submission issue/PR.
 
+Once a maintainer has reviewed the receipt, it is published in the append-only [public submission catalog](docs/SUBMISSION_INDEX_V1.md), where it is replayed offline in CI. A lab's own run is listed as **self-reported**. If a maintainer later re-runs the same engine at the same full revision, both records are listed as **reproduced**: the reproducer's numbers are shown, and row-level agreement between the two receipts is published as measured, with no tolerance threshold. The label does not depend on how closely they agree. A rerun can supersede an earlier receipt, and a result can be withdrawn. Both are recorded as dated events, and nothing published is rewritten. To make a result reproducible, pin a full commit or digest as `engine.revision`.
+
 The JSON Schema is published at `schemas/result-submission-v1.schema.json` for CI systems that already use a standards-based validator.
 
 ## Recommended public result identity
