@@ -51,6 +51,21 @@ class TestReceiptReplay(unittest.TestCase):
         self.assertEqual(result["rescues"],1)
         self.assertEqual(result["summary"]["operational_correct"],2)
 
+    def test_rows_must_follow_corpus_order(self):
+        d=copy.deepcopy(self.receipt)
+        d["rows"].reverse()
+        with self.assertRaisesRegex(ValueError,"increasing case order"):
+            self.replay(d)
+
+    def test_accepts_answer_forms_the_frozen_policy_accepts(self):
+        binary=self.recipes["example"]
+        audit.validate_answer({"type":"noul","probabilities":{"true":.9,"false":.1}},binary,"binary")
+        choice={"questions":{"q":{"type":"choice","criteria":{"a":"A","b":"B"}}},
+                "declarative_policy":{"type":"choice","questionId":"q","branches":{"a":"x","b":"y"}}}
+        audit.validate_answer({"type":"choice","probabilities":{"a":.3,"b":.7}},choice,"choice")
+        with self.assertRaises(ValueError):
+            audit.validate_answer({"type":"choice"},choice,"choice")
+
     def test_rejects_tampering(self):
         mutations = [
             lambda d:d["rows"][1].update(index=0),

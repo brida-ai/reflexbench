@@ -37,7 +37,9 @@ native permutations. Older receipt formats and other experimental ablations
 require separate review, not silent conversion.
 
 Public110 contains historical repeated case labels: match by frozen row
-index, not label alone. The workflow gates require unique case IDs.
+index, not label alone. The workflow gates require unique case IDs. Rows and
+failures must appear in increasing case order, as the runner writes them:
+the frozen bootstrap is order-sensitive, so a reordered receipt is rejected.
 
 The original frozen gate evaluator is reused for the workflow lanes.
 In particular, workflow-gate-v2 requires two configured transport retries
