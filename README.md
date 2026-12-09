@@ -71,6 +71,15 @@ Maintaining a System One or typed-decision model? Run the frozen protocol and su
 
 Accepted public results may use the **Evaluated on ReflexBench v1** badge; acceptance records reproducible evidence and is not an endorsement or universal ranking.
 
+Published receipts go into an append-only [public submission catalog](docs/SUBMISSION_INDEX_V1.md). Every receipt is replayed offline in CI. Each result is labelled with one of four statuses:
+
+- **self-reported:** the submitting lab ran the model;
+- **reproduced:** a maintainer ran the same pinned engine revision. The reproducer's numbers are shown, and row-level agreement with the original receipt is published, with no tolerance threshold;
+- **superseded:** the result was replaced by a later receipt;
+- **withdrawn:** the result was removed from listing.
+
+Published records are never rewritten.
+
 For model labs, evaluation platforms and bulk integrations, see **[FOR_LABS.md](FOR_LABS.md)**. ReflexBench also publishes a versioned [result-submission JSON Schema](schemas/result-submission-v1.schema.json), [template](templates/result-submission-v1.json) and dependency-free validator so benchmark evidence can be produced directly from CI.
 
 For benchmark aggregators and automated catalogs, [`benchmark.json`](benchmark.json) and [`leaderboards/v1.json`](leaderboards/v1.json) provide stable machine-readable discovery. See [`docs/INTEGRATORS.md`](docs/INTEGRATORS.md).
@@ -155,7 +164,7 @@ The public [`brida-ai/reflex`](https://github.com/brida-ai/reflex) registry and 
 
 **ReflexBench v1.0.0 is stable** and stays open under Apache-2.0.
 
-Brida Reflex, the hosted service that first consumed this methodology, was archived in November 2026, and its evaluator now runs inside Brida ([notice](https://www.brida.ai/reflex)). That does not change this benchmark: the frozen corpora, harness, receipts and submission workflow are unaffected, and new results on the exact v1 protocol can still land in `v1.x`. The hashes in [`release/v1-manifest.json`](release/v1-manifest.json) describe the `v1.0.0` tag.
+Brida Reflex, the hosted service that first consumed this methodology, was archived in November 2026, and its evaluator now runs inside Brida ([notice](https://www.brida.ai/reflex)). That does not change this benchmark: the frozen corpora, harness, receipts and submission workflow are unaffected, and new results on the exact v1 protocol can still land in `v1.x`. The hashes in [`release/v1-manifest.json`](release/v1-manifest.json) describe the `v1.0.0` tag. Tooling and catalog changes since then are listed in [CHANGELOG.md](CHANGELOG.md); they do not change the v1.0.0 benchmark definition.
 
 Created by [Carlos Navarro](https://github.com/0xnavarro) at Brida. To cite it, use [CITATION.cff](CITATION.cff).
 
