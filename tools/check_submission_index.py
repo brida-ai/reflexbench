@@ -115,6 +115,10 @@ def check_events(events,records,envelopes):
                     "replacement must be the same lane and engine")
 
 
+def same_party(a,b):
+    return " ".join(a.split()).casefold()==" ".join(b.split()).casefold()
+
+
 def same_engine(a,b):
     return a["engine"]["owner"]==b["engine"]["owner"] and a["engine"]["name"]==b["engine"]["name"]
 
@@ -158,7 +162,8 @@ def check_index(root,index,registry=None,tasks=None,previous=None):
                 "development use requires explanation")
         review=r["review"]
         fields(review,{"publication_authorized","receipt_consistent","identity","adapter",
-                       "protocol","formal_gate_pass","inference_reproduction","note"},"review")
+                       "protocol","formal_gate_pass","inference_reproduction","note"}
+               |({"reproducer"} if "reproduces" in r else set()),"review")
         require(review["publication_authorized"] is True and review["receipt_consistent"] is True,
                 "public index requires authorized publication and receipt consistency")
         require(review["identity"] in ("declared","verified") and review["adapter"] in ("pending","reviewed")
@@ -180,6 +185,11 @@ def check_index(root,index,registry=None,tasks=None,previous=None):
             require(receipt_rows[target]!=receipt_rows[ident],
                     "a reproduction must come from a separate run, not a copy of the original rows")
             require(pinned(env["engine"]["revision"]),"reproduction requires a pinned engine revision")
+            # The reviewing maintainer attests who ran the reproduction; an engine's owner
+            # cannot reproduce its own engine.
+            require(nonempty(review["reproducer"]),"a reproduction must name its reproducer")
+            require(not same_party(review["reproducer"],env["engine"]["owner"]),
+                    "an engine's owner cannot reproduce its own engine")
         if review["protocol"]=="conformant":
             require(review["adapter"]=="reviewed","protocol review requires adapter review")
         if review["identity"]=="verified":
@@ -274,7 +284,8 @@ def build_listing(root,index):
                "engine":{"owner":env["engine"]["owner"],"name":env["engine"]["name"],
                          "revision":env["engine"]["revision"]},
                "listing":listing,"metrics":metrics,
-               "reproduces":r.get("reproduces"),"reproduced_by":reproduced_by[ident],
+               "reproduces":r.get("reproduces"),"reproducer":r["review"].get("reproducer"),
+               "reproduced_by":reproduced_by[ident],
                "shown_metrics_from":shown,
                "shown_metrics":own_metrics(envelopes[shown],records[shown]),
                "agreement":None}

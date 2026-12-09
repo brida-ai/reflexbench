@@ -74,7 +74,7 @@ Results published in the submission catalog may use the optional **Evaluated on 
 New external receipts go into an append-only [public submission catalog](docs/SUBMISSION_INDEX_V1.md), where CI replays every record offline. The v1.0.0 reference receipts in `results/v1/` are not in the catalog and are not replayed in CI. Each catalog result is labelled with one of four statuses:
 
 - **self-reported:** the submitting lab ran the model;
-- **reproduced:** a maintainer re-ran the same pinned engine revision. The reproducer's numbers are shown, and row-level agreement with the original receipt is published as measured, with no tolerance threshold. The label does not depend on how closely they agree;
+- **reproduced:** a maintainer re-ran the same pinned engine revision. The reproducer's numbers are shown, and row-level agreement with the original receipt is published as measured, with no tolerance threshold. The label does not depend on how closely they agree. An engine's owner cannot reproduce its own engine;
 - **superseded:** the result was replaced by a later receipt;
 - **withdrawn:** the result was withdrawn. It stays in the listing, marked `withdrawn`.
 
