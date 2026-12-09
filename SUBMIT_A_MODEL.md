@@ -9,8 +9,8 @@ The goal is simple: if you maintain a System One model, typed decision model, pr
 For v1, do not edit tasks or scoring. Check out a release tag and verify every file against its release manifest before running:
 
 ```bash
-git checkout v1.1.0
-python3 tools/build_release_manifest.py --manifest release/v1.1-manifest.json --check
+git checkout v1.1.1
+python3 tools/build_release_manifest.py --manifest release/v1.1.1-manifest.json --check
 ```
 
 `tools/check_public_release.py` is a separate content scan for forbidden paths and secrets; it does not check hashes.
