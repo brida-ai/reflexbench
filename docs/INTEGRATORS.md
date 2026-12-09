@@ -7,6 +7,7 @@ ReflexBench exposes stable machine-readable discovery and leaderboard surfaces s
 - `benchmark.json` — benchmark identity, category, version and canonical integration links.
 - `leaderboards/v1.json` — canonical v1 raw leaderboard plus explicitly separate supplemental harness/policy lanes.
 - `schemas/result-submission-v1.schema.json` — third-party result envelope.
+- `submissions/v1/index.json` — separate public receipt catalog, not a leaderboard; see [review semantics](SUBMISSION_INDEX_V1.md).
 - `CITATION.cff` — citation metadata.
 
 ## Display rules
