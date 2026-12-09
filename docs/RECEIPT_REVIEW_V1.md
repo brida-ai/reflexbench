@@ -34,17 +34,23 @@ ranges and supplied vector labels/mass; summary and slice consistency; and
 request/retry accounting. Missing failure transport metadata remains visible.
 It covers the current receipt schema, all questions, no ensemble and no
 native permutations. Older receipt formats and other experimental ablations
-require separate review, not silent conversion. Most v1.0.0 reference
-receipts in `results/v1/` predate the current schema, so this tool does not
-replay them.
+require separate review, not silent conversion. Of the v1.0.0 reference
+receipts in `results/v1/`, only the Workflow Gate v2 receipt is in a format
+this tool replays.
 
-The audit is stricter than the frozen policy, which clamps out-of-range
-probabilities and ignores probability mass. It rejects binary probabilities
-outside [0, 1], non-numeric probability entries, and probability vectors
-whose sum differs from 1 by more than 1e-5; the frozen metrics renormalise
-such vectors instead. The 1e-5 threshold is a format check of this tool,
-not part of the v1.0.0 benchmark definition. Receipts from engines that
-round probabilities to two to four decimals fail it.
+The audit is stricter than the frozen policy. The policy clamps the binary
+probability and uses every other value as given. Among other things, the
+audit rejects:
+
+- a missing or mismatched answer type;
+- a confidence or probability outside [0, 1];
+- non-numeric or boolean probabilities;
+- choice or score labels that differ from the recipe's;
+- probability vectors whose sum differs from 1 by more than 1e-5.
+
+The 1e-5 threshold is a format check of this tool, not part of the v1.0.0
+benchmark definition. Receipts from engines that round probabilities to two
+to four decimals fail it.
 
 Public110 contains historical repeated case labels: match by frozen row
 index, not label alone. The workflow gates require unique case IDs. Rows and

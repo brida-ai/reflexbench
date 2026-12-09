@@ -91,9 +91,9 @@ use the same lane, corpus, engine owner, engine name and a pinned engine
 revision. A pinned revision is a full 40-hex commit or a 64-hex SHA-256
 (optionally `sha256:`-prefixed); branch names, `local`, `HEAD` and short
 hashes are rejected. It must reference an earlier original submission, not
-another reproduction. A receipt whose content or rows equal an indexed
-receipt is rejected; that is the only automated check that the reproduction
-is a separate run. The re-run itself is asserted by the reviewing
+another reproduction. A receipt whose content equals any indexed receipt,
+or whose rows equal the original's, is rejected. That is the only automated
+check that the reproduction is a separate run. The re-run itself is asserted by the reviewing
 maintainer: the catalog does not record who submitted a record. A withdrawn
 or superseded reproduction no longer credits the original.
 

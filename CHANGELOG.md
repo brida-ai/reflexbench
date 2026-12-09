@@ -4,7 +4,14 @@ ReflexBench versions its benchmark definition separately from its tooling (see [
 
 ## v1.1.0 (2026-12-09)
 
-v1.1.0 is a tooling and catalog release. The v1.0.0 benchmark definition is **unchanged**: the corpora, case packs, metrics, scoring, frozen procedures and evaluators, and the published receipts under `results/` are byte-identical to the `v1.0.0` tag, which has not moved. `leaderboards/v1.json` and `benchmark.json` were added after the tag (see below) as machine-readable views of those same receipts.
+v1.1.0 is a tooling and catalog release. The v1.0.0 benchmark definition is **unchanged**. The following are byte-identical to the `v1.0.0` tag, which has not moved:
+
+- the corpora and case packs;
+- the frozen procedures;
+- `metrics.py`, the policy and the gate evaluator;
+- the published receipts under `results/`.
+
+The runner gained only a retry pre-check (see below); its scoring functions are unchanged. Two files were added after the tag (see below): `leaderboards/v1.json`, a machine-readable view of those same receipts, and `benchmark.json`, discovery metadata.
 
 New results on the same lanes are comparable with the published ones, with one caveat. The top public-hard entry (TypeSafe Jev, 73.0%) completed after one explicit retry of a row that had failed with a provider HTTP 503. The retry is recorded in its consolidated receipt. The public-hard runner added in this release does not retry.
 
@@ -13,7 +20,7 @@ New results on the same lanes are comparable with the published ones, with one c
 These changes landed on `main` after the `v1.0.0` tag and before the work below. None of them changes the benchmark definition.
 
 - **Headline:** the README headline now shows the raw public-hard leaderboard instead of the Reflex Core results, and `RESULTS.md` was reordered to match ([#5](https://github.com/brida-ai/reflexbench/pull/5)).
-- **Submission contract:** `SUBMIT_A_MODEL.md`, `FOR_LABS.md`, the result-submission JSON Schema, the template, `tools/validate_submission.py` and the result-submission issue template.
+- **Submission contract:** `SUBMIT_A_MODEL.md`, `FOR_LABS.md`, the result-submission JSON Schema, the template, `tools/validate_submission.py`, the result-submission issue template and a link from `CONTRIBUTING.md`.
 - **Discovery files:** `benchmark.json`, `leaderboards/v1.json`, `docs/INTEGRATORS.md` and the badge.
 - **Links:** links to the AlignmentBench evaluation layers.
 - **Notice:** hosted Brida Reflex is archived; the benchmark is unaffected ([#7](https://github.com/brida-ai/reflexbench/pull/7)).
@@ -33,9 +40,17 @@ These changes landed on `main` after the `v1.0.0` tag and before the work below.
 - **Row order is enforced** ([#12](https://github.com/brida-ai/reflexbench/pull/12)): receipt rows and failures must follow corpus order, because the frozen bootstrap depends on row order.
 - **Answer forms:**
   - The audit accepts a choice given only as probabilities, and a binary probability given as `noul`, `probability`, `probabilityTrue`, `probability_true` or `probabilities.true`, as the frozen policy does.
-  - The audit is stricter than the frozen policy in three ways. It rejects out-of-range probabilities, which the policy would clamp. It rejects non-numeric entries. It also rejects probability vectors whose sum differs from 1 by more than 1e-5; the frozen metrics renormalise these instead.
+  - The audit is stricter than the frozen policy in several ways. The policy clamps the binary probability and uses every other value as given. Among other things, the audit rejects:
+    - a missing or mismatched answer type;
+    - a confidence or probability outside [0, 1];
+    - non-numeric or boolean probabilities;
+    - choice or score labels that differ from the recipe's;
+    - probability vectors whose sum differs from 1 by more than 1e-5.
   - The 1e-5 threshold is a format check of this tool, not part of the v1.0.0 definition. Receipts from engines that round probabilities to two to four decimals fail it.
-- **Scope:** the audit tools read the current receipt format. Most v1.0.0 reference receipts in `results/v1/` predate it or are ablations the tools do not cover. Those receipts are not in the catalog and are not replayed in CI.
+- **Scope:** the audit tools read the current receipt format.
+  - Of the v1.0.0 reference receipts in `results/v1/`, only the Workflow Gate v2 receipt replays with them. None of the seven public-hard leaderboard receipts does.
+  - The others predate the current format, use another format, or are ablations the tools do not cover.
+  - The reference receipts are not in the catalog and are not replayed in CI.
 
 ### Public submission catalog
 
@@ -51,7 +66,7 @@ These changes landed on `main` after the `v1.0.0` tag and before the work below.
   - published record order is fixed, and new records can only be appended;
   - a pinned revision must be a full 40-hex commit or a 64-hex digest;
   - a replacement must come later in the index;
-  - a reproduction whose receipt content or rows equal an indexed receipt is rejected;
+  - a reproduction is rejected if its receipt content equals any indexed receipt, or if its rows equal the original's;
   - catalog files must be plain files, not symlinks;
   - CI fails, instead of skipping the append-only comparison, when the base commit is missing.
 
