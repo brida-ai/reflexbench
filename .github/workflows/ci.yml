@@ -22,8 +22,17 @@ jobs:
         run: |
           set -euo pipefail
           args=()
+          # Catalog files must be plain files: a symlink would let git show read another path.
+          if git ls-files -s submissions | awk '$1 == "120000" { found=1 } END { exit !found }'; then
+            echo "symlinks are not allowed under submissions/" >&2; exit 1
+          fi
           if [[ "$PREVIOUS_SHA" =~ ^[0-9a-f]{40}$ && "$PREVIOUS_SHA" != "0000000000000000000000000000000000000000" ]]; then
-            if git cat-file -e "$PREVIOUS_SHA:submissions/v1/index.json" 2>/dev/null; then
+            # A missing base commit (e.g. after a force-push) must fail, not skip the append-only check.
+            git cat-file -e "$PREVIOUS_SHA^{commit}" 2>/dev/null || git fetch --quiet --no-tags origin "$PREVIOUS_SHA"
+            git cat-file -e "$PREVIOUS_SHA^{commit}"
+            entry="$(git ls-tree "$PREVIOUS_SHA" -- submissions/v1/index.json)"
+            if [[ -n "$entry" ]]; then
+              [[ "$entry" == 100644\ blob\ * ]] || { echo "previous index is not a regular file: $entry" >&2; exit 1; }
               git show "$PREVIOUS_SHA:submissions/v1/index.json" > "$RUNNER_TEMP/previous-index.json"
               args+=(--previous-index "$RUNNER_TEMP/previous-index.json")
             fi
@@ -38,4 +47,4 @@ jobs:
               -o "$RUNNER_TEMP/hard.jsonl"
             args+=(--registry "$registry" --public-hard-tasks "$RUNNER_TEMP/hard.jsonl")
           fi
-          python tools/check_submission_index.py "${args[@]}"
+          python tools/check_submission_index.py ${args[@]+"${args[@]}"}

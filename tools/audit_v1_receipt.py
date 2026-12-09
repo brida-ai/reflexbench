@@ -88,6 +88,8 @@ def validate_answer(answer, recipe, label):
         require(number(c) and 0 <= c <= 1, f"{label}: invalid confidence")
     if kind == "binary":
         p = answer.get("noul", answer.get("probability"))
+        if p is None and isinstance(answer.get("probabilities"), dict):
+            p = answer["probabilities"].get("true")  # the frozen policy accepts this form too
         require(number(p) and 0 <= p <= 1, f"{label}: invalid binary probability")
     if kind == "score":
         score = answer.get("score")
@@ -104,7 +106,12 @@ def validate_answer(answer, recipe, label):
                     f"{label}: score level drift")
     if kind == "choice":
         choice = answer.get("choice")
-        require(isinstance(choice, str) and choice in question["criteria"], f"{label}: invalid choice")
+        if choice is None:
+            # The frozen policy selects the argmax when only probabilities are given.
+            require(isinstance(answer.get("probabilities"), dict) and answer["probabilities"],
+                    f"{label}: choice answer has neither a choice nor probabilities")
+        else:
+            require(isinstance(choice, str) and choice in question["criteria"], f"{label}: invalid choice")
 
 
 def replay(receipt, cases, recipes):
@@ -124,9 +131,13 @@ def replay(receipt, cases, recipes):
     seen = set()
     attempts = retries = unknown_transport = 0
     for completed, items in ((True, rows), (False, failures)):
+        previous = -1
         for row in items:
             i = row["index"]
             require(count(i) and i < len(cases) and i not in seen, "unknown or duplicate case index")
+            # The runner writes corpus order; the frozen bootstrap depends on row order.
+            require(i > previous, "rows and failures must be in increasing case order")
+            previous = i
             seen.add(i)
             case = cases[i]
             label = ids[i]

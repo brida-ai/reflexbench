@@ -44,9 +44,10 @@ adapter `pending` or `reviewed`; protocol `pending`, `conformant` or
 gate can fail on quality even with a conformant protocol. Formal gate pass
 is boolean for workflow gates and null for public110/public-hard. A
 `verified` identity is a maintainer attestation, not established by a
-self-reported revision. This first catalog schema deliberately cannot
-attest independent inference reproduction: that needs a separate evidence
-contract and review. Offline replay alone is insufficient.
+self-reported revision. Offline replay alone never establishes
+reproduction: a reproduction is its own record with its own receipt (see
+below), and `inference_reproduction` stays `not_attested` on every other
+record.
 
 Use the existing result envelope with lane `public-hard`, `public110`,
 `workflow-gate-v1` or `workflow-gate-v2`. Include corpus hash/count,
@@ -67,8 +68,70 @@ metric consistency and offline receipt replay. It does not establish
 ownership, authorize publication, or verify arbitrary reviewer assertions.
 For historical append-only checks, pass an earlier index with
 `--previous-index`. Do not mutate previously published records or artifacts.
-A rerun has a new receipt ID. Review-state evolution and independent
-reproduction links require a future append-only event schema.
+A rerun has a new receipt ID.
+
+## Listing: self-reported, reproduced, superseded, withdrawn
+
+Records never change after publication. A record's status comes from
+later records and events, and is derived into
+`submissions/v1/listing.json`:
+
+| Listing | Meaning |
+| --- | --- |
+| `self-reported` | The submitter ran the model; the receipt replays consistently offline. |
+| `reproduced` | A maintainer ran the same engine and revision on the same lane and published a second receipt that is still current. Applies to both records. |
+| `superseded` | A later record of the same engine and lane replaces this one, for example a rerun pinned to a full commit. |
+| `withdrawn` | The record is no longer listed as a result, with the reason in the event note. |
+
+Precedence is withdrawn, superseded, reproduced, then self-reported.
+
+A reproduction is a normal record with `"reproduces": "<earlier record ID>"`
+and `review.inference_reproduction` set to `maintainer_reproduced`. It must
+use the same lane, corpus, engine owner, engine name and a pinned engine
+revision. A pinned revision is a full 40-hex commit or a 64-hex SHA-256
+(optionally `sha256:`-prefixed); branch names, `local`, `HEAD` and short
+hashes are rejected. It must reference an earlier original submission, not
+another reproduction, and come from a separate run: a receipt whose content
+or rows equal an indexed receipt is rejected. A withdrawn or superseded
+reproduction no longer credits the original.
+
+Each listing entry carries its own replayed `metrics` (completion rate,
+semantic and operational accuracy, formal gate status). When a current
+reproduction exists, `shown_metrics_from` names it and `shown_metrics`
+copies the reproducer's numbers, which are the ones to display; the entry's
+own `metrics` remain the self-reported values.
+
+Each reproduction carries row-level agreement with the original:
+`rows_compared`, `same_correctness`, `only_in_one`, and
+`operational_same_correctness` on workflow lanes. Rows are matched by
+frozen case index (workflow lanes) or task ID (public-hard). Disagreement is
+published as measured; there is no tolerance threshold that turns a
+difference into a pass or a fail.
+
+Status changes are an optional, append-only `events` array in the index;
+an earlier index's events must remain an exact prefix:
+
+```json
+{"record": "RECEIPT_SHA256", "status": "superseded",
+ "replaced_by": "NEWER_RECEIPT_SHA256", "date": "2026-12-09",
+ "note": "Rerun pinned to the full model commit."}
+```
+
+`superseded` requires a replacement that appears later in the index, with
+the same lane and engine; `withdrawn` uses `"replaced_by": null`. A record
+has at most one such event.
+
+Published records must stay first and in their original order; new records
+are appended. `index.json` and `listing.json` must be plain files: CI rejects
+symlinks under `submissions/` and fails, rather than skipping the
+append-only comparison, when the base commit cannot be fetched.
+After changing the index, regenerate the view:
+
+```sh
+python3 tools/check_submission_index.py --write-listing
+```
+
+Without the flag, the checker fails if `listing.json` is missing or stale.
 
 See [receipt review](RECEIPT_REVIEW_V1.md) and
 [public-hard reproduction](PUBLIC_HARD_V1.md).
