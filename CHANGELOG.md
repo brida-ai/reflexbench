@@ -12,10 +12,10 @@ Tooling and documentation only. The v1.0.0 benchmark definition is unchanged.
   - Entries outside [0, 1] are still rejected.
 - **No self-reproduction** (`tools/check_submission_index.py`).
   - A reproduction must name its `reproducer` in its review.
-  - The reproducer must differ from the engine owner. This includes Brida's own engines, catalogued under owner `brida-ai`.
+  - The reproducer must differ from the engine owner. This includes Brida's own engines, which by convention are catalogued under owner `brida-ai`.
   - The listing shows the reproducer.
   - The rule is a maintainer attestation checked for consistency, not proof of who ran the model.
-- **Hugging Face:** the frozen corpora are also published as [`brida-ai/reflexbench`](https://huggingface.co/datasets/brida-ai/reflexbench), linked from the README, `docs/INTEGRATORS.md` and `benchmark.json` (`huggingface_dataset`).
+- **Hugging Face:** three of the frozen corpora (Public110 and Workflow Gates v1 and v2) are also published as [`brida-ai/reflexbench`](https://huggingface.co/datasets/brida-ai/reflexbench), linked from the README, `docs/INTEGRATORS.md` and `benchmark.json` (`huggingface_dataset`).
 
 ## v1.1.0 (2026-12-09)
 

@@ -82,7 +82,7 @@ Published records are never rewritten.
 
 For model labs, evaluation platforms and bulk integrations, see **[FOR_LABS.md](FOR_LABS.md)**. ReflexBench also publishes a versioned [result-submission JSON Schema](schemas/result-submission-v1.schema.json), [template](templates/result-submission-v1.json) and dependency-free validator so benchmark evidence can be produced directly from CI.
 
-The frozen corpora are also published on Hugging Face as [`brida-ai/reflexbench`](https://huggingface.co/datasets/brida-ai/reflexbench) (byte-identical, with SHA-256 sums; the public-hard lane is not redistributed).
+Three of the frozen corpora (Public110 and Workflow Gates v1 and v2) are also published on Hugging Face as [`brida-ai/reflexbench`](https://huggingface.co/datasets/brida-ai/reflexbench), byte-identical and with SHA-256 sums. The public-hard lane is not redistributed there.
 
 For benchmark aggregators and automated catalogs, [`benchmark.json`](benchmark.json) and [`leaderboards/v1.json`](leaderboards/v1.json) provide stable machine-readable discovery. See [`docs/INTEGRATORS.md`](docs/INTEGRATORS.md).
 

@@ -90,8 +90,10 @@ A reproduction is a normal record with `"reproduces": "<earlier record ID>"`,
 `review.reproducer` naming who ran it. **An engine's owner cannot reproduce
 its own engine**: `reproducer` must differ from the engine owner (compared
 ignoring case and surrounding whitespace). This applies to Brida's own
-engines too: they are catalogued with engine owner `brida-ai`, and Brida
-maintainers sign reproductions as `brida-ai`. The names are free text, so
+engines too: by convention they are catalogued with engine owner
+`brida-ai`, and Brida maintainers sign reproductions as `brida-ai`. Nothing
+enforces this convention, and the comparison does not catch variants such
+as `Brida AI` or `brida_ai`. The names are free text, so
 the rule is a maintainer attestation that the catalog checks for
 consistency, not proof of who ran the model. `reproducer` appears only on reproductions and is shown in the
 listing. It must

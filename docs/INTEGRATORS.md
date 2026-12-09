@@ -9,7 +9,7 @@ ReflexBench exposes stable machine-readable discovery and leaderboard surfaces s
 - `schemas/result-submission-v1.schema.json` — third-party result envelope.
 - `submissions/v1/index.json` — separate public receipt catalog, not a leaderboard; see [review semantics](SUBMISSION_INDEX_V1.md).
 - `CITATION.cff` — citation metadata.
-- [`brida-ai/reflexbench`](https://huggingface.co/datasets/brida-ai/reflexbench) on Hugging Face — the frozen corpora (byte-identical, with SHA-256 sums) and a dataset viewer; the public-hard lane is not redistributed.
+- [`brida-ai/reflexbench`](https://huggingface.co/datasets/brida-ai/reflexbench) on Hugging Face — three of the frozen corpora (Public110 and Workflow Gates v1 and v2), byte-identical, with SHA-256 sums and a dataset viewer. The public-hard lane is not redistributed there.
 
 ## Display rules
 
