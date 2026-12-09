@@ -12,6 +12,7 @@ import hashlib
 import http.client
 import json
 import statistics
+import sys
 import time
 from pathlib import Path
 from typing import Any, Callable, Mapping, TypeVar
@@ -136,6 +137,43 @@ def source_row_metadata(row: Mapping[str, Any], index: int) -> dict[str, str]:
     }
 
 
+MANIFESTS_DIR = Path(__file__).resolve().parent.parent / "manifests"
+
+
+def frozen_retry_policy_mismatch(
+    corpus_sha256: str, retries: int, backoff_ms: float, manifests_dir: Path = MANIFESTS_DIR
+) -> str | None:
+    """Return a message when a frozen corpus predeclares a different transport retry policy.
+
+    Only corpora whose case manifest names a procedure with
+    ``evaluation.transport_retry_policy`` are constrained; all others return None.
+    Without the frozen manifests the policy cannot be checked, so that is reported too.
+    """
+    if not manifests_dir.is_dir():
+        return (
+            f"frozen manifests not found at {manifests_dir}: cannot verify the predeclared procedure. "
+            "Run from a ReflexBench checkout, or pass --allow-procedure-deviation to proceed unverified."
+        )
+    for cases_path in sorted(manifests_dir.glob("*-cases.json")):
+        cases = json.loads(cases_path.read_text())
+        if cases.get("case_pack_sha256") != corpus_sha256 or not cases.get("procedure_file"):
+            continue
+        procedure = json.loads((manifests_dir / cases["procedure_file"]).read_text())
+        policy = procedure.get("evaluation", {}).get("transport_retry_policy")
+        if not policy:
+            return None
+        want_retries, want_backoff = int(policy["max_retries"]), float(policy["backoff_ms"])
+        if retries == want_retries and float(backoff_ms) == want_backoff:
+            return None
+        return (
+            f"{cases.get('case_pack_file', cases_path.name)} is frozen with a predeclared transport retry "
+            f"policy: pass --transport-retries {want_retries} --transport-retry-backoff-ms {want_backoff:g} "
+            f"(got {retries} and {backoff_ms:g}). The frozen evaluator records any mismatch as a formal "
+            "gate failure; use --allow-procedure-deviation only to produce a knowingly non-conformant receipt."
+        )
+    return None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--corpus", required=True, type=Path)
@@ -149,6 +187,7 @@ def main() -> int:
     ap.add_argument("--inter-request-delay-ms", type=float, default=0.0)
     ap.add_argument("--transport-retries", type=int, default=0)
     ap.add_argument("--transport-retry-backoff-ms", type=float, default=0.0)
+    ap.add_argument("--allow-procedure-deviation", action="store_true")
     ap.add_argument("--engine", required=True)
     ap.add_argument("--engine-revision", required=True)
     ap.add_argument("--question-mode", choices=("all", "policy-only"), default="all")
@@ -161,6 +200,16 @@ def main() -> int:
         raise SystemExit("--transport-retries must be >= 0")
     if args.transport_retry_backoff_ms < 0:
         raise SystemExit("--transport-retry-backoff-ms must be >= 0")
+
+    mismatch = frozen_retry_policy_mismatch(
+        hashlib.sha256(args.corpus.read_bytes()).hexdigest(),
+        args.transport_retries,
+        args.transport_retry_backoff_ms,
+    )
+    if mismatch and not args.allow_procedure_deviation:
+        raise SystemExit(mismatch)
+    if mismatch:
+        print(f"WARNING: {mismatch}", file=sys.stderr)
 
     source_rows = [json.loads(line) for line in args.corpus.read_text().splitlines() if line.strip()]
     definitions: dict[str, dict[str, Any]] = {}
