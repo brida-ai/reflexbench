@@ -42,6 +42,14 @@ class ReleaseManifestTest(unittest.TestCase):
             self.assertEqual(drift.returncode, 1)
             self.assertIn("does not match", drift.stderr)
 
+    def test_manifest_path_is_required(self):
+        # A run without --manifest must not fall back to, and overwrite, the frozen v1 manifest.
+        with tempfile.TemporaryDirectory() as tmp:
+            result = run("--root", tmp)
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("--manifest", result.stderr)
+            self.assertFalse((Path(tmp) / "release").exists())
+
     def test_check_reports_missing_manifest(self):
         with tempfile.TemporaryDirectory() as tmp:
             missing = run("--root", tmp, "--manifest", "release/none.json", "--check")

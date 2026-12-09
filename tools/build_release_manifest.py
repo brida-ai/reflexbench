@@ -11,7 +11,6 @@ import argparse,hashlib,json,sys
 from pathlib import Path
 
 SKIP_PARTS={'.git','__pycache__'}
-MANIFEST=Path('release/v1-manifest.json')
 
 def sha(path:Path)->str:
     h=hashlib.sha256()
@@ -42,7 +41,7 @@ def render(payload:dict)->str:
 def main()->int:
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--root',type=Path,default=Path('.'))
-    ap.add_argument('--manifest',type=Path,default=MANIFEST,help='manifest path relative to root (default: %(default)s)')
+    ap.add_argument('--manifest',type=Path,required=True,help='manifest path relative to root, e.g. release/v1.1-manifest.json')
     ap.add_argument('--release-candidate',help='Override release_candidate metadata, e.g. 1.0.0-rc.3 or 1.0.0')
     ap.add_argument('--visibility-target',help='Override visibility_target metadata, e.g. public')
     ap.add_argument('--check',action='store_true',help='verify the manifest matches the tree instead of writing it')
