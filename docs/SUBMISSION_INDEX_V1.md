@@ -85,16 +85,26 @@ later records and events, and is derived into
 
 Precedence is withdrawn, superseded, reproduced, then self-reported.
 
-A reproduction is a normal record with `"reproduces": "<earlier record ID>"`
-and `review.inference_reproduction` set to `maintainer_reproduced`. It must
+A reproduction is a normal record with `"reproduces": "<earlier record ID>"`,
+`review.inference_reproduction` set to `maintainer_reproduced`, and
+`review.reproducer` naming who ran it. **An engine's owner cannot reproduce
+its own engine**: `reproducer` must differ from the engine owner (compared
+ignoring case and surrounding whitespace). This applies to Brida's own
+engines too: by convention they are catalogued with engine owner
+`brida-ai`, and Brida maintainers sign reproductions as `brida-ai`. Nothing
+enforces this convention, and the comparison does not catch variants such
+as `Brida AI` or `brida_ai`. The names are free text, so
+the rule is a maintainer attestation that the catalog checks for
+consistency, not proof of who ran the model. `reproducer` appears only on reproductions and is shown in the
+listing. It must
 use the same lane, corpus, engine owner, engine name and a pinned engine
 revision. A pinned revision is a full 40-hex commit or a 64-hex SHA-256
 (optionally `sha256:`-prefixed); branch names, `local`, `HEAD` and short
 hashes are rejected. It must reference an earlier original submission, not
 another reproduction. A receipt whose content equals any indexed receipt,
 or whose rows equal the original's, is rejected. That is the only automated
-check that the reproduction is a separate run. The re-run itself is asserted by the reviewing
-maintainer: the catalog does not record who submitted a record. A withdrawn
+check that the reproduction is a separate run. The re-run itself is asserted
+by the reviewing maintainer. A withdrawn
 or superseded reproduction no longer credits the original.
 
 Each listing entry carries its own replayed `metrics` (completion rate,

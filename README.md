@@ -74,13 +74,15 @@ Results published in the submission catalog may use the optional **Evaluated on 
 New external receipts go into an append-only [public submission catalog](docs/SUBMISSION_INDEX_V1.md), where CI replays every record offline. The v1.0.0 reference receipts in `results/v1/` are not in the catalog and are not replayed in CI. Each catalog result is labelled with one of four statuses:
 
 - **self-reported:** the submitting lab ran the model;
-- **reproduced:** a maintainer re-ran the same pinned engine revision. The reproducer's numbers are shown, and row-level agreement with the original receipt is published as measured, with no tolerance threshold. The label does not depend on how closely they agree;
+- **reproduced:** a maintainer re-ran the same pinned engine revision. The reproducer's numbers are shown, and row-level agreement with the original receipt is published as measured, with no tolerance threshold. The label does not depend on how closely they agree. An engine's owner cannot reproduce its own engine;
 - **superseded:** the result was replaced by a later receipt;
 - **withdrawn:** the result was withdrawn. It stays in the listing, marked `withdrawn`.
 
 Published records are never rewritten.
 
 For model labs, evaluation platforms and bulk integrations, see **[FOR_LABS.md](FOR_LABS.md)**. ReflexBench also publishes a versioned [result-submission JSON Schema](schemas/result-submission-v1.schema.json), [template](templates/result-submission-v1.json) and dependency-free validator so benchmark evidence can be produced directly from CI.
+
+Three of the frozen corpora (Public110 and Workflow Gates v1 and v2) are also published on Hugging Face as [`brida-ai/reflexbench`](https://huggingface.co/datasets/brida-ai/reflexbench), byte-identical and with SHA-256 sums. The public-hard lane is not redistributed there.
 
 For benchmark aggregators and automated catalogs, [`benchmark.json`](benchmark.json) and [`leaderboards/v1.json`](leaderboards/v1.json) provide stable machine-readable discovery. See [`docs/INTEGRATORS.md`](docs/INTEGRATORS.md).
 

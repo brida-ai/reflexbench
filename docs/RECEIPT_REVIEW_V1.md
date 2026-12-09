@@ -45,12 +45,16 @@ audit rejects:
 - a missing or mismatched answer type;
 - a confidence or probability outside [0, 1];
 - non-numeric or boolean probabilities;
-- choice or score labels that differ from the recipe's;
-- probability vectors whose sum differs from 1 by more than 1e-5.
+- choice or score labels that differ from the recipe's.
 
-The 1e-5 threshold is a format check of this tool, not part of the v1.0.0
-benchmark definition. Receipts from engines that round probabilities to two
-to four decimals fail it.
+Probability mass is reported, not judged. The policy uses probability
+vectors as given, so any threshold on their sum would be a tolerance the
+v1.0.0 definition does not contain. The audit report includes
+`probability_mass`: the number of rows with a probability vector and the
+largest absolute deviation of a vector's sum from 1. Engines that round
+probabilities to a few decimals show a small deviation; that is disclosed,
+not rejected. This value appears in the audit output only, not in the
+catalog listing.
 
 Public110 contains historical repeated case labels: match by frozen row
 index, not label alone. The workflow gates require unique case IDs. Rows and

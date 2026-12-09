@@ -154,6 +154,7 @@ class ListingFixture:
                           "note":"synthetic test"}}
         if reproduces:
             record["reproduces"]=reproduces
+            record["review"]["reproducer"]="brida-ai"
         return record
 
     def check(self,data=None,previous=None):
@@ -216,6 +217,33 @@ class ReproductionListingTests(ListingFixture,unittest.TestCase):
         repro=self.add("r-local",[("0",False)],reproduces=original["id"],revision="local")
         with self.assertRaisesRegex(ValueError,"pinned"):
             self.check({**self.data,"records":[original,repro]})
+
+    def test_owner_cannot_reproduce_its_own_engine(self):
+        for owner in ("example-lab"," Example-Lab ","EXAMPLE-LAB"):
+            d=copy.deepcopy(self.data)
+            d["records"][1]["review"]["reproducer"]=owner
+            with self.subTest(owner=owner), self.assertRaisesRegex(ValueError,"cannot reproduce its own engine"):
+                self.check(d)
+
+    def test_reproducer_is_required_on_reproductions_only(self):
+        d=copy.deepcopy(self.data)
+        del d["records"][1]["review"]["reproducer"]
+        with self.assertRaisesRegex(ValueError,"unexpected/missing fields"):
+            self.check(d)
+        d=copy.deepcopy(self.data)
+        d["records"][1]["review"]["reproducer"]=" "
+        with self.assertRaisesRegex(ValueError,"must name its reproducer"):
+            self.check(d)
+        d=copy.deepcopy(self.data)
+        d["records"][0]["review"]["reproducer"]="brida-ai"
+        with self.assertRaisesRegex(ValueError,"unexpected/missing fields"):
+            self.check(d)
+
+    def test_listing_names_the_reproducer(self):
+        listing=index.build_listing(self.root,self.data)
+        by_id={e["id"]:e for e in listing["records"]}
+        self.assertIsNone(by_id[self.original["id"]]["reproducer"])
+        self.assertEqual(by_id[self.repro["id"]]["reproducer"],"brida-ai")
 
     def test_reproduction_state_requires_reproduces_field(self):
         d=copy.deepcopy(self.data)

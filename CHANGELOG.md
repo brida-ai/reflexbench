@@ -2,6 +2,21 @@
 
 ReflexBench versions its benchmark definition separately from its tooling (see [VERSIONING.md](VERSIONING.md)). Every v1.x release keeps the v1.0.0 benchmark definition unchanged: `benchmark_version` stays `1.0.0`.
 
+## Unreleased
+
+Tooling and documentation only. The v1.0.0 benchmark definition is unchanged.
+
+- **Probability mass is reported, not judged** (`tools/audit_v1_receipt.py`).
+  - The 1e-5 check on the sum of a probability vector is removed. It was a tolerance that the v1.0.0 definition does not contain, and it rejected engines that round probabilities.
+  - The audit report now includes `probability_mass`: the number of rows with a vector and the largest absolute deviation of a sum from 1.
+  - Entries outside [0, 1] are still rejected.
+- **No self-reproduction** (`tools/check_submission_index.py`).
+  - A reproduction must name its `reproducer` in its review.
+  - The reproducer must differ from the engine owner. This includes Brida's own engines, which by convention are catalogued under owner `brida-ai`.
+  - The listing shows the reproducer.
+  - The rule is a maintainer attestation checked for consistency, not proof of who ran the model.
+- **Hugging Face:** three of the frozen corpora (Public110 and Workflow Gates v1 and v2) are also published as [`brida-ai/reflexbench`](https://huggingface.co/datasets/brida-ai/reflexbench), linked from the README, `docs/INTEGRATORS.md` and `benchmark.json` (`huggingface_dataset`).
+
 ## v1.1.0 (2026-12-09)
 
 v1.1.0 is a tooling and catalog release. The v1.0.0 benchmark definition is **unchanged**. The following are byte-identical to the `v1.0.0` tag, which has not moved:

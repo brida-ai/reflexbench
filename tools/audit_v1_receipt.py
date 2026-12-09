@@ -78,6 +78,12 @@ def equal(a, b):
 
 
 def validate_answer(answer, recipe, label):
+    """Check an answer's form. Returns |sum(probabilities) - 1|, or None without a vector.
+
+    The frozen policy uses probability vectors as given, so the mass deviation is
+    reported, not judged: any threshold here would be a tolerance the v1.0.0
+    definition does not contain."""
+    deviation = None
     policy = recipe["declarative_policy"]
     question = recipe["questions"][policy["questionId"]]
     kind = policy["type"]
@@ -101,7 +107,7 @@ def validate_answer(answer, recipe, label):
         probs = answer["probabilities"]
         require(isinstance(probs, dict) and probs and all(number(v) and 0 <= v <= 1 for v in probs.values()),
                 f"{label}: invalid probability vector")
-        require(math.isclose(sum(probs.values()), 1.0, abs_tol=1e-5), f"{label}: probability mass")
+        deviation = abs(sum(probs.values()) - 1.0)
         if kind == "choice":
             require(set(probs) == set(question["criteria"]), f"{label}: choice label drift")
         if kind == "score":
@@ -115,6 +121,7 @@ def validate_answer(answer, recipe, label):
                     f"{label}: choice answer has neither a choice nor probabilities")
         else:
             require(isinstance(choice, str) and choice in question["criteria"], f"{label}: invalid choice")
+    return deviation
 
 
 def replay(receipt, cases, recipes):
@@ -133,6 +140,7 @@ def replay(receipt, cases, recipes):
     duplicate_source_labels = len(cases) - len(set(ids))
     seen = set()
     attempts = retries = unknown_transport = 0
+    mass_deviations = []
     for completed, items in ((True, rows), (False, failures)):
         previous = -1
         for row in items:
@@ -167,7 +175,9 @@ def replay(receipt, cases, recipes):
                 continue
             recipe = recipes[case["useCase"]]
             answer = row["answer"]
-            validate_answer(answer, recipe, label)
+            deviation = validate_answer(answer, recipe, label)
+            if deviation is not None:
+                mass_deviations.append(deviation)
             dec = apply_declarative_policy(recipe["declarative_policy"], answer)
             expected = case["expectedBranch"]
             fields = {"expected_branch": expected, "policy_type": recipe["declarative_policy"]["type"],
@@ -200,6 +210,9 @@ def replay(receipt, cases, recipes):
         require(equal(receipt[field], grouped(rows,key)), f"{field} mismatch")
     return {"completion": completion, "summary": summary, "unknown_failure_transport": unknown_transport,
             "duplicate_source_labels": duplicate_source_labels,
+            # Reported as measured, with no threshold (see docs/RECEIPT_REVIEW_V1.md).
+            "probability_mass": {"rows_with_vector": len(mass_deviations),
+                                 "max_abs_deviation": max(mass_deviations, default=None)},
             "rescues": sum(not r["semantic_correct"] and r["operational_correct"] for r in rows),
             "harms": sum(r["semantic_correct"] and not r["operational_correct"] for r in rows)}
 
