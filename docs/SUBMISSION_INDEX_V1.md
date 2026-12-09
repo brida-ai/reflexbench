@@ -79,7 +79,7 @@ later records and events, and is derived into
 | Listing | Meaning |
 | --- | --- |
 | `self-reported` | The submitter ran the model; the receipt replays consistently offline. |
-| `reproduced` | A maintainer ran the same engine and revision on the same lane and published a second receipt. Applies to both records. |
+| `reproduced` | A maintainer ran the same engine and revision on the same lane and published a second receipt that is still current. Applies to both records. |
 | `superseded` | A later record of the same engine and lane replaces this one, for example a rerun pinned to a full commit. |
 | `withdrawn` | The record is no longer listed as a result, with the reason in the event note. |
 
@@ -87,11 +87,19 @@ Precedence is withdrawn, superseded, reproduced, then self-reported.
 
 A reproduction is a normal record with `"reproduces": "<earlier record ID>"`
 and `review.inference_reproduction` set to `maintainer_reproduced`. It must
-use the same lane, corpus, engine name and a pinned engine revision
-(`local`, `main` and similar aliases are rejected). It must reference an
-original submission, not another reproduction. When a reproduction exists,
-the listing shows the reproducer's numbers (`shown_metrics_from`) and keeps
-the original's numbers beside them.
+use the same lane, corpus, engine owner, engine name and a pinned engine
+revision. A pinned revision is a full 40-hex commit or a 64-hex SHA-256
+(optionally `sha256:`-prefixed); branch names, `local`, `HEAD` and short
+hashes are rejected. It must reference an earlier original submission, not
+another reproduction, and come from a separate run: a receipt whose content
+or rows equal an indexed receipt is rejected. A withdrawn or superseded
+reproduction no longer credits the original.
+
+Each listing entry carries its own replayed `metrics` (completion rate,
+semantic and operational accuracy, formal gate status). When a current
+reproduction exists, `shown_metrics_from` names it and `shown_metrics`
+copies the reproducer's numbers, which are the ones to display; the entry's
+own `metrics` remain the self-reported values.
 
 Each reproduction carries row-level agreement with the original:
 `rows_compared`, `same_correctness`, `only_in_one`, and
@@ -109,8 +117,14 @@ an earlier index's events must remain an exact prefix:
  "note": "Rerun pinned to the full model commit."}
 ```
 
-`superseded` requires an existing replacement of the same lane and engine;
-`withdrawn` uses `"replaced_by": null`. A record has at most one such event.
+`superseded` requires a replacement that appears later in the index, with
+the same lane and engine; `withdrawn` uses `"replaced_by": null`. A record
+has at most one such event.
+
+Published records must stay first and in their original order; new records
+are appended. `index.json` and `listing.json` must be plain files: CI rejects
+symlinks under `submissions/` and fails, rather than skipping the
+append-only comparison, when the base commit cannot be fetched.
 After changing the index, regenerate the view:
 
 ```sh

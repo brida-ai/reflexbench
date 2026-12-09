@@ -111,8 +111,8 @@ class SubmissionIndexTests(unittest.TestCase):
         self.assertRaises(ValueError,self.check,d,self.data)
 
 
-class ReproductionListingTests(unittest.TestCase):
-    """Self-reported vs maintainer-reproduced listing, events and the generated view."""
+class ListingFixture:
+    """Two synthetic public-hard records: an original and its maintainer reproduction."""
 
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
@@ -131,7 +131,7 @@ class ReproductionListingTests(unittest.TestCase):
         p.write_text(json.dumps(value))
         return {"path":p.relative_to(self.root).as_posix(),"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
 
-    def add(self,tag,rows,reproduces=None,name="example-system-one-model",revision="abc123",lane="public-hard"):
+    def add(self,tag,rows,reproduces=None,name="example-system-one-model",revision="0123456789abcdef0123456789abcdef01234567",lane="public-hard"):
         receipt={"engine":{"model":name,"revision":revision},"tag":tag,
                  "rows":[{"id":i,"correct":c} for i,c in rows]}
         rref=self.write(f"{tag}-receipt.json",receipt)
@@ -166,6 +166,11 @@ class ReproductionListingTests(unittest.TestCase):
 
     def listing(self,data=None):
         return {r["id"]:r for r in index.build_listing(self.root,self.data if data is None else data)["records"]}
+
+
+
+class ReproductionListingTests(ListingFixture,unittest.TestCase):
+    """Self-reported vs maintainer-reproduced listing, events and the generated view."""
 
     def test_valid_reproduction_pair_and_agreement_counts(self):
         self.assertEqual(self.check(),2)
@@ -208,7 +213,7 @@ class ReproductionListingTests(unittest.TestCase):
 
     def test_reproduction_requires_pinned_revision(self):
         original=self.add("o-local",[("0",True)],revision="local")
-        repro=self.add("r-local",[("0",True)],reproduces=original["id"],revision="local")
+        repro=self.add("r-local",[("0",False)],reproduces=original["id"],revision="local")
         with self.assertRaisesRegex(ValueError,"pinned"):
             self.check({**self.data,"records":[original,repro]})
 
@@ -235,7 +240,7 @@ class ReproductionListingTests(unittest.TestCase):
         other=self.add("other",[("0",True)],name="other-model")
         records=[self.original,self.repro,other]
         bad={
-            "superseded without replacement":(self.event(self.original["id"],"superseded"),"existing replacement"),
+            "superseded without replacement":(self.event(self.original["id"],"superseded"),"later replacement"),
             "superseded by other engine":(self.event(self.original["id"],"superseded",other["id"]),"same lane and engine"),
             "withdrawn with replacement":(self.event(self.original["id"],"withdrawn",self.repro["id"]),"cannot name"),
             "unknown record":(self.event("f"*64,"withdrawn"),"unknown record"),
@@ -288,3 +293,87 @@ class ReproductionListingTests(unittest.TestCase):
             p.write_text("{}")
             with self.subTest(path),self.assertRaisesRegex(ValueError,"cannot be artifacts"):
                 index.artifact(self.root,{"path":path,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()})
+
+
+class CatalogHardeningTests(ListingFixture,unittest.TestCase):
+    """Defects found in independent review of the catalog stack."""
+
+    def test_pinned_revision_is_an_allowlist(self):
+        for rev in ("0123456789abcdef0123456789abcdef01234567","a"*64,"sha256:"+"b"*64):
+            self.assertTrue(index.pinned(rev),rev)
+        for rev in ("local","HEAD","dev","refs/heads/main","not exposed","latest-preview","0123abc","A"*40):
+            self.assertFalse(index.pinned(rev),rev)
+
+    def test_published_record_order_cannot_change(self):
+        second=self.add("second",[("0",False)],reproduces=self.original["id"])
+        previous={**self.data,"records":[self.original,self.repro,second]}
+        self.check(previous)
+        with self.assertRaisesRegex(ValueError,"stay first and in order"):
+            self.check({**self.data,"records":[self.original,second,self.repro]},previous=previous)
+        newcomer=self.add("newcomer",[("9",True)],name="another-model")
+        with self.assertRaisesRegex(ValueError,"stay first and in order"):
+            self.check({**self.data,"records":[newcomer,*previous["records"]]},previous=previous)
+        self.assertEqual(self.check({**self.data,"records":[*previous["records"],newcomer]},previous=previous),4)
+
+    def test_replacement_must_be_later_so_cycles_are_impossible(self):
+        rerun=self.add("rerun",[("0",True)])
+        records=[self.original,self.repro,rerun]
+        with self.assertRaisesRegex(ValueError,"later replacement"):
+            self.check({**self.data,"records":records,
+                        "events":[self.event(rerun["id"],"superseded",self.original["id"])]})
+        with self.assertRaisesRegex(ValueError,"later replacement"):
+            self.check({**self.data,"records":records,
+                        "events":[self.event(self.original["id"],"superseded",rerun["id"]),
+                                  self.event(rerun["id"],"superseded",self.original["id"])]})
+
+    def test_superseded_reproduction_no_longer_credits_the_original(self):
+        rerun=self.add("rerun",[("0",True)])
+        d={**self.data,"records":[self.original,self.repro,rerun],
+           "events":[self.event(self.repro["id"],"superseded",rerun["id"])]}
+        self.check(d)
+        orig=self.listing(d)[self.original["id"]]
+        self.assertEqual((orig["listing"],orig["reproduced_by"],orig["shown_metrics_from"]),
+                         ("self-reported",[],self.original["id"]))
+
+    def test_reproduction_must_match_engine_owner(self):
+        other=self.add("owner",[("0",False)],reproduces=self.original["id"])
+        env_path=self.root/other["envelope"]["path"]
+        env=json.loads(env_path.read_text()); env["engine"]["owner"]="someone-else"
+        other["envelope"]=self.write("owner-envelope.json",env)
+        with self.assertRaisesRegex(ValueError,"owner, name and revision"):
+            self.check({**self.data,"records":[self.original,other]})
+
+    def test_copied_or_reserialized_original_is_not_a_reproduction(self):
+        original_receipt=json.loads((self.root/self.original["receipt"]["path"]).read_text())
+        p=self.root/"submissions/v1/copy-receipt.json"
+        p.write_text(json.dumps(original_receipt,indent=3))
+        copy_ref={"path":p.relative_to(self.root).as_posix(),"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
+        self.reports["copy-receipt.json"]=self.reports[self.original["receipt"]["path"].rsplit("/",1)[1]]
+        env=json.loads((self.root/self.repro["envelope"]["path"]).read_text())
+        env["evidence"]["receipt_paths"]=[copy_ref["path"]]
+        fake={**copy.deepcopy(self.repro),"id":copy_ref["sha256"],"receipt":copy_ref,
+              "envelope":self.write("copy-envelope.json",env)}
+        with self.assertRaisesRegex(ValueError,"same receipt content"):
+            self.check({**self.data,"records":[self.original,fake]})
+        same_rows={**original_receipt,"tag":"different-metadata"}
+        p.write_text(json.dumps(same_rows))
+        copy_ref={"path":copy_ref["path"],"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
+        fake={**fake,"id":copy_ref["sha256"],"receipt":copy_ref}
+        with self.assertRaisesRegex(ValueError,"separate run"):
+            self.check({**self.data,"records":[self.original,fake]})
+
+    def test_listing_carries_completion_gate_status_and_shown_metrics(self):
+        self.check()
+        orig=self.listing()[self.original["id"]]
+        self.assertEqual(orig["metrics"],{"completion_rate":1.,"semantic_accuracy":.75,"formal_gate_pass":None})
+        self.assertEqual(orig["shown_metrics_from"],self.repro["id"])
+        self.assertEqual(orig["shown_metrics"],self.listing()[self.repro["id"]]["metrics"])
+
+    def test_index_and_listing_must_be_plain_files(self):
+        real=self.root/"submissions/v1/real-index.json"
+        real.write_text("{}")
+        (self.root/"submissions/v1/index.json").symlink_to(real)
+        with self.assertRaisesRegex(ValueError,"symlink"):
+            index.regular_file(self.root.resolve(),index.INDEX)
+        self.assertEqual(index.regular_file(self.root.resolve(),"submissions/v1/real-index.json"),
+                         self.root.resolve()/"submissions/v1/real-index.json")

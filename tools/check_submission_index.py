@@ -21,7 +21,7 @@ ROOT=Path(__file__).resolve().parents[1]
 INDEX="submissions/v1/index.json"
 LISTING="submissions/v1/listing.json"
 LISTING_SCHEMA="reflexbench.public-listing/v1"
-AMBIGUOUS_REVISIONS=("local","main","master","latest","unknown")
+PINNED_REVISION=re.compile(r"(?:sha256:)?[0-9a-f]{64}|[0-9a-f]{40}")
 DATE=re.compile(r"\d{4}-\d{2}-\d{2}")
 SCHEMA="reflexbench.public-submissions/v1"
 ALLOWED={k:(v[1],v[2]) for k,v in LANES.items()}
@@ -34,8 +34,23 @@ def fields(value,expected,label,optional=()):
 
 
 def pinned(revision):
-    rev=revision.strip().lower()
-    return rev not in AMBIGUOUS_REVISIONS and not rev.startswith("not-exposed")
+    """Only a full immutable digest pins a checkpoint: a 40-hex commit or a 64-hex SHA-256."""
+    return isinstance(revision,str) and PINNED_REVISION.fullmatch(revision) is not None
+
+
+def canonical(value):
+    return json.dumps(value,sort_keys=True,separators=(",",":"),ensure_ascii=False)
+
+
+def regular_file(root,relative):
+    """The catalog files themselves must be plain files, never symlinks, inside the repository."""
+    p=root/relative
+    for parent in [p,*p.parents]:
+        if parent==root:
+            break
+        require(not parent.is_symlink(),f"{relative} must not be or sit under a symlink")
+    require(p.is_file(),f"{relative} missing")
+    return p
 
 
 def artifact(root,ref):
@@ -75,6 +90,7 @@ def basic_index(d):
 
 def check_events(events,records,envelopes):
     """Superseded/withdrawn statuses are append-only events; records never change."""
+    order=list(records)
     terminal=set()
     for e in events:
         fields(e,{"record","status","replaced_by","date","note"},"event")
@@ -92,10 +108,15 @@ def check_events(events,records,envelopes):
             require(new is None,"withdrawn event cannot name a replacement")
         else:
             require(status=="superseded","event status must be superseded or withdrawn")
-            require(new in records and new!=ident,"superseded event requires an existing replacement record")
+            require(new in records and order.index(new)>order.index(ident),
+                    "superseded event requires a later replacement record")
             old_env,new_env=envelopes[ident],envelopes[new]
-            require(old_env["lane"]==new_env["lane"] and old_env["engine"]["name"]==new_env["engine"]["name"],
+            require(old_env["lane"]==new_env["lane"] and same_engine(old_env,new_env),
                     "replacement must be the same lane and engine")
+
+
+def same_engine(a,b):
+    return a["engine"]["owner"]==b["engine"]["owner"] and a["engine"]["name"]==b["engine"]["name"]
 
 
 def check_index(root,index,registry=None,tasks=None,previous=None):
@@ -103,12 +124,17 @@ def check_index(root,index,registry=None,tasks=None,previous=None):
     records=basic_index(index)
     events=index.get("events",[])
     if previous is not None:
-        for ident,old in basic_index(previous).items():
+        old_records=basic_index(previous)
+        require(list(records)[:len(old_records)]==list(old_records),
+                "published records must stay first and in order; append new records at the end")
+        for ident,old in old_records.items():
             require(records.get(ident)==old,"published record removed or modified")
         old_events=previous.get("events",[])
         require(events[:len(old_events)]==old_events,"published events removed or modified")
     order=list(records)
     envelopes={}
+    receipt_rows={}
+    canonical_receipts=set()
     for ident,r in records.items():
         env=load_json(artifact(root,r["envelope"]))
         envelopes[ident]=env
@@ -116,6 +142,11 @@ def check_index(root,index,registry=None,tasks=None,previous=None):
         require(not errors,"invalid envelope: "+"; ".join(errors))
         rp=artifact(root,r["receipt"])
         require(ident==r["receipt"]["sha256"],"record ID must equal receipt SHA-256")
+        receipt=load_json(rp)
+        key=canonical(receipt)
+        require(key not in canonical_receipts,"the same receipt content is already indexed")
+        canonical_receipts.add(key)
+        receipt_rows[ident]=canonical(receipt.get("rows"))
         require(env["evidence"]["receipt_paths"]==[r["receipt"]["path"]],
                 "envelope must reference exactly the indexed receipt")
         lane=env["lane"]
@@ -144,9 +175,10 @@ def check_index(root,index,registry=None,tasks=None,previous=None):
             old_env=envelopes[target]
             require(old_env["lane"]==env["lane"] and old_env["corpus"]["sha256"]==env["corpus"]["sha256"],
                     "reproduction must use the same lane and corpus")
-            require(old_env["engine"]["name"]==env["engine"]["name"]
-                    and old_env["engine"]["revision"]==env["engine"]["revision"],
-                    "reproduction must name the same engine and revision")
+            require(same_engine(old_env,env) and old_env["engine"]["revision"]==env["engine"]["revision"],
+                    "reproduction must name the same engine owner, name and revision")
+            require(receipt_rows[target]!=receipt_rows[ident],
+                    "a reproduction must come from a separate run, not a copy of the original rows")
             require(pinned(env["engine"]["revision"]),"reproduction requires a pinned engine revision")
         if review["protocol"]=="conformant":
             require(review["adapter"]=="reviewed","protocol review requires adapter review")
@@ -207,6 +239,14 @@ def agreement(lane,original,reproduction):
     return out
 
 
+def own_metrics(env,record):
+    """Metrics as replayed from this record's own receipt, with completion so accuracy is never shown alone."""
+    out={k:env["metrics"][k] for k in ("completion_rate","semantic_accuracy","operational_accuracy")
+         if k in env["metrics"]}
+    out["formal_gate_pass"]=record["review"]["formal_gate_pass"]
+    return out
+
+
 def build_listing(root,index):
     """Derive the public listing from an index that check_index has accepted."""
     root=root.resolve()
@@ -216,7 +256,8 @@ def build_listing(root,index):
     envelopes={ident:load(r["envelope"]) for ident,r in records.items()}
     reproduced_by={ident:[] for ident in records}
     for ident,r in records.items():
-        if "reproduces" in r and status.get(ident,{}).get("status")!="withdrawn":
+        # Only a reproduction that is still current (neither withdrawn nor superseded) counts.
+        if "reproduces" in r and ident not in status:
             reproduced_by[r["reproduces"]].append(ident)
     out=[]
     for ident,r in records.items():
@@ -227,13 +268,15 @@ def build_listing(root,index):
             listing="reproduced"
         else:
             listing="self-reported"
-        metrics={k:env["metrics"][k] for k in ("semantic_accuracy","operational_accuracy") if k in env["metrics"]}
+        metrics=own_metrics(env,r)
+        shown=reproduced_by[ident][-1] if reproduced_by[ident] else ident
         entry={"id":ident,"lane":env["lane"],
                "engine":{"owner":env["engine"]["owner"],"name":env["engine"]["name"],
                          "revision":env["engine"]["revision"]},
                "listing":listing,"metrics":metrics,
                "reproduces":r.get("reproduces"),"reproduced_by":reproduced_by[ident],
-               "shown_metrics_from":reproduced_by[ident][-1] if reproduced_by[ident] else ident,
+               "shown_metrics_from":shown,
+               "shown_metrics":own_metrics(envelopes[shown],records[shown]),
                "agreement":None}
         if "reproduces" in r:
             original=records[r["reproduces"]]
@@ -250,9 +293,7 @@ def render_listing(listing):
 
 
 def check_listing(root,index):
-    path=root/LISTING
-    require(path.is_file() and not path.is_symlink(),
-            f"{LISTING} missing; run tools/check_submission_index.py --write-listing")
+    path=regular_file(root.resolve(),LISTING)
     require(path.read_text()==render_listing(build_listing(root,index)),
             f"{LISTING} is stale; run tools/check_submission_index.py --write-listing")
 
@@ -268,10 +309,12 @@ def main():
     a=p.parse_args()
     try:
         previous=load_json(a.previous_index) if a.previous_index else None
-        index=load_json(a.root/INDEX)
+        index=load_json(regular_file(a.root.resolve(),INDEX))
         n=check_index(a.root,index,a.registry,a.public_hard_tasks,previous)
         if a.write_listing:
-            (a.root/LISTING).write_text(render_listing(build_listing(a.root,index)))
+            target=a.root.resolve()/LISTING
+            require(not target.is_symlink(),f"{LISTING} must not be a symlink")
+            target.write_text(render_listing(build_listing(a.root,index)))
         check_listing(a.root,index)
     except (ValueError,KeyError,TypeError,AttributeError,OSError) as exc:
         print(f"Submission index FAIL: {exc}",file=sys.stderr)
