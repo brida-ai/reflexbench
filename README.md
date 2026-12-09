@@ -4,7 +4,7 @@
 
 ReflexBench measures engines such as **TypeSafe Jev, Laya, Reflex/Qwen, Kev, jeff and Verdict** on typed **Choice, Score and Noul/Binary** decisions. It also measures a separate question: how much operational value can a small deterministic **Reflex Core** policy add without changing the model response?
 
-This repository contains the **ReflexBench v1.0.0** benchmark definition, the first stable public benchmark release, with v1.1.0 tooling. The benchmark is provider-neutral. It was first built for Brida Reflex, a hosted service that has since been archived; the benchmark itself stays open and stable.
+This repository contains the **ReflexBench v1.0.0** benchmark definition, the first stable public benchmark release, with v1.1.1 tooling. The benchmark is provider-neutral. It was first built for Brida Reflex, a hosted service that has since been archived; the benchmark itself stays open and stable.
 
 > ReflexBench does not publish a single "best model" score. Semantic quality, calibration, language consistency, option-order robustness, cardinality, failures, latency boundaries and harness/policy value are reported separately.
 
@@ -150,7 +150,7 @@ See [examples/web-search-evidence-gate/README.md](examples/web-search-evidence-g
 - `manifests/` — frozen corpus/procedure identities.
 - `results/v1/` — machine-readable reference receipts.
 - `docs/` — benchmark card, methodology, Core contract and research reports.
-- `release/v1-manifest.json` — file hashes for the `v1.0.0` tag; `release/v1.1-manifest.json` — file hashes for the `v1.1.0` tag.
+- `release/v1-manifest.json` — file hashes for the `v1.0.0` tag; `release/v1.1-manifest.json` — file hashes for the `v1.1.0` tag; `release/v1.1.1-manifest.json` — file hashes for the `v1.1.1` tag.
 
 ## What is deliberately not open here
 
@@ -164,7 +164,7 @@ The public [`brida-ai/reflex`](https://github.com/brida-ai/reflex) registry and 
 
 ## Status
 
-**The ReflexBench v1.0.0 benchmark definition is stable** and stays open under Apache-2.0. The current tooling release is v1.1.0.
+**The ReflexBench v1.0.0 benchmark definition is stable** and stays open under Apache-2.0. The current tooling release is v1.1.1.
 
 Brida Reflex, the hosted service that first consumed this methodology, was archived in November 2026, and its evaluator now runs inside Brida ([notice](https://www.brida.ai/reflex)). That does not change this benchmark: the frozen corpora, harness, receipts and submission workflow are unaffected, and new results on the exact v1 protocol can still land in `v1.x`. The hashes in [`release/v1-manifest.json`](release/v1-manifest.json) describe the `v1.0.0` tag. Tooling and catalog changes since then are listed in [CHANGELOG.md](CHANGELOG.md); they do not change the v1.0.0 benchmark definition.
 
