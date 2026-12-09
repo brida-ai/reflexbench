@@ -4,7 +4,7 @@
 
 ReflexBench measures engines such as **TypeSafe Jev, Laya, Reflex/Qwen, Kev, jeff and Verdict** on typed **Choice, Score and Noul/Binary** decisions. It also measures a separate question: how much operational value can a small deterministic **Reflex Core** policy add without changing the model response?
 
-This repository contains **ReflexBench v1.0.0**, the first stable public benchmark release. The benchmark is provider-neutral. It was first built for Brida Reflex, a hosted service that has since been archived; the benchmark itself stays open and stable.
+This repository contains the **ReflexBench v1.0.0** benchmark definition, the first stable public benchmark release, with v1.1.0 tooling. The benchmark is provider-neutral. It was first built for Brida Reflex, a hosted service that has since been archived; the benchmark itself stays open and stable.
 
 > ReflexBench does not publish a single "best model" score. Semantic quality, calibration, language consistency, option-order robustness, cardinality, failures, latency boundaries and harness/policy value are reported separately.
 
@@ -69,14 +69,14 @@ A model-specific prompt rewrite, semantic adapter or extra inference pass is **n
 
 Maintaining a System One or typed-decision model? Run the frozen protocol and submit a reproducible result. See **[SUBMIT_A_MODEL.md](SUBMIT_A_MODEL.md)** for the adapter contract, identity/provenance requirements, receipt rules and result-PR workflow.
 
-Accepted public results may use the **Evaluated on ReflexBench v1** badge; acceptance records reproducible evidence and is not an endorsement or universal ranking.
+Results published in the submission catalog may use the optional **Evaluated on ReflexBench v1** badge. Publication records reproducible evidence; it is not an endorsement or a universal ranking.
 
-Published receipts go into an append-only [public submission catalog](docs/SUBMISSION_INDEX_V1.md). Every receipt is replayed offline in CI. Each result is labelled with one of four statuses:
+New external receipts go into an append-only [public submission catalog](docs/SUBMISSION_INDEX_V1.md), where CI replays every record offline. The v1.0.0 reference receipts in `results/v1/` are not in the catalog and are not replayed in CI. Each catalog result is labelled with one of four statuses:
 
 - **self-reported:** the submitting lab ran the model;
-- **reproduced:** a maintainer ran the same pinned engine revision. The reproducer's numbers are shown, and row-level agreement with the original receipt is published, with no tolerance threshold;
+- **reproduced:** a maintainer re-ran the same pinned engine revision. The reproducer's numbers are shown, and row-level agreement with the original receipt is published as measured, with no tolerance threshold. The label does not depend on how closely they agree;
 - **superseded:** the result was replaced by a later receipt;
-- **withdrawn:** the result was removed from listing.
+- **withdrawn:** the result was withdrawn. It stays in the listing, marked `withdrawn`.
 
 Published records are never rewritten.
 
@@ -84,7 +84,7 @@ For model labs, evaluation platforms and bulk integrations, see **[FOR_LABS.md](
 
 For benchmark aggregators and automated catalogs, [`benchmark.json`](benchmark.json) and [`leaderboards/v1.json`](leaderboards/v1.json) provide stable machine-readable discovery. See [`docs/INTEGRATORS.md`](docs/INTEGRATORS.md).
 
-Use the repository-hosted badge after an accepted public result:
+Use the repository-hosted badge after a result is published in the catalog:
 
 ```markdown
 [![Evaluated on ReflexBench v1](https://raw.githubusercontent.com/brida-ai/reflexbench/main/assets/evaluated-on-reflexbench-v1.svg)](https://github.com/brida-ai/reflexbench)
@@ -148,7 +148,7 @@ See [examples/web-search-evidence-gate/README.md](examples/web-search-evidence-g
 - `manifests/` — frozen corpus/procedure identities.
 - `results/v1/` — machine-readable reference receipts.
 - `docs/` — benchmark card, methodology, Core contract and research reports.
-- `release/v1-manifest.json` — hashes for the exported RC.
+- `release/v1-manifest.json` — file hashes for the `v1.0.0` tag; `release/v1.1-manifest.json` — file hashes for the `v1.1.0` tag.
 
 ## What is deliberately not open here
 
@@ -162,7 +162,7 @@ The public [`brida-ai/reflex`](https://github.com/brida-ai/reflex) registry and 
 
 ## Status
 
-**ReflexBench v1.0.0 is stable** and stays open under Apache-2.0.
+**The ReflexBench v1.0.0 benchmark definition is stable** and stays open under Apache-2.0. The current tooling release is v1.1.0.
 
 Brida Reflex, the hosted service that first consumed this methodology, was archived in November 2026, and its evaluator now runs inside Brida ([notice](https://www.brida.ai/reflex)). That does not change this benchmark: the frozen corpora, harness, receipts and submission workflow are unaffected, and new results on the exact v1 protocol can still land in `v1.x`. The hashes in [`release/v1-manifest.json`](release/v1-manifest.json) describe the `v1.0.0` tag. Tooling and catalog changes since then are listed in [CHANGELOG.md](CHANGELOG.md); they do not change the v1.0.0 benchmark definition.
 

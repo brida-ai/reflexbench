@@ -79,9 +79,9 @@ later records and events, and is derived into
 | Listing | Meaning |
 | --- | --- |
 | `self-reported` | The submitter ran the model; the receipt replays consistently offline. |
-| `reproduced` | A maintainer ran the same engine and revision on the same lane and published a second receipt that is still current. Applies to both records. |
+| `reproduced` | A maintainer re-ran the same engine and revision on the same lane and published a second receipt that is still current. Applies to both records, whatever the row-level agreement. |
 | `superseded` | A later record of the same engine and lane replaces this one, for example a rerun pinned to a full commit. |
-| `withdrawn` | The record is no longer listed as a result, with the reason in the event note. |
+| `withdrawn` | The record no longer counts as a result. It stays in the listing, marked `withdrawn`, with the reason in the event note. |
 
 Precedence is withdrawn, superseded, reproduced, then self-reported.
 
@@ -91,9 +91,11 @@ use the same lane, corpus, engine owner, engine name and a pinned engine
 revision. A pinned revision is a full 40-hex commit or a 64-hex SHA-256
 (optionally `sha256:`-prefixed); branch names, `local`, `HEAD` and short
 hashes are rejected. It must reference an earlier original submission, not
-another reproduction, and come from a separate run: a receipt whose content
-or rows equal an indexed receipt is rejected. A withdrawn or superseded
-reproduction no longer credits the original.
+another reproduction. A receipt whose content or rows equal an indexed
+receipt is rejected; that is the only automated check that the reproduction
+is a separate run. The re-run itself is asserted by the reviewing
+maintainer: the catalog does not record who submitted a record. A withdrawn
+or superseded reproduction no longer credits the original.
 
 Each listing entry carries its own replayed `metrics` (completion rate,
 semantic and operational accuracy, formal gate status). When a current
