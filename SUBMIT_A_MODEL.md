@@ -73,6 +73,8 @@ python3 tools/check_claims.py .
 python3 tools/check_public_release.py .
 ```
 
+For the three Brida-authored v1 corpus lanes, see the [offline receipt review guide](docs/RECEIPT_REVIEW_V1.md). It separates receipt consistency, formal gate passage, and independent inference reproduction. The primary 111-case public-hard lane is separate.
+
 ## 6. Open a result PR
 
 A result PR should contain:
