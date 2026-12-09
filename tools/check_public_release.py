@@ -4,7 +4,7 @@ import re,sys
 root=Path(sys.argv[1] if len(sys.argv)>1 else '.').resolve()
 bad=[]
 path_parts=('private-v2','private-use-case','hidden-gate','brida-b2','models/')
-home=re.compile(rb'/(?:home|Users)/[A-Za-z0-9._-]+/')
+home=re.compile(rb'/(?:home|Users|Volumes)/[A-Za-z0-9._-]+/')
 needles=(b'jv_live_',b'gho_',b'sk_live_',b'BEGIN PRIVATE KEY',b'SUPABASE_SERVICE_ROLE_KEY',b'RAILWAY_TOKEN')
 for p in root.rglob('*'):
     if not p.is_file() or '.git' in p.parts or '__pycache__' in p.parts or p.suffix in {'.pyc','.pyo'}: continue
