@@ -44,7 +44,19 @@ Every submitted result must identify, when observable:
 - date of execution;
 - retry/failure behavior.
 
-Do not use an ambiguous wire alias as model identity.
+Do not use an ambiguous wire alias as model identity. Pass the full repository commit you will publish as `--engine-revision`, not `local` or `main`: a receipt can only be bound to a checkpoint it names, and serving code can change between commits that share the same weights.
+
+### Lane-specific runner flags
+
+Some frozen lanes predeclare their transport behavior. The runner defaults to zero retries, so pass the frozen values explicitly:
+
+| Lane | Corpus | Required transport flags |
+| --- | --- | --- |
+| Public110 | `corpora/reflex-public-fixtures-8e2eafa.jsonl` | none (defaults) |
+| Workflow Gate v1 | `corpora/reflex-core-v1-workflow-gate-v1.jsonl` | none (defaults) |
+| Workflow Gate v2 | `corpora/reflex-core-v1-workflow-gate-v2.jsonl` | `--transport-retries 2 --transport-retry-backoff-ms 2000` |
+
+The runner refuses a frozen lane whose predeclared retry policy does not match. The frozen evaluator would otherwise record the receipt as a formal gate failure even if no transport error occurred. `--allow-procedure-deviation` exists only to produce a knowingly non-conformant receipt.
 
 ## 4. Keep failures
 

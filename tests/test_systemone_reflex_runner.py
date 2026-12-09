@@ -80,3 +80,54 @@ class TransportRetryTest(unittest.TestCase):
 
 
 if __name__=='__main__': unittest.main()
+
+
+class FrozenRetryPolicyPreflightTest(unittest.TestCase):
+    ROOT=__import__('pathlib').Path(__file__).resolve().parents[1]
+
+    def sha(self,name):
+        import hashlib
+        return hashlib.sha256((self.ROOT/'corpora'/name).read_bytes()).hexdigest()
+
+    def test_missing_manifests_directory_is_reported_not_silently_passed(self):
+        import tempfile
+        from pathlib import Path
+        from systemone_reflex_runner import frozen_retry_policy_mismatch
+        with tempfile.TemporaryDirectory() as tmp:
+            msg=frozen_retry_policy_mismatch(self.sha('reflex-public-fixtures-8e2eafa.jsonl'),0,0.0,Path(tmp)/'absent')
+        self.assertIsNotNone(msg)
+        self.assertIn('cannot verify',msg)
+
+    def test_gate_v2_with_runner_defaults_is_rejected_with_exact_flags(self):
+        from systemone_reflex_runner import frozen_retry_policy_mismatch
+        msg=frozen_retry_policy_mismatch(self.sha('reflex-core-v1-workflow-gate-v2.jsonl'),0,0.0)
+        self.assertIsNotNone(msg)
+        self.assertIn('--transport-retries 2 --transport-retry-backoff-ms 2000',msg)
+
+    def test_gate_v2_partial_match_is_still_rejected(self):
+        from systemone_reflex_runner import frozen_retry_policy_mismatch
+        sha=self.sha('reflex-core-v1-workflow-gate-v2.jsonl')
+        self.assertIsNotNone(frozen_retry_policy_mismatch(sha,2,0.0))
+        self.assertIsNotNone(frozen_retry_policy_mismatch(sha,0,2000.0))
+
+    def test_gate_v2_with_frozen_policy_passes(self):
+        from systemone_reflex_runner import frozen_retry_policy_mismatch
+        self.assertIsNone(frozen_retry_policy_mismatch(self.sha('reflex-core-v1-workflow-gate-v2.jsonl'),2,2000.0))
+
+    def test_corpora_without_predeclared_policy_are_unconstrained(self):
+        from systemone_reflex_runner import frozen_retry_policy_mismatch
+        for name in ('reflex-core-v1-workflow-gate-v1.jsonl','reflex-public-fixtures-8e2eafa.jsonl'):
+            self.assertIsNone(frozen_retry_policy_mismatch(self.sha(name),0,0.0),name)
+
+    def test_cli_fails_closed_before_any_request(self):
+        import sys
+        from unittest import mock
+        import systemone_reflex_runner as runner
+        argv=['runner','--corpus',str(self.ROOT/'corpora'/'reflex-core-v1-workflow-gate-v2.jsonl'),
+              '--registry','/nonexistent','--base-url','http://127.0.0.1:9','--engine','x',
+              '--engine-revision','x','--output','/nonexistent/out.json']
+        with mock.patch.object(sys,'argv',argv), \
+             mock.patch.object(runner,'SystemOneHttpClient',side_effect=AssertionError('no request expected')):
+            with self.assertRaises(SystemExit) as ctx:
+                runner.main()
+        self.assertIn('--transport-retries 2',str(ctx.exception.code))
