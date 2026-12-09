@@ -60,6 +60,12 @@ class TestReceiptReplay(unittest.TestCase):
     def test_accepts_answer_forms_the_frozen_policy_accepts(self):
         binary=self.recipes["example"]
         audit.validate_answer({"type":"noul","probabilities":{"true":.9,"false":.1}},binary,"binary")
+        for key in ("noul","probability","probabilityTrue","probability_true"):
+            audit.validate_answer({"type":"noul",key:.8},binary,key)
+        # Stricter than the policy, which would clamp these: the audit rejects them.
+        for bad in (1.5,-0.1,"0.8",None):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                audit.validate_answer({"type":"noul","probabilityTrue":bad},binary,"binary")
         choice={"questions":{"q":{"type":"choice","criteria":{"a":"A","b":"B"}}},
                 "declarative_policy":{"type":"choice","questionId":"q","branches":{"a":"x","b":"y"}}}
         audit.validate_answer({"type":"choice","probabilities":{"a":.3,"b":.7}},choice,"choice")

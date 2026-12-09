@@ -34,7 +34,17 @@ ranges and supplied vector labels/mass; summary and slice consistency; and
 request/retry accounting. Missing failure transport metadata remains visible.
 It covers the current receipt schema, all questions, no ensemble and no
 native permutations. Older receipt formats and other experimental ablations
-require separate review, not silent conversion.
+require separate review, not silent conversion. Most v1.0.0 reference
+receipts in `results/v1/` predate the current schema, so this tool does not
+replay them.
+
+The audit is stricter than the frozen policy, which clamps out-of-range
+probabilities and ignores probability mass. It rejects binary probabilities
+outside [0, 1], non-numeric probability entries, and probability vectors
+whose sum differs from 1 by more than 1e-5; the frozen metrics renormalise
+such vectors instead. The 1e-5 threshold is a format check of this tool,
+not part of the v1.0.0 benchmark definition. Receipts from engines that
+round probabilities to two to four decimals fail it.
 
 Public110 contains historical repeated case labels: match by frozen row
 index, not label alone. The workflow gates require unique case IDs. Rows and

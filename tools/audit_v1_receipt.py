@@ -87,7 +87,10 @@ def validate_answer(answer, recipe, label):
         c = answer["confidence"]
         require(number(c) and 0 <= c <= 1, f"{label}: invalid confidence")
     if kind == "binary":
-        p = answer.get("noul", answer.get("probability"))
+        # The frozen policy accepts these keys. The audit takes the first one present
+        # and, unlike the policy, requires it to be a number in [0, 1].
+        p = next((answer[k] for k in ("noul", "probability", "probabilityTrue", "probability_true")
+                  if k in answer), None)
         if p is None and isinstance(answer.get("probabilities"), dict):
             p = answer["probabilities"].get("true")  # the frozen policy accepts this form too
         require(number(p) and 0 <= p <= 1, f"{label}: invalid binary probability")
