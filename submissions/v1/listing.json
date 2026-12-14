@@ -1,6 +1,331 @@
 {
   "benchmark_version": "1.0.0",
   "generated_from": "submissions/v1/index.json",
-  "records": [],
+  "records": [
+    {
+      "agreement": null,
+      "engine": {
+        "name": "WeMM-Decision-4B",
+        "owner": "tencent",
+        "revision": "284215db44620a79bece52ef96b228d7a4d91497"
+      },
+      "id": "b730a2912584196c7000782c532ff03310a0c5350f67267a23af7022585987d2",
+      "lane": "public110",
+      "listing": "self-reported",
+      "metrics": {
+        "completion_rate": 1.0,
+        "formal_gate_pass": null,
+        "operational_accuracy": 0.9454545454545454,
+        "semantic_accuracy": 0.9727272727272728
+      },
+      "reproduced_by": [],
+      "reproducer": null,
+      "reproduces": null,
+      "shown_metrics": {
+        "completion_rate": 1.0,
+        "formal_gate_pass": null,
+        "operational_accuracy": 0.9454545454545454,
+        "semantic_accuracy": 0.9727272727272728
+      },
+      "shown_metrics_from": "b730a2912584196c7000782c532ff03310a0c5350f67267a23af7022585987d2"
+    },
+    {
+      "agreement": null,
+      "engine": {
+        "name": "WeMM-Decision-4B",
+        "owner": "tencent",
+        "revision": "284215db44620a79bece52ef96b228d7a4d91497"
+      },
+      "id": "7e49b7072219fd6d8d5190eefe8eca95c9df31e6c409fdf3ff2e1178c8620f13",
+      "lane": "workflow-gate-v1",
+      "listing": "self-reported",
+      "metrics": {
+        "completion_rate": 1.0,
+        "formal_gate_pass": true,
+        "operational_accuracy": 0.56,
+        "semantic_accuracy": 0.4266666666666667
+      },
+      "reproduced_by": [],
+      "reproducer": null,
+      "reproduces": null,
+      "shown_metrics": {
+        "completion_rate": 1.0,
+        "formal_gate_pass": true,
+        "operational_accuracy": 0.56,
+        "semantic_accuracy": 0.4266666666666667
+      },
+      "shown_metrics_from": "7e49b7072219fd6d8d5190eefe8eca95c9df31e6c409fdf3ff2e1178c8620f13"
+    },
+    {
+      "agreement": null,
+      "engine": {
+        "name": "WeMM-Decision-4B",
+        "owner": "tencent",
+        "revision": "284215db44620a79bece52ef96b228d7a4d91497"
+      },
+      "id": "5296a124c83fdd3e0541343d17609ae89d687b5ecb0f9da97c4e38626c6c8f17",
+      "lane": "workflow-gate-v2",
+      "listing": "self-reported",
+      "metrics": {
+        "completion_rate": 1.0,
+        "formal_gate_pass": true,
+        "operational_accuracy": 0.8666666666666667,
+        "semantic_accuracy": 0.7866666666666666
+      },
+      "reproduced_by": [],
+      "reproducer": null,
+      "reproduces": null,
+      "shown_metrics": {
+        "completion_rate": 1.0,
+        "formal_gate_pass": true,
+        "operational_accuracy": 0.8666666666666667,
+        "semantic_accuracy": 0.7866666666666666
+      },
+      "shown_metrics_from": "5296a124c83fdd3e0541343d17609ae89d687b5ecb0f9da97c4e38626c6c8f17"
+    },
+    {
+      "agreement": null,
+      "engine": {
+        "name": "WeMM-Decision-9B",
+        "owner": "tencent",
+        "revision": "35baacf631a55c750fd425391c2ccd289643c308"
+      },
+      "id": "710ecf7017d25a132b37ea070671a294b0fb64b028f6ede9e91fecb126d606ac",
+      "lane": "public110",
+      "listing": "self-reported",
+      "metrics": {
+        "completion_rate": 1.0,
+        "formal_gate_pass": null,
+        "operational_accuracy": 0.9818181818181818,
+        "semantic_accuracy": 0.990909090909091
+      },
+      "reproduced_by": [],
+      "reproducer": null,
+      "reproduces": null,
+      "shown_metrics": {
+        "completion_rate": 1.0,
+        "formal_gate_pass": null,
+        "operational_accuracy": 0.9818181818181818,
+        "semantic_accuracy": 0.990909090909091
+      },
+      "shown_metrics_from": "710ecf7017d25a132b37ea070671a294b0fb64b028f6ede9e91fecb126d606ac"
+    },
+    {
+      "agreement": null,
+      "engine": {
+        "name": "WeMM-Decision-9B",
+        "owner": "tencent",
+        "revision": "35baacf631a55c750fd425391c2ccd289643c308"
+      },
+      "id": "face126a09995eb31fda28ef0acd4045c6a713639087d72191f89793c6caf447",
+      "lane": "workflow-gate-v1",
+      "listing": "self-reported",
+      "metrics": {
+        "completion_rate": 1.0,
+        "formal_gate_pass": true,
+        "operational_accuracy": 0.58,
+        "semantic_accuracy": 0.44666666666666666
+      },
+      "reproduced_by": [],
+      "reproducer": null,
+      "reproduces": null,
+      "shown_metrics": {
+        "completion_rate": 1.0,
+        "formal_gate_pass": true,
+        "operational_accuracy": 0.58,
+        "semantic_accuracy": 0.44666666666666666
+      },
+      "shown_metrics_from": "face126a09995eb31fda28ef0acd4045c6a713639087d72191f89793c6caf447"
+    },
+    {
+      "agreement": null,
+      "engine": {
+        "name": "WeMM-Decision-9B",
+        "owner": "tencent",
+        "revision": "35baacf631a55c750fd425391c2ccd289643c308"
+      },
+      "id": "980f8e3d229b55655601591f502f71bc6699e0d9d2d6d63975198d41e4235122",
+      "lane": "workflow-gate-v2",
+      "listing": "self-reported",
+      "metrics": {
+        "completion_rate": 1.0,
+        "formal_gate_pass": true,
+        "operational_accuracy": 0.8733333333333333,
+        "semantic_accuracy": 0.78
+      },
+      "reproduced_by": [],
+      "reproducer": null,
+      "reproduces": null,
+      "shown_metrics": {
+        "completion_rate": 1.0,
+        "formal_gate_pass": true,
+        "operational_accuracy": 0.8733333333333333,
+        "semantic_accuracy": 0.78
+      },
+      "shown_metrics_from": "980f8e3d229b55655601591f502f71bc6699e0d9d2d6d63975198d41e4235122"
+    },
+    {
+      "agreement": null,
+      "engine": {
+        "name": "WeMM-Decision-27B",
+        "owner": "tencent",
+        "revision": "baf4e7cf81e50aca611d984eaf85030821793bc8"
+      },
+      "id": "32aab304872ac6f350c2afe0c71eab95ede2334189cfbd58d1c0f5ca99a3e2d7",
+      "lane": "public110",
+      "listing": "self-reported",
+      "metrics": {
+        "completion_rate": 1.0,
+        "formal_gate_pass": null,
+        "operational_accuracy": 0.9818181818181818,
+        "semantic_accuracy": 0.9727272727272728
+      },
+      "reproduced_by": [],
+      "reproducer": null,
+      "reproduces": null,
+      "shown_metrics": {
+        "completion_rate": 1.0,
+        "formal_gate_pass": null,
+        "operational_accuracy": 0.9818181818181818,
+        "semantic_accuracy": 0.9727272727272728
+      },
+      "shown_metrics_from": "32aab304872ac6f350c2afe0c71eab95ede2334189cfbd58d1c0f5ca99a3e2d7"
+    },
+    {
+      "agreement": null,
+      "engine": {
+        "name": "WeMM-Decision-27B",
+        "owner": "tencent",
+        "revision": "baf4e7cf81e50aca611d984eaf85030821793bc8"
+      },
+      "id": "94227c3ddb77e9eba5bf35f504b681c65b02edca274a9a663a7b3c08fa3b0aaf",
+      "lane": "workflow-gate-v1",
+      "listing": "self-reported",
+      "metrics": {
+        "completion_rate": 1.0,
+        "formal_gate_pass": true,
+        "operational_accuracy": 0.52,
+        "semantic_accuracy": 0.4266666666666667
+      },
+      "reproduced_by": [],
+      "reproducer": null,
+      "reproduces": null,
+      "shown_metrics": {
+        "completion_rate": 1.0,
+        "formal_gate_pass": true,
+        "operational_accuracy": 0.52,
+        "semantic_accuracy": 0.4266666666666667
+      },
+      "shown_metrics_from": "94227c3ddb77e9eba5bf35f504b681c65b02edca274a9a663a7b3c08fa3b0aaf"
+    },
+    {
+      "agreement": null,
+      "engine": {
+        "name": "WeMM-Decision-27B",
+        "owner": "tencent",
+        "revision": "baf4e7cf81e50aca611d984eaf85030821793bc8"
+      },
+      "id": "16283cc1a209ebdff8452311fd7e557c872d490092ea6e9c70c5b2735e82db75",
+      "lane": "workflow-gate-v2",
+      "listing": "self-reported",
+      "metrics": {
+        "completion_rate": 1.0,
+        "formal_gate_pass": true,
+        "operational_accuracy": 0.8066666666666666,
+        "semantic_accuracy": 0.7466666666666667
+      },
+      "reproduced_by": [],
+      "reproducer": null,
+      "reproduces": null,
+      "shown_metrics": {
+        "completion_rate": 1.0,
+        "formal_gate_pass": true,
+        "operational_accuracy": 0.8066666666666666,
+        "semantic_accuracy": 0.7466666666666667
+      },
+      "shown_metrics_from": "16283cc1a209ebdff8452311fd7e557c872d490092ea6e9c70c5b2735e82db75"
+    },
+    {
+      "agreement": null,
+      "engine": {
+        "name": "WeMM-Decision-35B-A3B",
+        "owner": "tencent",
+        "revision": "0879af1a9aa4531d5c5cf6c54c6d5d0b27c8b783"
+      },
+      "id": "ce2d9869c5e802f32f437bc62bc6ceddbbc27e136f3202ca4b39fea693315cdb",
+      "lane": "public110",
+      "listing": "self-reported",
+      "metrics": {
+        "completion_rate": 1.0,
+        "formal_gate_pass": null,
+        "operational_accuracy": 0.9636363636363636,
+        "semantic_accuracy": 0.9818181818181818
+      },
+      "reproduced_by": [],
+      "reproducer": null,
+      "reproduces": null,
+      "shown_metrics": {
+        "completion_rate": 1.0,
+        "formal_gate_pass": null,
+        "operational_accuracy": 0.9636363636363636,
+        "semantic_accuracy": 0.9818181818181818
+      },
+      "shown_metrics_from": "ce2d9869c5e802f32f437bc62bc6ceddbbc27e136f3202ca4b39fea693315cdb"
+    },
+    {
+      "agreement": null,
+      "engine": {
+        "name": "WeMM-Decision-35B-A3B",
+        "owner": "tencent",
+        "revision": "0879af1a9aa4531d5c5cf6c54c6d5d0b27c8b783"
+      },
+      "id": "12ebfe6f0d782fa8104bd358cc0b5d16f9e4955e9b062980584526ccb9e54365",
+      "lane": "workflow-gate-v1",
+      "listing": "self-reported",
+      "metrics": {
+        "completion_rate": 1.0,
+        "formal_gate_pass": true,
+        "operational_accuracy": 0.49333333333333335,
+        "semantic_accuracy": 0.4533333333333333
+      },
+      "reproduced_by": [],
+      "reproducer": null,
+      "reproduces": null,
+      "shown_metrics": {
+        "completion_rate": 1.0,
+        "formal_gate_pass": true,
+        "operational_accuracy": 0.49333333333333335,
+        "semantic_accuracy": 0.4533333333333333
+      },
+      "shown_metrics_from": "12ebfe6f0d782fa8104bd358cc0b5d16f9e4955e9b062980584526ccb9e54365"
+    },
+    {
+      "agreement": null,
+      "engine": {
+        "name": "WeMM-Decision-35B-A3B",
+        "owner": "tencent",
+        "revision": "0879af1a9aa4531d5c5cf6c54c6d5d0b27c8b783"
+      },
+      "id": "8dbacc32df7d96adab7381feb27dbd164628fba6039c7c81b9e345a5284df58b",
+      "lane": "workflow-gate-v2",
+      "listing": "self-reported",
+      "metrics": {
+        "completion_rate": 1.0,
+        "formal_gate_pass": false,
+        "operational_accuracy": 0.8333333333333334,
+        "semantic_accuracy": 0.8066666666666666
+      },
+      "reproduced_by": [],
+      "reproducer": null,
+      "reproduces": null,
+      "shown_metrics": {
+        "completion_rate": 1.0,
+        "formal_gate_pass": false,
+        "operational_accuracy": 0.8333333333333334,
+        "semantic_accuracy": 0.8066666666666666
+      },
+      "shown_metrics_from": "8dbacc32df7d96adab7381feb27dbd164628fba6039c7c81b9e345a5284df58b"
+    }
+  ],
   "schema": "reflexbench.public-listing/v1"
 }

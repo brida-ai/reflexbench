@@ -1,0 +1,5504 @@
+{
+  "ablation": {
+    "choice_ensemble": "none",
+    "inter_request_delay_ms": 0.0,
+    "native_permutations": null,
+    "question_mode": "all",
+    "transport_retries": 0,
+    "transport_retry_backoff_ms": 0.0
+  },
+  "by_case_class": {
+    "ambiguous": {
+      "latency_ms": {
+        "mean": 266.05931110680103,
+        "p50": 168.56862977147102,
+        "p95": 647.1396498382092,
+        "p99": 656.5842218697071
+      },
+      "n": 50,
+      "operational_accuracy": 0.26,
+      "operational_correct": 13,
+      "review_or_uncertain": 6,
+      "semantic_accuracy": 0.14,
+      "semantic_correct": 7
+    },
+    "boundary": {
+      "latency_ms": {
+        "mean": 266.2106782197952,
+        "p50": 168.68476942181587,
+        "p95": 646.2547443807125,
+        "p99": 676.5956021845341
+      },
+      "n": 50,
+      "operational_accuracy": 0.32,
+      "operational_correct": 16,
+      "review_or_uncertain": 8,
+      "semantic_accuracy": 0.16,
+      "semantic_correct": 8
+    },
+    "clear": {
+      "latency_ms": {
+        "mean": 262.4742417037487,
+        "p50": 167.9980829358101,
+        "p95": 634.916927665472,
+        "p99": 667.8363047540188
+      },
+      "n": 50,
+      "operational_accuracy": 0.98,
+      "operational_correct": 49,
+      "review_or_uncertain": 1,
+      "semantic_accuracy": 0.98,
+      "semantic_correct": 49
+    }
+  },
+  "by_difficulty": {
+    "ambiguous": {
+      "latency_ms": {
+        "mean": 266.05931110680103,
+        "p50": 168.56862977147102,
+        "p95": 647.1396498382092,
+        "p99": 656.5842218697071
+      },
+      "n": 50,
+      "operational_accuracy": 0.26,
+      "operational_correct": 13,
+      "review_or_uncertain": 6,
+      "semantic_accuracy": 0.14,
+      "semantic_correct": 7
+    },
+    "boundary": {
+      "latency_ms": {
+        "mean": 266.2106782197952,
+        "p50": 168.68476942181587,
+        "p95": 646.2547443807125,
+        "p99": 676.5956021845341
+      },
+      "n": 50,
+      "operational_accuracy": 0.32,
+      "operational_correct": 16,
+      "review_or_uncertain": 8,
+      "semantic_accuracy": 0.16,
+      "semantic_correct": 8
+    },
+    "clear": {
+      "latency_ms": {
+        "mean": 262.4742417037487,
+        "p50": 167.9980829358101,
+        "p95": 634.916927665472,
+        "p99": 667.8363047540188
+      },
+      "n": 50,
+      "operational_accuracy": 0.98,
+      "operational_correct": 49,
+      "review_or_uncertain": 1,
+      "semantic_accuracy": 0.98,
+      "semantic_correct": 49
+    }
+  },
+  "by_evidence_class": {
+    "blind_synthetic_workflow": {
+      "latency_ms": {
+        "mean": 264.91474367678165,
+        "p50": 168.60437765717506,
+        "p95": 646.2547443807125,
+        "p99": 667.871005833149
+      },
+      "n": 150,
+      "operational_accuracy": 0.52,
+      "operational_correct": 78,
+      "review_or_uncertain": 15,
+      "semantic_accuracy": 0.4266666666666667,
+      "semantic_correct": 64
+    }
+  },
+  "by_language": {
+    "en": {
+      "latency_ms": {
+        "mean": 262.88578803340596,
+        "p50": 167.83148795366287,
+        "p95": 634.448416531086,
+        "p99": 667.871005833149
+      },
+      "n": 75,
+      "operational_accuracy": 0.56,
+      "operational_correct": 42,
+      "review_or_uncertain": 9,
+      "semantic_accuracy": 0.44,
+      "semantic_correct": 33
+    },
+    "es": {
+      "latency_ms": {
+        "mean": 266.94369932015735,
+        "p50": 169.0060831606388,
+        "p95": 647.1396498382092,
+        "p99": 665.4610000550747
+      },
+      "n": 75,
+      "operational_accuracy": 0.48,
+      "operational_correct": 36,
+      "review_or_uncertain": 6,
+      "semantic_accuracy": 0.41333333333333333,
+      "semantic_correct": 31
+    }
+  },
+  "by_policy_type": {
+    "binary": {
+      "latency_ms": {
+        "mean": 167.88711113234362,
+        "p50": 166.29252582788467,
+        "p95": 174.99330267310143,
+        "p99": 202.26605236530304
+      },
+      "n": 30,
+      "operational_accuracy": 0.5,
+      "operational_correct": 15,
+      "review_or_uncertain": 5,
+      "semantic_accuracy": 0.3333333333333333,
+      "semantic_correct": 10
+    },
+    "choice": {
+      "latency_ms": {
+        "mean": 327.67009341882334,
+        "p50": 169.29931193590164,
+        "p95": 656.5842218697071,
+        "p99": 667.871005833149
+      },
+      "n": 90,
+      "operational_accuracy": 0.4222222222222222,
+      "operational_correct": 38,
+      "review_or_uncertain": 10,
+      "semantic_accuracy": 0.32222222222222224,
+      "semantic_correct": 29
+    },
+    "score": {
+      "latency_ms": {
+        "mean": 173.67632699509463,
+        "p50": 167.67491772770882,
+        "p95": 200.52704215049744,
+        "p99": 202.65956595540047
+      },
+      "n": 30,
+      "operational_accuracy": 0.8333333333333334,
+      "operational_correct": 25,
+      "review_or_uncertain": 0,
+      "semantic_accuracy": 0.8333333333333334,
+      "semantic_correct": 25
+    }
+  },
+  "by_use_case": {
+    "content-quality-gate": {
+      "latency_ms": {
+        "mean": 173.67632699509463,
+        "p50": 167.67491772770882,
+        "p95": 200.52704215049744,
+        "p99": 202.65956595540047
+      },
+      "n": 30,
+      "operational_accuracy": 0.8333333333333334,
+      "operational_correct": 25,
+      "review_or_uncertain": 0,
+      "semantic_accuracy": 0.8333333333333334,
+      "semantic_correct": 25
+    },
+    "customer-support-ticket-triage": {
+      "latency_ms": {
+        "mean": 174.72648546099663,
+        "p50": 168.62891614437103,
+        "p95": 203.73662188649178,
+        "p99": 203.84274423122406
+      },
+      "n": 30,
+      "operational_accuracy": 0.4,
+      "operational_correct": 12,
+      "review_or_uncertain": 2,
+      "semantic_accuracy": 0.3333333333333333,
+      "semantic_correct": 10
+    },
+    "sales-lead-fit": {
+      "latency_ms": {
+        "mean": 167.88711113234362,
+        "p50": 166.29252582788467,
+        "p95": 174.99330267310143,
+        "p99": 202.26605236530304
+      },
+      "n": 30,
+      "operational_accuracy": 0.5,
+      "operational_correct": 15,
+      "review_or_uncertain": 5,
+      "semantic_accuracy": 0.3333333333333333,
+      "semantic_correct": 10
+    },
+    "semantic-data-consistency": {
+      "latency_ms": {
+        "mean": 169.32911525170007,
+        "p50": 168.43099892139435,
+        "p95": 170.27901113033295,
+        "p99": 200.03366470336914
+      },
+      "n": 30,
+      "operational_accuracy": 0.5333333333333333,
+      "operational_correct": 16,
+      "review_or_uncertain": 6,
+      "semantic_accuracy": 0.3333333333333333,
+      "semantic_correct": 10
+    },
+    "software-issue-triage": {
+      "latency_ms": {
+        "mean": 638.9546795437733,
+        "p50": 634.448416531086,
+        "p95": 667.871005833149,
+        "p99": 676.5956021845341
+      },
+      "n": 30,
+      "operational_accuracy": 0.3333333333333333,
+      "operational_correct": 10,
+      "review_or_uncertain": 2,
+      "semantic_accuracy": 0.3,
+      "semantic_correct": 9
+    }
+  },
+  "completion": {
+    "completed": 150,
+    "failed": 0,
+    "rate": 1.0
+  },
+  "corpus": {
+    "path_name": "reflex-core-v1-workflow-gate-v1.jsonl",
+    "rows": 150,
+    "sha256": "f6b84150f3a626e61323383e1fed85615202be1dc6bef3f6682cbc9bf87bbec4"
+  },
+  "engine": {
+    "id": "wemm-decision-27b",
+    "model": "WeMM-Decision-27B",
+    "revision": "baf4e7cf81e50aca611d984eaf85030821793bc8"
+  },
+  "failures": [],
+  "registry": {
+    "custom_reflex_manifest_sha256": "a0d21582d44ada9063b818e930a0d0d0dedfac56547d9fdb09825c13dd2a181e",
+    "revision": "8e2eafa413b1312ebc61c93ff4c6ebeb4c6d8ca4",
+    "use_cases": 5
+  },
+  "rows": [
+    {
+      "answer": {
+        "noul": 0.9999863629343125,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-01-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "qualified",
+      "index": 0,
+      "language": "en",
+      "latency_ms": 165.39417207241058,
+      "operational_branch": "qualified",
+      "operational_correct": true,
+      "policy_type": "binary",
+      "selected_probability": 0.9999863629343125,
+      "semantic_branch": "qualified",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.999989743873854,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-01-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "qualified",
+      "index": 1,
+      "language": "es",
+      "latency_ms": 168.58922317624092,
+      "operational_branch": "qualified",
+      "operational_correct": true,
+      "policy_type": "binary",
+      "selected_probability": 0.999989743873854,
+      "semantic_branch": "qualified",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.9999894284997544,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-02-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "qualified",
+      "index": 2,
+      "language": "en",
+      "latency_ms": 165.52113369107246,
+      "operational_branch": "qualified",
+      "operational_correct": true,
+      "policy_type": "binary",
+      "selected_probability": 0.9999894284997544,
+      "semantic_branch": "qualified",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.9999921892681503,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-02-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "qualified",
+      "index": 3,
+      "language": "es",
+      "latency_ms": 167.0391485095024,
+      "operational_branch": "qualified",
+      "operational_correct": true,
+      "policy_type": "binary",
+      "selected_probability": 0.9999921892681503,
+      "semantic_branch": "qualified",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.9999856305477197,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-03-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "qualified",
+      "index": 4,
+      "language": "en",
+      "latency_ms": 165.0994010269642,
+      "operational_branch": "qualified",
+      "operational_correct": true,
+      "policy_type": "binary",
+      "selected_probability": 0.9999856305477197,
+      "semantic_branch": "qualified",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.9999914728827893,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-03-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "qualified",
+      "index": 5,
+      "language": "es",
+      "latency_ms": 166.92662984132767,
+      "operational_branch": "qualified",
+      "operational_correct": true,
+      "policy_type": "binary",
+      "selected_probability": 0.9999914728827893,
+      "semantic_branch": "qualified",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 2.2558156447671597e-05,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-04-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "ignore",
+      "index": 6,
+      "language": "en",
+      "latency_ms": 164.89940136671066,
+      "operational_branch": "ignore",
+      "operational_correct": true,
+      "policy_type": "binary",
+      "selected_probability": 0.9999774418435523,
+      "semantic_branch": "ignore",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 1.7738686854769833e-05,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-04-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "ignore",
+      "index": 7,
+      "language": "es",
+      "latency_ms": 165.95108807086945,
+      "operational_branch": "ignore",
+      "operational_correct": true,
+      "policy_type": "binary",
+      "selected_probability": 0.9999822613131453,
+      "semantic_branch": "ignore",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 2.4020967945448647e-05,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-05-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "ignore",
+      "index": 8,
+      "language": "en",
+      "latency_ms": 164.1518883407116,
+      "operational_branch": "ignore",
+      "operational_correct": true,
+      "policy_type": "binary",
+      "selected_probability": 0.9999759790320546,
+      "semantic_branch": "ignore",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 1.9208838838533767e-05,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-05-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "ignore",
+      "index": 9,
+      "language": "es",
+      "latency_ms": 166.74967482686043,
+      "operational_branch": "ignore",
+      "operational_correct": true,
+      "policy_type": "binary",
+      "selected_probability": 0.9999807911611615,
+      "semantic_branch": "ignore",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.03271517975736811,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-06-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 10,
+      "language": "en",
+      "latency_ms": 164.99049961566925,
+      "operational_branch": "ignore",
+      "operational_correct": false,
+      "policy_type": "binary",
+      "selected_probability": 0.9672848202426318,
+      "semantic_branch": "ignore",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.025508779851947848,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-06-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 11,
+      "language": "es",
+      "latency_ms": 166.5716953575611,
+      "operational_branch": "ignore",
+      "operational_correct": false,
+      "policy_type": "binary",
+      "selected_probability": 0.9744912201480521,
+      "semantic_branch": "ignore",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.7206983732760922,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-07-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 12,
+      "language": "en",
+      "latency_ms": 165.27558490633965,
+      "operational_branch": "review",
+      "operational_correct": true,
+      "policy_type": "binary",
+      "selected_probability": 0.7206983732760922,
+      "semantic_branch": "qualified",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.841171336787512,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-07-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 13,
+      "language": "es",
+      "latency_ms": 166.2631332874298,
+      "operational_branch": "qualified",
+      "operational_correct": false,
+      "policy_type": "binary",
+      "selected_probability": 0.841171336787512,
+      "semantic_branch": "qualified",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.00242317521359213,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-08-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 14,
+      "language": "en",
+      "latency_ms": 165.43960198760033,
+      "operational_branch": "ignore",
+      "operational_correct": false,
+      "policy_type": "binary",
+      "selected_probability": 0.9975768247864079,
+      "semantic_branch": "ignore",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.001552113900017835,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-08-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 15,
+      "language": "es",
+      "latency_ms": 174.99330267310143,
+      "operational_branch": "ignore",
+      "operational_correct": false,
+      "policy_type": "binary",
+      "selected_probability": 0.9984478860999821,
+      "semantic_branch": "ignore",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.9008383482444778,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-09-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 16,
+      "language": "en",
+      "latency_ms": 166.1507785320282,
+      "operational_branch": "qualified",
+      "operational_correct": false,
+      "policy_type": "binary",
+      "selected_probability": 0.9008383482444778,
+      "semantic_branch": "qualified",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.9838095041151551,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-09-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 17,
+      "language": "es",
+      "latency_ms": 167.7842251956463,
+      "operational_branch": "qualified",
+      "operational_correct": false,
+      "policy_type": "binary",
+      "selected_probability": 0.9838095041151551,
+      "semantic_branch": "qualified",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.09334034283997672,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-10-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 18,
+      "language": "en",
+      "latency_ms": 166.29252582788467,
+      "operational_branch": "ignore",
+      "operational_correct": false,
+      "policy_type": "binary",
+      "selected_probability": 0.9066596571600233,
+      "semantic_branch": "ignore",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.010782531831579486,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-10-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 19,
+      "language": "es",
+      "latency_ms": 167.74435713887215,
+      "operational_branch": "ignore",
+      "operational_correct": false,
+      "policy_type": "binary",
+      "selected_probability": 0.9892174681684205,
+      "semantic_branch": "ignore",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.005055489935757155,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-11-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 20,
+      "language": "en",
+      "latency_ms": 166.44832491874695,
+      "operational_branch": "ignore",
+      "operational_correct": false,
+      "policy_type": "binary",
+      "selected_probability": 0.9949445100642429,
+      "semantic_branch": "ignore",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.0018911940276797915,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-11-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 21,
+      "language": "es",
+      "latency_ms": 168.56862977147102,
+      "operational_branch": "ignore",
+      "operational_correct": false,
+      "policy_type": "binary",
+      "selected_probability": 0.9981088059723202,
+      "semantic_branch": "ignore",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.245125412940979,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-12-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 22,
+      "language": "en",
+      "latency_ms": 202.26605236530304,
+      "operational_branch": "review",
+      "operational_correct": true,
+      "policy_type": "binary",
+      "selected_probability": 0.754874587059021,
+      "semantic_branch": "ignore",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.34785526990890503,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-12-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 23,
+      "language": "es",
+      "latency_ms": 166.92204773426056,
+      "operational_branch": "review",
+      "operational_correct": true,
+      "policy_type": "binary",
+      "selected_probability": 0.652144730091095,
+      "semantic_branch": "ignore",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.7786685360271611,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-13-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 24,
+      "language": "en",
+      "latency_ms": 165.84249958395958,
+      "operational_branch": "review",
+      "operational_correct": true,
+      "policy_type": "binary",
+      "selected_probability": 0.7786685360271611,
+      "semantic_branch": "qualified",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.9988368191944452,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-13-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 25,
+      "language": "es",
+      "latency_ms": 167.05098375678062,
+      "operational_branch": "qualified",
+      "operational_correct": false,
+      "policy_type": "binary",
+      "selected_probability": 0.9988368191944452,
+      "semantic_branch": "qualified",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.8075483917065205,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-14-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 26,
+      "language": "en",
+      "latency_ms": 165.81916436553,
+      "operational_branch": "review",
+      "operational_correct": true,
+      "policy_type": "binary",
+      "selected_probability": 0.8075483917065205,
+      "semantic_branch": "qualified",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.8499298132903734,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-14-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 27,
+      "language": "es",
+      "latency_ms": 167.89455711841583,
+      "operational_branch": "qualified",
+      "operational_correct": false,
+      "policy_type": "binary",
+      "selected_probability": 0.8499298132903734,
+      "semantic_branch": "qualified",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.9644488347736815,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-15-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 28,
+      "language": "en",
+      "latency_ms": 166.14064946770668,
+      "operational_branch": "qualified",
+      "operational_correct": false,
+      "policy_type": "binary",
+      "selected_probability": 0.9644488347736815,
+      "semantic_branch": "qualified",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "noul": 0.96223032249393,
+        "type": "noul"
+      },
+      "case_id": "sales-lead-fit-blind-15-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 29,
+      "language": "es",
+      "latency_ms": 167.83295944333076,
+      "operational_branch": "qualified",
+      "operational_correct": false,
+      "policy_type": "binary",
+      "selected_probability": 0.96223032249393,
+      "semantic_branch": "qualified",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "sales-lead-fit"
+    },
+    {
+      "answer": {
+        "choice": "urgent_human",
+        "confidence": 0.999456853506486,
+        "probabilities": {
+          "self_serve": 1.1880827490653618e-05,
+          "standard_queue": 4.049673527197681e-05,
+          "urgent_human": 0.9999476224372373
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-01-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "escalate",
+      "index": 30,
+      "language": "en",
+      "latency_ms": 167.17015579342842,
+      "operational_branch": "escalate",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.9999476224372373,
+      "semantic_branch": "escalate",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "urgent_human",
+        "confidence": 0.9993740429770669,
+        "probabilities": {
+          "self_serve": 1.3269306648582501e-05,
+          "standard_queue": 4.800751396820595e-05,
+          "urgent_human": 0.9999387231793833
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-01-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "escalate",
+      "index": 31,
+      "language": "es",
+      "latency_ms": 169.6215756237507,
+      "operational_branch": "escalate",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.9999387231793833,
+      "semantic_branch": "escalate",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "urgent_human",
+        "confidence": 0.999635625966627,
+        "probabilities": {
+          "self_serve": 6.1781642256541565e-06,
+          "standard_queue": 2.785615999840627e-05,
+          "urgent_human": 0.9999659656757759
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-02-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "escalate",
+      "index": 32,
+      "language": "en",
+      "latency_ms": 166.93871840834618,
+      "operational_branch": "escalate",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.9999659656757759,
+      "semantic_branch": "escalate",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "urgent_human",
+        "confidence": 0.9995828521329763,
+        "probabilities": {
+          "self_serve": 7.048006733883444e-06,
+          "standard_queue": 3.24287787770671e-05,
+          "urgent_human": 0.999960523214489
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-02-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "escalate",
+      "index": 33,
+      "language": "es",
+      "latency_ms": 167.9980829358101,
+      "operational_branch": "escalate",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.999960523214489,
+      "semantic_branch": "escalate",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "self_serve",
+        "confidence": 0.9997417956249831,
+        "probabilities": {
+          "self_serve": 0.9999763045716834,
+          "standard_queue": 2.136818024113772e-05,
+          "urgent_human": 2.3272480754294092e-06
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-03-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "self_serve",
+      "index": 34,
+      "language": "en",
+      "latency_ms": 168.7856838107109,
+      "operational_branch": "self_serve",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.9999763045716834,
+      "semantic_branch": "self_serve",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "self_serve",
+        "confidence": 0.9997026868865441,
+        "probabilities": {
+          "self_serve": 0.9999722796458729,
+          "standard_queue": 2.5376233266863334e-05,
+          "urgent_human": 2.344120860305254e-06
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-03-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "self_serve",
+      "index": 35,
+      "language": "es",
+      "latency_ms": 169.4689318537712,
+      "operational_branch": "self_serve",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.9999722796458729,
+      "semantic_branch": "self_serve",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "standard_queue",
+        "confidence": 0.9491484147130138,
+        "probabilities": {
+          "self_serve": 0.0098366187690731,
+          "standard_queue": 0.9901060442403189,
+          "urgent_human": 5.733699060805039e-05
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-04-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "queue",
+      "index": 36,
+      "language": "en",
+      "latency_ms": 167.83148795366287,
+      "operational_branch": "queue",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.9901060442403189,
+      "semantic_branch": "queue",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "standard_queue",
+        "confidence": 0.9706478169068606,
+        "probabilities": {
+          "self_serve": 0.00505017187585844,
+          "standard_queue": 0.994904116740542,
+          "urgent_human": 4.571138359951645e-05
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-04-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "queue",
+      "index": 37,
+      "language": "es",
+      "latency_ms": 168.5994677245617,
+      "operational_branch": "queue",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.994904116740542,
+      "semantic_branch": "queue",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "standard_queue",
+        "confidence": 0.9925345361338979,
+        "probabilities": {
+          "self_serve": 0.001016406951509469,
+          "standard_queue": 0.9989686278084493,
+          "urgent_human": 1.4965240041272434e-05
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-05-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "queue",
+      "index": 38,
+      "language": "en",
+      "latency_ms": 166.88887774944305,
+      "operational_branch": "queue",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.9989686278084493,
+      "semantic_branch": "queue",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "standard_queue",
+        "confidence": 0.9957336947983506,
+        "probabilities": {
+          "self_serve": 0.000528170220175237,
+          "standard_queue": 0.999457570014758,
+          "urgent_human": 1.4259765066725139e-05
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-05-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "queue",
+      "index": 39,
+      "language": "es",
+      "latency_ms": 167.40623861551285,
+      "operational_branch": "queue",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.999457570014758,
+      "semantic_branch": "queue",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "standard_queue",
+        "confidence": 0.9673429643108941,
+        "probabilities": {
+          "self_serve": 0.00015676694834821468,
+          "standard_queue": 0.9942957175951592,
+          "urgent_human": 0.005547515456492548
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-06-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 40,
+      "language": "en",
+      "latency_ms": 167.59269312024117,
+      "operational_branch": "queue",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9942957175951592,
+      "semantic_branch": "queue",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "standard_queue",
+        "confidence": 0.9510557468334168,
+        "probabilities": {
+          "self_serve": 0.00020632350782027567,
+          "standard_queue": 0.9906954412980171,
+          "urgent_human": 0.009098235194162599
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-06-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 41,
+      "language": "es",
+      "latency_ms": 169.82287168502808,
+      "operational_branch": "queue",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9906954412980171,
+      "semantic_branch": "queue",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "urgent_human",
+        "confidence": 0.7519715681398158,
+        "probabilities": {
+          "self_serve": 0.000443548487081334,
+          "standard_queue": 0.07590577238212837,
+          "urgent_human": 0.9236506791307904
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-07-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 42,
+      "language": "en",
+      "latency_ms": 168.6832271516323,
+      "operational_branch": "escalate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9236506791307904,
+      "semantic_branch": "escalate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "urgent_human",
+        "confidence": 0.8575164266365317,
+        "probabilities": {
+          "self_serve": 0.00023359494031797065,
+          "standard_queue": 0.03579919650648561,
+          "urgent_human": 0.9639672085531964
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-07-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 43,
+      "language": "es",
+      "latency_ms": 169.29931193590164,
+      "operational_branch": "escalate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9639672085531964,
+      "semantic_branch": "escalate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "standard_queue",
+        "confidence": 0.9485063393641135,
+        "probabilities": {
+          "self_serve": 0.009279839078089349,
+          "standard_queue": 0.9902711250660979,
+          "urgent_human": 0.0004490358558127135
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-08-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 44,
+      "language": "en",
+      "latency_ms": 198.6647993326187,
+      "operational_branch": "queue",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9902711250660979,
+      "semantic_branch": "queue",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "self_serve",
+        "confidence": 0.36406404177579266,
+        "probabilities": {
+          "self_serve": 0.5076934220950171,
+          "standard_queue": 0.49155600057688265,
+          "urgent_human": 0.0007505773281002102
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-08-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 45,
+      "language": "es",
+      "latency_ms": 203.73662188649178,
+      "operational_branch": "review",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.5076934220950171,
+      "semantic_branch": "self_serve",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "standard_queue",
+        "confidence": 0.3757468105548978,
+        "probabilities": {
+          "self_serve": 0.020764332651427624,
+          "standard_queue": 0.7005787622291364,
+          "urgent_human": 0.27865690511943597
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-09-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 46,
+      "language": "en",
+      "latency_ms": 169.85313966870308,
+      "operational_branch": "review",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.7005787622291364,
+      "semantic_branch": "queue",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "standard_queue",
+        "confidence": 0.5306536876558601,
+        "probabilities": {
+          "self_serve": 0.01811515262516379,
+          "standard_queue": 0.8287783444355888,
+          "urgent_human": 0.15310650293924738
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-09-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 47,
+      "language": "es",
+      "latency_ms": 170.68419232964516,
+      "operational_branch": "queue",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.8287783444355888,
+      "semantic_branch": "queue",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "standard_queue",
+        "confidence": 0.9978294018260737,
+        "probabilities": {
+          "self_serve": 7.703266885421616e-05,
+          "standard_queue": 0.999760724224231,
+          "urgent_human": 0.00016224310691475918
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-10-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 48,
+      "language": "en",
+      "latency_ms": 168.62891614437103,
+      "operational_branch": "queue",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.999760724224231,
+      "semantic_branch": "queue",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "standard_queue",
+        "confidence": 0.9982472462010886,
+        "probabilities": {
+          "self_serve": 0.00012620910256597778,
+          "standard_queue": 0.9998114114462161,
+          "urgent_human": 6.237945121786641e-05
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-10-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 49,
+      "language": "es",
+      "latency_ms": 198.6682005226612,
+      "operational_branch": "queue",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9998114114462161,
+      "semantic_branch": "queue",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "standard_queue",
+        "confidence": 0.9584754512216829,
+        "probabilities": {
+          "self_serve": 0.0017478025776478622,
+          "standard_queue": 0.9930043698653526,
+          "urgent_human": 0.005247827556999585
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-11-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 50,
+      "language": "en",
+      "latency_ms": 165.48460721969604,
+      "operational_branch": "queue",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9930043698653526,
+      "semantic_branch": "queue",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "standard_queue",
+        "confidence": 0.9531039413179389,
+        "probabilities": {
+          "self_serve": 0.002577908385133527,
+          "standard_queue": 0.9920196121934729,
+          "urgent_human": 0.005402479421393562
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-11-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 51,
+      "language": "es",
+      "latency_ms": 166.80897399783134,
+      "operational_branch": "queue",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9920196121934729,
+      "semantic_branch": "queue",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "standard_queue",
+        "confidence": 0.7752255806315169,
+        "probabilities": {
+          "self_serve": 0.0014418848645379656,
+          "standard_queue": 0.9351807587761816,
+          "urgent_human": 0.0633773563592805
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-12-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 52,
+      "language": "en",
+      "latency_ms": 167.14124009013176,
+      "operational_branch": "queue",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9351807587761816,
+      "semantic_branch": "queue",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "standard_queue",
+        "confidence": 0.7436314773346073,
+        "probabilities": {
+          "self_serve": 0.0013287012202198298,
+          "standard_queue": 0.9215717183098875,
+          "urgent_human": 0.07709958046989268
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-12-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 53,
+      "language": "es",
+      "latency_ms": 168.46918314695358,
+      "operational_branch": "queue",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9215717183098875,
+      "semantic_branch": "queue",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "urgent_human",
+        "confidence": 0.545131439001147,
+        "probabilities": {
+          "self_serve": 0.0021828541112238744,
+          "standard_queue": 0.1889018271351504,
+          "urgent_human": 0.8089153187536257
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-13-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 54,
+      "language": "en",
+      "latency_ms": 167.1680435538292,
+      "operational_branch": "escalate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.8089153187536257,
+      "semantic_branch": "escalate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "urgent_human",
+        "confidence": 0.6502055254854298,
+        "probabilities": {
+          "self_serve": 0.0019440807647119929,
+          "standard_queue": 0.12178285120052929,
+          "urgent_human": 0.8762730680347587
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-13-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 55,
+      "language": "es",
+      "latency_ms": 167.44038090109825,
+      "operational_branch": "escalate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.8762730680347587,
+      "semantic_branch": "escalate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "standard_queue",
+        "confidence": 0.983714643069089,
+        "probabilities": {
+          "self_serve": 0.0006078749348761347,
+          "standard_queue": 0.9976538883367853,
+          "urgent_human": 0.0017382367283386426
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-14-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 56,
+      "language": "en",
+      "latency_ms": 169.14229840040207,
+      "operational_branch": "queue",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9976538883367853,
+      "semantic_branch": "queue",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "standard_queue",
+        "confidence": 0.9908597023396716,
+        "probabilities": {
+          "self_serve": 0.000994121462600081,
+          "standard_queue": 0.9987736742280295,
+          "urgent_human": 0.00023220430937035997
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-14-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 57,
+      "language": "es",
+      "latency_ms": 200.70390403270721,
+      "operational_branch": "queue",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9987736742280295,
+      "semantic_branch": "queue",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "standard_queue",
+        "confidence": 0.7030577961570131,
+        "probabilities": {
+          "self_serve": 0.09932662543165732,
+          "standard_queue": 0.9003831741049478,
+          "urgent_human": 0.00029020046339479726
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-15-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 58,
+      "language": "en",
+      "latency_ms": 199.2499940097332,
+      "operational_branch": "queue",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9003831741049478,
+      "semantic_branch": "queue",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "standard_queue",
+        "confidence": 0.9547712187035378,
+        "probabilities": {
+          "self_serve": 0.00848017253330415,
+          "standard_queue": 0.9914440429627422,
+          "urgent_human": 7.578450395356074e-05
+        },
+        "type": "choice"
+      },
+      "case_id": "customer-support-ticket-triage-blind-15-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 59,
+      "language": "es",
+      "latency_ms": 203.84274423122406,
+      "operational_branch": "queue",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9914440429627422,
+      "semantic_branch": "queue",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "customer-support-ticket-triage"
+    },
+    {
+      "answer": {
+        "choice": "investigate",
+        "confidence": 0.9994829256414871,
+        "probabilities": {
+          "ask_author": 9.139257250931747e-06,
+          "backlog": 5.178823796781106e-05,
+          "close_review": 3.057635578208065e-06,
+          "investigate": 0.9999271249762904,
+          "product_decision": 8.88989291260774e-06
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-01-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "investigate_candidate",
+      "index": 60,
+      "language": "en",
+      "latency_ms": 632.4589736759663,
+      "operational_branch": "investigate_candidate",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.9999271249762904,
+      "semantic_branch": "investigate_candidate",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "investigate",
+        "confidence": 0.9993884381660493,
+        "probabilities": {
+          "ask_author": 1.1035705933872216e-05,
+          "backlog": 6.43337916434621e-05,
+          "close_review": 3.2474692930294007e-06,
+          "investigate": 0.9999120231330287,
+          "product_decision": 9.359900100905165e-06
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-01-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "investigate_candidate",
+      "index": 61,
+      "language": "es",
+      "latency_ms": 667.8363047540188,
+      "operational_branch": "investigate_candidate",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.9999120231330287,
+      "semantic_branch": "investigate_candidate",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "ask_author",
+        "confidence": 0.9998250768088156,
+        "probabilities": {
+          "ask_author": 0.9999775786524722,
+          "backlog": 1.1259314853305324e-06,
+          "close_review": 1.6284438930059845e-05,
+          "investigate": 3.586836720116048e-06,
+          "product_decision": 1.4241403923810723e-06
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-02-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "ask_author_candidate",
+      "index": 62,
+      "language": "en",
+      "latency_ms": 626.4418140053749,
+      "operational_branch": "ask_author_candidate",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.9999775786524722,
+      "semantic_branch": "ask_author_candidate",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "ask_author",
+        "confidence": 0.9998063932614507,
+        "probabilities": {
+          "ask_author": 0.9999749425253622,
+          "backlog": 1.2111032389606049e-06,
+          "close_review": 1.836878211623531e-05,
+          "investigate": 3.803558367162201e-06,
+          "product_decision": 1.674030915365222e-06
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-02-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "ask_author_candidate",
+      "index": 63,
+      "language": "es",
+      "latency_ms": 626.677118241787,
+      "operational_branch": "ask_author_candidate",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.9999749425253622,
+      "semantic_branch": "ask_author_candidate",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "product_decision",
+        "confidence": 0.9994458556550986,
+        "probabilities": {
+          "ask_author": 1.3301992893770376e-05,
+          "backlog": 6.379928757171364e-05,
+          "close_review": 1.8660528803389464e-06,
+          "investigate": 1.57692408244808e-06,
+          "product_decision": 0.9999194557425717
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-03-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "decision_review",
+      "index": 64,
+      "language": "en",
+      "latency_ms": 631.4753629267216,
+      "operational_branch": "decision_review",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.9999194557425717,
+      "semantic_branch": "decision_review",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "product_decision",
+        "confidence": 0.9994960287239684,
+        "probabilities": {
+          "ask_author": 1.2427237812282897e-05,
+          "backlog": 5.676750713354331e-05,
+          "close_review": 1.7729520940270916e-06,
+          "investigate": 1.4767360258090572e-06,
+          "product_decision": 0.9999275555669344
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-03-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "decision_review",
+      "index": 65,
+      "language": "es",
+      "latency_ms": 665.4610000550747,
+      "operational_branch": "decision_review",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.9999275555669344,
+      "semantic_branch": "decision_review",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "backlog",
+        "confidence": 0.785717950583541,
+        "probabilities": {
+          "ask_author": 0.0001495610680625394,
+          "backlog": 0.8928503091130388,
+          "close_review": 8.19988299182785e-05,
+          "investigate": 0.10653207800763051,
+          "product_decision": 0.000386052981349967
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-04-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "backlog_candidate",
+      "index": 66,
+      "language": "en",
+      "latency_ms": 624.9969862401485,
+      "operational_branch": "backlog_candidate",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.8928503091130388,
+      "semantic_branch": "backlog_candidate",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "investigate",
+        "confidence": 0.5668128261690671,
+        "probabilities": {
+          "ask_author": 0.0004508752855947559,
+          "backlog": 0.44473197624558486,
+          "close_review": 0.0001088801207861537,
+          "investigate": 0.5539943522087671,
+          "product_decision": 0.0007139161392670639
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-04-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "backlog_candidate",
+      "index": 67,
+      "language": "es",
+      "latency_ms": 631.7062638700008,
+      "operational_branch": "human_triage",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.5539943522087671,
+      "semantic_branch": "investigate_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "close_review",
+        "confidence": 0.9997078500115985,
+        "probabilities": {
+          "ask_author": 4.7173857410389785e-06,
+          "backlog": 4.817520662126566e-06,
+          "close_review": 0.9999615869697958,
+          "investigate": 2.40090561577634e-05,
+          "product_decision": 4.869067643311955e-06
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-05-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "close_review",
+      "index": 68,
+      "language": "en",
+      "latency_ms": 630.9337578713894,
+      "operational_branch": "close_review",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.9999615869697958,
+      "semantic_branch": "close_review",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "close_review",
+        "confidence": 0.9997621322371227,
+        "probabilities": {
+          "ask_author": 3.942199893907711e-06,
+          "backlog": 3.8349445449417136e-06,
+          "close_review": 0.999969272233826,
+          "investigate": 1.929641857620964e-05,
+          "product_decision": 3.6542031588662275e-06
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-05-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "close_review",
+      "index": 69,
+      "language": "es",
+      "latency_ms": 634.916927665472,
+      "operational_branch": "close_review",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.999969272233826,
+      "semantic_branch": "close_review",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "ask_author",
+        "confidence": 0.9858085256087845,
+        "probabilities": {
+          "ask_author": 0.9967435382472499,
+          "backlog": 0.00016228623899706794,
+          "close_review": 1.9468285987734912e-05,
+          "investigate": 0.0030431154878988354,
+          "product_decision": 3.159173986638782e-05
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-06-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "human_triage",
+      "index": 70,
+      "language": "en",
+      "latency_ms": 628.8150064647198,
+      "operational_branch": "ask_author_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9967435382472499,
+      "semantic_branch": "ask_author_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "ask_author",
+        "confidence": 0.9848529696290674,
+        "probabilities": {
+          "ask_author": 0.9964591304246257,
+          "backlog": 0.0001220417984820026,
+          "close_review": 2.0013324293378704e-05,
+          "investigate": 0.0033610759288449565,
+          "product_decision": 3.773852375393538e-05
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-06-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "human_triage",
+      "index": 71,
+      "language": "es",
+      "latency_ms": 637.837253510952,
+      "operational_branch": "ask_author_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9964591304246257,
+      "semantic_branch": "ask_author_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "product_decision",
+        "confidence": 0.8873891491226515,
+        "probabilities": {
+          "ask_author": 0.022217825616922034,
+          "backlog": 0.0019585433200671244,
+          "close_review": 0.010892544235304351,
+          "investigate": 7.344583288782002e-05,
+          "product_decision": 0.9648576409948186
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-07-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "human_triage",
+      "index": 72,
+      "language": "en",
+      "latency_ms": 667.871005833149,
+      "operational_branch": "decision_review",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9648576409948186,
+      "semantic_branch": "decision_review",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "product_decision",
+        "confidence": 0.9110189593832464,
+        "probabilities": {
+          "ask_author": 0.017772416973831025,
+          "backlog": 0.00354828884254834,
+          "close_review": 0.004701068947231558,
+          "investigate": 6.500256660877676e-05,
+          "product_decision": 0.9739132226697803
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-07-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "human_triage",
+      "index": 73,
+      "language": "es",
+      "latency_ms": 646.2547443807125,
+      "operational_branch": "decision_review",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9739132226697803,
+      "semantic_branch": "decision_review",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "ask_author",
+        "confidence": 0.9354718158022849,
+        "probabilities": {
+          "ask_author": 0.9813887830592186,
+          "backlog": 0.004433162204495256,
+          "close_review": 0.00010344358097322442,
+          "investigate": 6.993591047934434e-05,
+          "product_decision": 0.014004675244833608
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-08-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "human_triage",
+      "index": 74,
+      "language": "en",
+      "latency_ms": 644.8862254619598,
+      "operational_branch": "ask_author_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9813887830592186,
+      "semantic_branch": "ask_author_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "ask_author",
+        "confidence": 0.9620855938168786,
+        "probabilities": {
+          "ask_author": 0.9902603653805524,
+          "backlog": 0.0026181421028742616,
+          "close_review": 5.829056320730033e-05,
+          "investigate": 3.334495550807762e-05,
+          "product_decision": 0.007029856997857949
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-08-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "human_triage",
+      "index": 75,
+      "language": "es",
+      "latency_ms": 639.1862072050571,
+      "operational_branch": "ask_author_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9902603653805524,
+      "semantic_branch": "ask_author_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "ask_author",
+        "confidence": 0.9973663380472485,
+        "probabilities": {
+          "ask_author": 0.999543942926725,
+          "backlog": 1.9717242616227792e-05,
+          "close_review": 4.887022698381899e-05,
+          "investigate": 8.305287155593233e-06,
+          "product_decision": 0.00037916431651935004
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-09-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "human_triage",
+      "index": 76,
+      "language": "en",
+      "latency_ms": 630.6284070014954,
+      "operational_branch": "ask_author_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.999543942926725,
+      "semantic_branch": "ask_author_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "ask_author",
+        "confidence": 0.9985059446345756,
+        "probabilities": {
+          "ask_author": 0.9997573279105785,
+          "backlog": 7.4647880878676884e-06,
+          "close_review": 2.711785137911984e-05,
+          "investigate": 5.272097101683417e-06,
+          "product_decision": 0.00020281735285288885
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-09-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "human_triage",
+      "index": 77,
+      "language": "es",
+      "latency_ms": 638.7845501303673,
+      "operational_branch": "ask_author_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9997573279105785,
+      "semantic_branch": "ask_author_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "product_decision",
+        "confidence": 0.4856976023854226,
+        "probabilities": {
+          "ask_author": 0.0012557456115292634,
+          "backlog": 0.0024159815348411087,
+          "close_review": 0.468286827661096,
+          "investigate": 0.02899093277722164,
+          "product_decision": 0.499050512415312
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-10-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "human_triage",
+      "index": 78,
+      "language": "en",
+      "latency_ms": 676.5956021845341,
+      "operational_branch": "human_triage",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.499050512415312,
+      "semantic_branch": "decision_review",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "close_review",
+        "confidence": 0.6265694943848097,
+        "probabilities": {
+          "ask_author": 0.0026088948576023312,
+          "backlog": 0.0020554578594632134,
+          "close_review": 0.8093422591567258,
+          "investigate": 0.034175497504632654,
+          "product_decision": 0.151817890621576
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-10-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "human_triage",
+      "index": 79,
+      "language": "es",
+      "latency_ms": 644.9741795659065,
+      "operational_branch": "close_review",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.8093422591567258,
+      "semantic_branch": "close_review",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "ask_author",
+        "confidence": 0.9992061044743122,
+        "probabilities": {
+          "ask_author": 0.9998790889890278,
+          "backlog": 5.070308345081077e-06,
+          "close_review": 0.00010437290795239557,
+          "investigate": 6.914617331030213e-06,
+          "product_decision": 4.5531773436631645e-06
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-11-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "human_triage",
+      "index": 80,
+      "language": "en",
+      "latency_ms": 583.6564712226391,
+      "operational_branch": "ask_author_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9998790889890278,
+      "semantic_branch": "ask_author_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "ask_author",
+        "confidence": 0.99934464277329,
+        "probabilities": {
+          "ask_author": 0.9999048935930376,
+          "backlog": 7.134444888436676e-06,
+          "close_review": 7.159653902357904e-05,
+          "investigate": 8.802976820114248e-06,
+          "product_decision": 7.572446230247984e-06
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-11-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "human_triage",
+      "index": 81,
+      "language": "es",
+      "latency_ms": 656.5842218697071,
+      "operational_branch": "ask_author_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9999048935930376,
+      "semantic_branch": "ask_author_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "ask_author",
+        "confidence": 0.9727921259369998,
+        "probabilities": {
+          "ask_author": 0.9936964321355954,
+          "backlog": 0.0004119212354905094,
+          "close_review": 0.001701730285180938,
+          "investigate": 0.00010874845478192991,
+          "product_decision": 0.004081167888951128
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-12-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "human_triage",
+      "index": 82,
+      "language": "en",
+      "latency_ms": 632.5000636279583,
+      "operational_branch": "ask_author_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9936964321355954,
+      "semantic_branch": "ask_author_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "ask_author",
+        "confidence": 0.9870731389020619,
+        "probabilities": {
+          "ask_author": 0.9973232222678917,
+          "backlog": 0.00011332686781958569,
+          "close_review": 0.0008101520420354581,
+          "investigate": 4.477287835321669e-05,
+          "product_decision": 0.0017085259439000235
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-12-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "human_triage",
+      "index": 83,
+      "language": "es",
+      "latency_ms": 647.1396498382092,
+      "operational_branch": "ask_author_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9973232222678917,
+      "semantic_branch": "ask_author_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "ask_author",
+        "confidence": 0.9913974953678891,
+        "probabilities": {
+          "ask_author": 0.998161880182157,
+          "backlog": 1.420483255975007e-05,
+          "close_review": 5.512888169541474e-05,
+          "investigate": 0.0017508889575265241,
+          "product_decision": 1.7897146061264624e-05
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-13-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "human_triage",
+      "index": 84,
+      "language": "en",
+      "latency_ms": 635.2954916656017,
+      "operational_branch": "ask_author_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.998161880182157,
+      "semantic_branch": "ask_author_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "ask_author",
+        "confidence": 0.9915348149856402,
+        "probabilities": {
+          "ask_author": 0.9982558482022934,
+          "backlog": 1.984256658253243e-05,
+          "close_review": 0.0001702559281463126,
+          "investigate": 0.0015262784678744148,
+          "product_decision": 2.7774835103350962e-05
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-13-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "human_triage",
+      "index": 85,
+      "language": "es",
+      "latency_ms": 633.9188516139984,
+      "operational_branch": "ask_author_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9982558482022934,
+      "semantic_branch": "ask_author_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "ask_author",
+        "confidence": 0.9911367021648579,
+        "probabilities": {
+          "ask_author": 0.9981553090031142,
+          "backlog": 3.659918414116162e-05,
+          "close_review": 0.0001389182016400125,
+          "investigate": 2.7250726266050173e-05,
+          "product_decision": 0.0016419228848385161
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-14-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "human_triage",
+      "index": 86,
+      "language": "en",
+      "latency_ms": 633.4757171571255,
+      "operational_branch": "ask_author_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9981553090031142,
+      "semantic_branch": "ask_author_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "ask_author",
+        "confidence": 0.988414145778997,
+        "probabilities": {
+          "ask_author": 0.9975568113555071,
+          "backlog": 4.429882781596478e-05,
+          "close_review": 0.00042107873256670296,
+          "investigate": 3.506030791140972e-05,
+          "product_decision": 0.0019427507761988617
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-14-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "human_triage",
+      "index": 87,
+      "language": "es",
+      "latency_ms": 649.5362631976604,
+      "operational_branch": "ask_author_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9975568113555071,
+      "semantic_branch": "ask_author_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "ask_author",
+        "confidence": 0.9658658569738101,
+        "probabilities": {
+          "ask_author": 0.9904386040016275,
+          "backlog": 3.740833876754077e-05,
+          "close_review": 0.009406221888336888,
+          "investigate": 5.583157067133234e-05,
+          "product_decision": 6.193420059667769e-05
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-15-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "human_triage",
+      "index": 88,
+      "language": "en",
+      "latency_ms": 634.448416531086,
+      "operational_branch": "ask_author_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9904386040016275,
+      "semantic_branch": "ask_author_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "choice": "ask_author",
+        "confidence": 0.9573119479183518,
+        "probabilities": {
+          "ask_author": 0.9874164065805331,
+          "backlog": 4.641762373695531e-05,
+          "close_review": 0.012402528216518329,
+          "investigate": 5.522104877703624e-05,
+          "product_decision": 7.942653043461518e-05
+        },
+        "type": "choice"
+      },
+      "case_id": "software-issue-triage-blind-15-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "human_triage",
+      "index": 89,
+      "language": "es",
+      "latency_ms": 633.3475485444069,
+      "operational_branch": "ask_author_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9874164065805331,
+      "semantic_branch": "ask_author_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "software-issue-triage"
+    },
+    {
+      "answer": {
+        "confidence": 0.5887223226203945,
+        "probabilities": {
+          "0": 0.0002724429848965289,
+          "1": 0.0005796589924080466,
+          "2": 0.012750456606793617,
+          "3": 0.27762856134139535,
+          "4": 0.7087688800745064
+        },
+        "score": 3.694041776528207,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-01-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "publish_candidate",
+      "index": 90,
+      "language": "en",
+      "latency_ms": 184.309720993042,
+      "operational_branch": "publish_candidate",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "publish_candidate",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.6128414514846848,
+        "probabilities": {
+          "0": 0.00021869977229788535,
+          "1": 0.0005630062835669351,
+          "2": 0.010030171109541854,
+          "3": 0.2508626399062446,
+          "4": 0.7383254829283488
+        },
+        "score": 3.7265131999347796,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-01-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "publish_candidate",
+      "index": 91,
+      "language": "es",
+      "latency_ms": 169.16673257946968,
+      "operational_branch": "publish_candidate",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "publish_candidate",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.6001937794746672,
+        "probabilities": {
+          "0": 0.0003165443187107212,
+          "1": 0.0006864627922467247,
+          "2": 0.011400215299205782,
+          "3": 0.2632189088432111,
+          "4": 0.7243778687466257
+        },
+        "score": 3.7106550949067945,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-02-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "publish_candidate",
+      "index": 92,
+      "language": "en",
+      "latency_ms": 174.6019870042801,
+      "operational_branch": "publish_candidate",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "publish_candidate",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.589087653880479,
+        "probabilities": {
+          "0": 0.0003142180677969125,
+          "1": 0.0007978506905590205,
+          "2": 0.011697125187771152,
+          "3": 0.2796101466536139,
+          "4": 0.707580659400259
+        },
+        "score": 3.6933451786279794,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-02-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "publish_candidate",
+      "index": 93,
+      "language": "es",
+      "latency_ms": 177.85685881972313,
+      "operational_branch": "publish_candidate",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "publish_candidate",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.6281715585031005,
+        "probabilities": {
+          "0": 0.7229340906880265,
+          "1": 0.27597073615270784,
+          "2": 0.0005251795689415314,
+          "3": 0.0001900324775981769,
+          "4": 0.00037996111272591747
+        },
+        "score": 0.2791110371742891,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-03-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "reject",
+      "index": 94,
+      "language": "en",
+      "latency_ms": 181.6258281469345,
+      "operational_branch": "reject",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "reject",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.6031283857052765,
+        "probabilities": {
+          "0": 0.6724365781520313,
+          "1": 0.3267828144393152,
+          "2": 0.00037124545433035104,
+          "3": 0.00014548928811636,
+          "4": 0.0002638726662068331
+        },
+        "score": 0.3290172638771523,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-03-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "reject",
+      "index": 95,
+      "language": "es",
+      "latency_ms": 165.5937060713768,
+      "operational_branch": "reject",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "reject",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.6006762664300087,
+        "probabilities": {
+          "0": 0.2835125280256655,
+          "1": 0.7089439066483538,
+          "2": 0.006133859123553475,
+          "3": 0.0005904640943444306,
+          "4": 0.0008192421080827764
+        },
+        "score": 0.7262599856108252,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-04-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "reject",
+      "index": 96,
+      "language": "en",
+      "latency_ms": 165.34104198217392,
+      "operational_branch": "reject",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "reject",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.6525395402226437,
+        "probabilities": {
+          "0": 0.1857206314472598,
+          "1": 0.7993609096548397,
+          "2": 0.013772178170520046,
+          "3": 0.0007023706903421232,
+          "4": 0.0004439100370382582
+        },
+        "score": 0.8307880182150592,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-04-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "reject",
+      "index": 97,
+      "language": "es",
+      "latency_ms": 180.0202764570713,
+      "operational_branch": "reject",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "reject",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.8738196010014658,
+        "probabilities": {
+          "0": 0.9493730529485996,
+          "1": 0.05023030492885064,
+          "2": 0.00014784012245628344,
+          "3": 6.410699916106565e-05,
+          "4": 0.0001846950009324068
+        },
+        "score": 0.05145708617497603,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-05-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "reject",
+      "index": 98,
+      "language": "en",
+      "latency_ms": 166.13823920488358,
+      "operational_branch": "reject",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "reject",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.814916953542766,
+        "probabilities": {
+          "0": 0.9133887757754038,
+          "1": 0.08616602861169802,
+          "2": 0.00019325562867326907,
+          "3": 8.060265511560319e-05,
+          "4": 0.00017133732910932595
+        },
+        "score": 0.08747969715082866,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-05-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "reject",
+      "index": 99,
+      "language": "es",
+      "latency_ms": 165.88253900408745,
+      "operational_branch": "reject",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "reject",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.5624772919045661,
+        "probabilities": {
+          "0": 0.0012085185291286112,
+          "1": 0.30312753069523,
+          "2": 0.6795373636524498,
+          "3": 0.014560559930621515,
+          "4": 0.0015660271925701137
+        },
+        "score": 1.7121480465622745,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-06-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "revise",
+      "index": 100,
+      "language": "en",
+      "latency_ms": 164.95328396558762,
+      "operational_branch": "revise",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "revise",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.5408731594778495,
+        "probabilities": {
+          "0": 0.0013416638250674901,
+          "1": 0.3408313840011761,
+          "2": 0.6402123849186385,
+          "3": 0.01545653280112232,
+          "4": 0.002158034453995629
+        },
+        "score": 1.6762578900578027,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-06-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "revise",
+      "index": 101,
+      "language": "es",
+      "latency_ms": 166.0793200135231,
+      "operational_branch": "revise",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "revise",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.5474447660380217,
+        "probabilities": {
+          "0": 0.0038694399627470224,
+          "1": 0.5837411913452027,
+          "2": 0.4077681326047464,
+          "3": 0.003900952426390279,
+          "4": 0.0007202836609135566
+        },
+        "score": 1.4138614484775207,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-07-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "revise",
+      "index": 102,
+      "language": "en",
+      "latency_ms": 179.72514405846596,
+      "operational_branch": "revise",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "revise",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.5466455830629006,
+        "probabilities": {
+          "0": 0.0037993572328215734,
+          "1": 0.5697617552048033,
+          "2": 0.42241195001606624,
+          "3": 0.003407378228036233,
+          "4": 0.0006195593182726179
+        },
+        "score": 1.427286027194135,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-07-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "revise",
+      "index": 103,
+      "language": "es",
+      "latency_ms": 177.86555737257004,
+      "operational_branch": "revise",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "revise",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.37840420997173085,
+        "probabilities": {
+          "0": 0.5321754808238005,
+          "1": 0.36689814891023736,
+          "2": 0.08017793290300487,
+          "3": 0.012020630750785926,
+          "4": 0.008727806612171414
+        },
+        "score": 0.5982271334172905,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-08-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "revise",
+      "index": 104,
+      "language": "en",
+      "latency_ms": 172.61544987559319,
+      "operational_branch": "reject",
+      "operational_correct": false,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "reject",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.3369420164163075,
+        "probabilities": {
+          "0": 0.43155739742281496,
+          "1": 0.42799524519800264,
+          "2": 0.12247438920661073,
+          "3": 0.011282907289247026,
+          "4": 0.006690060883324637
+        },
+        "score": 0.7335529890122637,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-08-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "revise",
+      "index": 105,
+      "language": "es",
+      "latency_ms": 177.04323679208755,
+      "operational_branch": "reject",
+      "operational_correct": false,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "reject",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.49265535546594785,
+        "probabilities": {
+          "0": 0.006020663624589872,
+          "1": 0.419884254204145,
+          "2": 0.5515169962520514,
+          "3": 0.020197195438503866,
+          "4": 0.002380890480709844
+        },
+        "score": 1.593033394946599,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-09-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "revise",
+      "index": 106,
+      "language": "en",
+      "latency_ms": 165.7247059047222,
+      "operational_branch": "revise",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "revise",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.5181076292679655,
+        "probabilities": {
+          "0": 0.004705809467637335,
+          "1": 0.43888160075431687,
+          "2": 0.5442959006841306,
+          "3": 0.010695700409173729,
+          "4": 0.0014209886847414463
+        },
+        "score": 1.565244458089065,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-09-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "revise",
+      "index": 107,
+      "language": "es",
+      "latency_ms": 176.98021605610847,
+      "operational_branch": "revise",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "revise",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.8682056381167774,
+        "probabilities": {
+          "0": 0.010136956297976039,
+          "1": 0.9556989025634274,
+          "2": 0.0327073334000781,
+          "3": 0.0010243324744163105,
+          "4": 0.0004324752641021559
+        },
+        "score": 1.025916467843241,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-10-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "revise",
+      "index": 108,
+      "language": "en",
+      "latency_ms": 165.48140347003937,
+      "operational_branch": "revise",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "revise",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.5493766845520038,
+        "probabilities": {
+          "0": 0.006582909988078091,
+          "1": 0.6588248999460224,
+          "2": 0.32431821995811544,
+          "3": 0.00829884849480713,
+          "4": 0.0019751216129769065
+        },
+        "score": 1.3402583717985823,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-10-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "revise",
+      "index": 109,
+      "language": "es",
+      "latency_ms": 168.16991195082664,
+      "operational_branch": "revise",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "revise",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.4437808424534926,
+        "probabilities": {
+          "0": 0.07301347289179154,
+          "1": 0.5793690348456059,
+          "2": 0.3442876793295372,
+          "3": 0.0025728988698020764,
+          "4": 0.0007569140632632753
+        },
+        "score": 1.2786907463671395,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-11-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "revise",
+      "index": 110,
+      "language": "en",
+      "latency_ms": 165.5232459306717,
+      "operational_branch": "revise",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "revise",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.5003282805399236,
+        "probabilities": {
+          "0": 0.037714080646891364,
+          "1": 0.6276898654463293,
+          "2": 0.33095140690589564,
+          "3": 0.002911266763364978,
+          "4": 0.000733380237518657
+        },
+        "score": 1.3012600004982902,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-11-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "revise",
+      "index": 111,
+      "language": "es",
+      "latency_ms": 164.73515704274178,
+      "operational_branch": "revise",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "revise",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.9856663262024551,
+        "probabilities": {
+          "0": 0.0018395711748745872,
+          "1": 0.9969649954776494,
+          "2": 0.0010967896135335418,
+          "3": 5.4544416583464046e-05,
+          "4": 4.4099317359054386e-05
+        },
+        "score": 0.9994986052239031,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-12-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "revise",
+      "index": 112,
+      "language": "en",
+      "latency_ms": 198.23754578828812,
+      "operational_branch": "reject",
+      "operational_correct": false,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "reject",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.9882356098939004,
+        "probabilities": {
+          "0": 0.001254551996234091,
+          "1": 0.9975826094255372,
+          "2": 0.0011016918018036687,
+          "3": 3.663403750118e-05,
+          "4": 2.4512738923815715e-05
+        },
+        "score": 0.9999939460973434,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-12-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "revise",
+      "index": 113,
+      "language": "es",
+      "latency_ms": 202.65956595540047,
+      "operational_branch": "reject",
+      "operational_correct": false,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "reject",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.7552099518576058,
+        "probabilities": {
+          "0": 0.02977101367297004,
+          "1": 0.9005397142272988,
+          "2": 0.06786272361356117,
+          "3": 0.001453149181728142,
+          "4": 0.0003733993044418546
+        },
+        "score": 1.042118206217373,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-13-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "revise",
+      "index": 114,
+      "language": "en",
+      "latency_ms": 167.40059480071068,
+      "operational_branch": "revise",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "revise",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.7189810894930627,
+        "probabilities": {
+          "0": 0.021637983790198795,
+          "1": 0.8708493777995852,
+          "2": 0.10590849154964359,
+          "3": 0.0012820685615925617,
+          "4": 0.0003220782989799377
+        },
+        "score": 1.0878008797795697,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-13-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "revise",
+      "index": 115,
+      "language": "es",
+      "latency_ms": 200.52704215049744,
+      "operational_branch": "revise",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "revise",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.6748525994682548,
+        "probabilities": {
+          "0": 0.0017633394784188415,
+          "1": 0.012409418643643323,
+          "2": 0.8527518388712224,
+          "3": 0.1146966351536468,
+          "4": 0.018378767853068603
+        },
+        "score": 2.135518073259303,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-14-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "revise",
+      "index": 116,
+      "language": "en",
+      "latency_ms": 165.33416137099266,
+      "operational_branch": "revise",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "revise",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.5357611750738955,
+        "probabilities": {
+          "0": 0.0014167619241266737,
+          "1": 0.007685501758723092,
+          "2": 0.7253326332966337,
+          "3": 0.22387768807745242,
+          "4": 0.04168741494306414
+        },
+        "score": 2.296733492356604,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-14-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "revise",
+      "index": 117,
+      "language": "es",
+      "latency_ms": 165.73801264166832,
+      "operational_branch": "revise",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "revise",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.49802513780663316,
+        "probabilities": {
+          "0": 0.09744802758036897,
+          "1": 0.7307494204457678,
+          "2": 0.16010880298795996,
+          "3": 0.008886195624069079,
+          "4": 0.0028075533618341537
+        },
+        "score": 1.0888558267412316,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-15-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "revise",
+      "index": 118,
+      "language": "en",
+      "latency_ms": 167.28440672159195,
+      "operational_branch": "revise",
+      "operational_correct": true,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "revise",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "confidence": 0.6983427607366997,
+        "probabilities": {
+          "0": 0.11772290373283009,
+          "1": 0.856231492896424,
+          "2": 0.024812669910414233,
+          "3": 0.0008499704241642338,
+          "4": 0.0003829630361675028
+        },
+        "score": 0.9099385961344152,
+        "type": "score"
+      },
+      "case_id": "content-quality-gate-blind-15-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "revise",
+      "index": 119,
+      "language": "es",
+      "latency_ms": 167.67491772770882,
+      "operational_branch": "reject",
+      "operational_correct": false,
+      "policy_type": "score",
+      "selected_probability": null,
+      "semantic_branch": "reject",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "content-quality-gate"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.999423041069768,
+        "probabilities": {
+          "consistent": 0.9999448257320263,
+          "inconsistent": 3.146504666735148e-05,
+          "unclear": 2.3709221306339414e-05
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-01-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "continue_candidate",
+      "index": 120,
+      "language": "en",
+      "latency_ms": 166.9207327067852,
+      "operational_branch": "continue_candidate",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.9999448257320263,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.9990165519002759,
+        "probabilities": {
+          "consistent": 0.9999006588771826,
+          "inconsistent": 6.256925304362114e-05,
+          "unclear": 3.677186977375117e-05
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-01-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "continue_candidate",
+      "index": 121,
+      "language": "es",
+      "latency_ms": 167.7343212068081,
+      "operational_branch": "continue_candidate",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.9999006588771826,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.9992407683643473,
+        "probabilities": {
+          "consistent": 0.9999248904920317,
+          "inconsistent": 5.27751140505089e-05,
+          "unclear": 2.2334393917834925e-05
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-02-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "continue_candidate",
+      "index": 122,
+      "language": "en",
+      "latency_ms": 167.05674305558205,
+      "operational_branch": "continue_candidate",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.9999248904920317,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.9986742121043872,
+        "probabilities": {
+          "consistent": 0.9998612070693441,
+          "inconsistent": 9.700362094207413e-05,
+          "unclear": 4.178930971382568e-05
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-02-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "continue_candidate",
+      "index": 123,
+      "language": "es",
+      "latency_ms": 168.7568537890911,
+      "operational_branch": "continue_candidate",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.9998612070693441,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.9992464122872672,
+        "probabilities": {
+          "consistent": 0.9999259961604867,
+          "inconsistent": 3.0151594576772243e-05,
+          "unclear": 4.385224493646568e-05
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-03-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "continue_candidate",
+      "index": 124,
+      "language": "en",
+      "latency_ms": 168.43099892139435,
+      "operational_branch": "continue_candidate",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.9999259961604867,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.9838401352287399,
+        "probabilities": {
+          "consistent": 0.9975473391270461,
+          "inconsistent": 0.00014904773138406794,
+          "unclear": 0.0023036131415698335
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-03-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "continue_candidate",
+      "index": 125,
+      "language": "es",
+      "latency_ms": 170.27901113033295,
+      "operational_branch": "continue_candidate",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.9975473391270461,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "inconsistent",
+        "confidence": 0.999294895043688,
+        "probabilities": {
+          "consistent": 2.4073710721436454e-05,
+          "inconsistent": 0.9999310103826519,
+          "unclear": 4.491590662671035e-05
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-04-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "exception_review",
+      "index": 126,
+      "language": "en",
+      "latency_ms": 166.7797416448593,
+      "operational_branch": "exception_review",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.9999310103826519,
+      "semantic_branch": "exception_review",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "inconsistent",
+        "confidence": 0.9989257484806713,
+        "probabilities": {
+          "consistent": 3.762078267043296e-05,
+          "inconsistent": 0.9998903272644591,
+          "unclear": 7.205195287043642e-05
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-04-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "exception_review",
+      "index": 127,
+      "language": "es",
+      "latency_ms": 166.8775975704193,
+      "operational_branch": "exception_review",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.9998903272644591,
+      "semantic_branch": "exception_review",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "inconsistent",
+        "confidence": 0.9995739912727383,
+        "probabilities": {
+          "consistent": 2.1271933461593646e-05,
+          "inconsistent": 0.9999604304809085,
+          "unclear": 1.829758562985285e-05
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-05-en",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "exception_review",
+      "index": 128,
+      "language": "en",
+      "latency_ms": 167.7410714328289,
+      "operational_branch": "exception_review",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.9999604304809085,
+      "semantic_branch": "exception_review",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "inconsistent",
+        "confidence": 0.9992545633553629,
+        "probabilities": {
+          "consistent": 3.722589286967502e-05,
+          "inconsistent": 0.9999269966317984,
+          "unclear": 3.5777475331867664e-05
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-05-es",
+      "difficulty": "clear",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "exception_review",
+      "index": 129,
+      "language": "es",
+      "latency_ms": 168.66259276866913,
+      "operational_branch": "exception_review",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.9999269966317984,
+      "semantic_branch": "exception_review",
+      "semantic_correct": true,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.3377027622935188,
+        "probabilities": {
+          "consistent": 0.6237747998036064,
+          "inconsistent": 0.015758347953777754,
+          "unclear": 0.3604668522426158
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-06-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 130,
+      "language": "en",
+      "latency_ms": 166.30995646119118,
+      "operational_branch": "review",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.6237747998036064,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.2906650207422259,
+        "probabilities": {
+          "consistent": 0.5599299502393618,
+          "inconsistent": 0.024066983936220886,
+          "unclear": 0.4160030658244173
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-06-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 131,
+      "language": "es",
+      "latency_ms": 168.25701296329498,
+      "operational_branch": "review",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.5599299502393618,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.1791972986368925,
+        "probabilities": {
+          "consistent": 0.6152529303804913,
+          "inconsistent": 0.11586860167588596,
+          "unclear": 0.2688784679436227
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-07-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 132,
+      "language": "en",
+      "latency_ms": 168.5776486992836,
+      "operational_branch": "review",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.6152529303804913,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.19604462433608383,
+        "probabilities": {
+          "consistent": 0.6291772301301727,
+          "inconsistent": 0.10815742631691071,
+          "unclear": 0.26266534355291654
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-07-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 133,
+      "language": "es",
+      "latency_ms": 168.68476942181587,
+      "operational_branch": "review",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.6291772301301727,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.9960424910654528,
+        "probabilities": {
+          "consistent": 0.9995074436965933,
+          "inconsistent": 2.679820907892602e-05,
+          "unclear": 0.0004657580943277883
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-08-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 134,
+      "language": "en",
+      "latency_ms": 168.6260588467121,
+      "operational_branch": "continue_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9995074436965933,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.9918279812799342,
+        "probabilities": {
+          "consistent": 0.9988864740509794,
+          "inconsistent": 8.197728615928791e-05,
+          "unclear": 0.0010315486628613081
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-08-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 135,
+      "language": "es",
+      "latency_ms": 169.86704245209694,
+      "operational_branch": "continue_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9988864740509794,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.9957645492517068,
+        "probabilities": {
+          "consistent": 0.9994911635700642,
+          "inconsistent": 0.00012682085149161028,
+          "unclear": 0.0003820155784442203
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-09-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 136,
+      "language": "en",
+      "latency_ms": 168.19623857736588,
+      "operational_branch": "continue_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9994911635700642,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.9967109266204284,
+        "probabilities": {
+          "consistent": 0.999622390515545,
+          "inconsistent": 0.0001691657748547447,
+          "unclear": 0.00020844370960021121
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-09-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 137,
+      "language": "es",
+      "latency_ms": 168.30289363861084,
+      "operational_branch": "continue_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.999622390515545,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.5348054585161004,
+        "probabilities": {
+          "consistent": 0.8103625483994216,
+          "inconsistent": 0.005637250587631621,
+          "unclear": 0.18400020101294678
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-10-en",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 138,
+      "language": "en",
+      "latency_ms": 167.0951172709465,
+      "operational_branch": "continue_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.8103625483994216,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.7218214733086179,
+        "probabilities": {
+          "consistent": 0.9270093743518751,
+          "inconsistent": 0.02156625806051048,
+          "unclear": 0.05142436758761434
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-10-es",
+      "difficulty": "boundary",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 139,
+      "language": "es",
+      "latency_ms": 169.0060831606388,
+      "operational_branch": "continue_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9270093743518751,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.29994999013642787,
+        "probabilities": {
+          "consistent": 0.7149475536472002,
+          "inconsistent": 0.20263608705860767,
+          "unclear": 0.08241635929419217
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-11-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 140,
+      "language": "en",
+      "latency_ms": 168.60437765717506,
+      "operational_branch": "review",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.7149475536472002,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.11245171318164893,
+        "probabilities": {
+          "consistent": 0.49838840971062126,
+          "inconsistent": 0.37634000919222776,
+          "unclear": 0.12527158109715097
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-11-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 141,
+      "language": "es",
+      "latency_ms": 168.65121945738792,
+      "operational_branch": "review",
+      "operational_correct": true,
+      "policy_type": "choice",
+      "selected_probability": 0.49838840971062126,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.9953473652074064,
+        "probabilities": {
+          "consistent": 0.9994090791335765,
+          "inconsistent": 3.3219355813998025e-05,
+          "unclear": 0.0005577015106095653
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-12-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 142,
+      "language": "en",
+      "latency_ms": 167.64335334300995,
+      "operational_branch": "continue_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9994090791335765,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.991515263640782,
+        "probabilities": {
+          "consistent": 0.9988284782287336,
+          "inconsistent": 6.232193165126372e-05,
+          "unclear": 0.0011091998396151892
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-12-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 143,
+      "language": "es",
+      "latency_ms": 168.30357164144516,
+      "operational_branch": "continue_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9988284782287336,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.9100133266295395,
+        "probabilities": {
+          "consistent": 0.9822150497722131,
+          "inconsistent": 0.013710199063613692,
+          "unclear": 0.004074751164173175
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-13-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 144,
+      "language": "en",
+      "latency_ms": 167.90353134274483,
+      "operational_branch": "continue_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9822150497722131,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.6663030046147083,
+        "probabilities": {
+          "consistent": 0.9056577513803216,
+          "inconsistent": 0.06974677611614064,
+          "unclear": 0.024595472503537823
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-13-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 145,
+      "language": "es",
+      "latency_ms": 168.67728903889656,
+      "operational_branch": "continue_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9056577513803216,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.43727831342274504,
+        "probabilities": {
+          "consistent": 0.8087235508399409,
+          "inconsistent": 0.08039999573528776,
+          "unclear": 0.11087645342477143
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-14-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 146,
+      "language": "en",
+      "latency_ms": 169.7743758559227,
+      "operational_branch": "continue_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.8087235508399409,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.6060138594771328,
+        "probabilities": {
+          "consistent": 0.8852620058859735,
+          "inconsistent": 0.07043114252067251,
+          "unclear": 0.04430685159335396
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-14-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 147,
+      "language": "es",
+      "latency_ms": 200.03366470336914,
+      "operational_branch": "continue_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.8852620058859735,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.9975523630775236,
+        "probabilities": {
+          "consistent": 0.9997208079865979,
+          "inconsistent": 4.607334524266566e-05,
+          "unclear": 0.00023311866815945158
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-15-en",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 148,
+      "language": "en",
+      "latency_ms": 169.04253512620926,
+      "operational_branch": "continue_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9997208079865979,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    },
+    {
+      "answer": {
+        "choice": "consistent",
+        "confidence": 0.9963741530349953,
+        "probabilities": {
+          "consistent": 0.9995650809654013,
+          "inconsistent": 6.426591529379323e-05,
+          "unclear": 0.0003706531193049311
+        },
+        "type": "choice"
+      },
+      "case_id": "semantic-data-consistency-blind-15-es",
+      "difficulty": "ambiguous",
+      "ensemble_used": false,
+      "evidence_class": "blind_synthetic_workflow",
+      "expected_branch": "review",
+      "index": 149,
+      "language": "es",
+      "latency_ms": 169.0770536661148,
+      "operational_branch": "continue_candidate",
+      "operational_correct": false,
+      "policy_type": "choice",
+      "selected_probability": 0.9995650809654013,
+      "semantic_branch": "continue_candidate",
+      "semantic_correct": false,
+      "transport": {
+        "primary": {
+          "attempts": 1,
+          "retries_used": 0,
+          "retry_statuses": []
+        },
+        "secondary": null
+      },
+      "use_case": "semantic-data-consistency"
+    }
+  ],
+  "run": {
+    "http_requests": 150,
+    "successful_decisions": 150,
+    "transport_retry_requests": 0
+  },
+  "schema": "brida.reflexbench.reflex-http-result/v1alpha1",
+  "summary": {
+    "latency_ms": {
+      "mean": 264.91474367678165,
+      "p50": 168.60437765717506,
+      "p95": 646.2547443807125,
+      "p99": 667.871005833149
+    },
+    "n": 150,
+    "operational_accuracy": 0.52,
+    "operational_correct": 78,
+    "review_or_uncertain": 15,
+    "semantic_accuracy": 0.4266666666666667,
+    "semantic_correct": 64
+  },
+  "visibility": "private",
+  "warmup": {
+    "attempted": true,
+    "latency_ms": 167.71170496940613,
+    "ok": true,
+    "transport": {
+      "attempts": 1,
+      "retries_used": 0,
+      "retry_statuses": []
+    }
+  }
+}

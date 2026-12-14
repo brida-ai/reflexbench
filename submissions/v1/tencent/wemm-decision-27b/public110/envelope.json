@@ -1,0 +1,45 @@
+{
+  "schema": "reflexbench.result-submission/v1",
+  "benchmark_version": "1.0.0",
+  "lane": "public110",
+  "engine": {
+    "owner": "tencent",
+    "name": "WeMM-Decision-27B",
+    "revision": "baf4e7cf81e50aca611d984eaf85030821793bc8",
+    "url": "https://huggingface.co/tencent/WeMM-Decision-27B"
+  },
+  "adapter": {
+    "repository": "https://huggingface.co/tencent/WeMM-Decision-27B",
+    "revision": "baf4e7cf81e50aca611d984eaf85030821793bc8"
+  },
+  "corpus": {
+    "name": "reflex-public-fixtures-8e2eafa.jsonl",
+    "sha256": "06b87e1285bf0385478a0c48b2254d1925f8f98a45b215abce4a60ad08df98b7",
+    "rows": 110
+  },
+  "deployment": {
+    "kind": "local-gpu",
+    "hardware": "1x NVIDIA A800-SXM4-80GB, BF16, bundled wemm_decision_server.py serving /v1/systemone",
+    "provider": "Tencent (self-hosted, as reported by the submitter)",
+    "region": ""
+  },
+  "run": {
+    "date": "2026-12-10",
+    "command": "ReflexBench v1.1.1 HTTP runner, lane public110, --engine-revision baf4e7cf81e50aca611d984eaf85030821793bc8 (as reported by the submitter; receipts published at huggingface.co/datasets/Rover00/WeMM-Decision-ReflexBench-Results@54f3c7300cdb14cf94a66c99dd6df2379bf98609)",
+    "retry_policy": "none"
+  },
+  "metrics": {
+    "completion_rate": 1.0,
+    "semantic_accuracy": 0.9727272727272728,
+    "operational_accuracy": 0.9818181818181818,
+    "ece": null,
+    "p50_latency_ms": 207.40308985114098
+  },
+  "evidence": {
+    "receipt_paths": [
+      "submissions/v1/tencent/wemm-decision-27b/public110/receipt.json"
+    ],
+    "benchmark_used_for_development": false,
+    "development_note": "The submitter states ReflexBench was held out from training, prompt selection, calibration and checkpoint selection. Initialised from the official Qwen3.5 base checkpoint of the same size; only the d3 runtime/serving interface files were adapted."
+  }
+}
