@@ -14,6 +14,8 @@ All numbers below are frozen Brida measurement receipts unless explicitly marked
 | Laya base / 421M | 35.1% | 0.236 | 0.602 | 70.9 ms | local RTX 3070 HTTP |
 | Kev-0.8B | 32.4% | 0.440 | 0.603 | 109.6 ms | local RTX 3070 HTTP |
 
+Jev version: the hosted route did not expose a revision on 2026-09-21. TypeSafe AI could not confirm it either; since the runs predate the Jev 1.14 launch, they most likely measured Jev 1.13 (TypeSafe AI, 2026-12-10).
+
 The 111 public-hard rows are now development evidence for Brida and may not later be presented as an untouched Brida model gate.
 
 ## Supplemental research: Reflex Core v1 same-response value
@@ -25,6 +27,10 @@ The 111 public-hard rows are now development evidence for Brida and may not late
 | Blind workflow Gate v2 (Jev) | 76.7% | **82.0%** | +5.3 pp | 10 / 2 | 150/150 — **PASS** |
 
 Gate v1 remains failed because one provider 503 prevented 100% completion. Gate v2 was independently frozen before inference, used a different case pack, completed 150/150 and used zero transport retries. Gate v2 proves positive net same-response harness value; it does **not** prove automatic-action safety or global policy optimality.
+
+## Submitted results
+
+Results that labs ran themselves are in the public submission catalog, [`submissions/v1/listing.json`](submissions/v1/listing.json), each labelled self-reported or reproduced. They are not merged into the tables above, which hold only Brida measurement receipts.
 
 ## Multilingual Choice
 
