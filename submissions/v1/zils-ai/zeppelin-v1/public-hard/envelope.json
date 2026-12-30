@@ -1,0 +1,44 @@
+{
+  "schema": "reflexbench.result-submission/v1",
+  "benchmark_version": "1.0.0",
+  "lane": "public-hard",
+  "engine": {
+    "owner": "zils-ai",
+    "name": "zeppelin-v1",
+    "revision": "f343f44248ddb54c09ed7e0590db28a17852ffa4",
+    "url": "https://huggingface.co/zils-ai/zeppelin-v1"
+  },
+  "adapter": {
+    "repository": "https://huggingface.co/zils-ai/zeppelin-v1",
+    "revision": "f343f44248ddb54c09ed7e0590db28a17852ffa4"
+  },
+  "corpus": {
+    "name": "hard.jsonl",
+    "sha256": "89e9e6becb33ed88c1de7d42dcc87531b2fb64cfaef4e1986faf7c37b3f80ebb",
+    "rows": 111
+  },
+  "deployment": {
+    "kind": "local-gpu",
+    "hardware": "1x NVIDIA RTX PRO 6000 Blackwell 96GB (zils-ai/z3-weekly@1eec8d67 BF16 T=1.3594 0.50 + REAX-1.5-Pro part-k78 NVFP4 0.25 + part-soup NVFP4 0.25, serving /v1/systemone)",
+    "provider": "Zils (self-hosted, Hugging Face Jobs RTX PRO 6000)",
+    "region": ""
+  },
+  "run": {
+    "date": "2026-12-30",
+    "command": "PYTHONPATH=reflexbench python3 reflexbench/jevbench_public_http.py --tasks hard.jsonl --base-url http://127.0.0.1:8000 --engine zils-zeppelin-v1 --model zils-ai/zeppelin-v1 --engine-revision f343f44248ddb54c09ed7e0590db28a17852ffa4 --output public-hard.json",
+    "retry_policy": "none"
+  },
+  "metrics": {
+    "completion_rate": 1.0,
+    "semantic_accuracy": 0.8468468468468469,
+    "ece": 0.07636322371764942,
+    "p50_latency_ms": 417.7114240010269
+  },
+  "evidence": {
+    "receipt_paths": [
+      "submissions/v1/zils-ai/zeppelin-v1/public-hard/receipt.json"
+    ],
+    "benchmark_used_for_development": false,
+    "development_note": "ReflexBench was not used for training, tuning, prompt selection, calibration, or checkpoint selection of zils-ai/zeppelin-v1 or its constituent parts."
+  }
+}

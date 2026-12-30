@@ -253,6 +253,90 @@
         "inference_reproduction": "not_attested",
         "note": "Submitted by the WeMM-Decision team (Tencent), who authorized publication on 2026-12-11. Receipt replays consistently offline with ReflexBench v1.1.1 against the frozen v1.0.0 corpus and registry 8e2eafa. Self-reported: Brida has not run this model. Identity is the submitter's declared Hugging Face commit; adapter and protocol not yet reviewed. Formal gate fails on quality: the bootstrap 95% lower bound of the paired delta is below zero."
       }
+    },
+    {
+      "id": "7f45e17b7cda696c3d86b9d1e20a448db397e3e916ffe54f97a065a94013d4f1",
+      "envelope": {
+        "path": "submissions/v1/zils-ai/zeppelin-v1/public-hard/envelope.json",
+        "sha256": "b5a13618d684e708ca72b34cc8c34775b4656e40b1047365948de88de5e00783"
+      },
+      "receipt": {
+        "path": "submissions/v1/zils-ai/zeppelin-v1/public-hard/receipt.json",
+        "sha256": "7f45e17b7cda696c3d86b9d1e20a448db397e3e916ffe54f97a065a94013d4f1"
+      },
+      "review": {
+        "publication_authorized": true,
+        "receipt_consistent": true,
+        "identity": "declared",
+        "adapter": "pending",
+        "protocol": "pending",
+        "formal_gate_pass": null,
+        "inference_reproduction": "not_attested",
+        "note": "Self-reported by the Zils team on 2026-12-30 for zils-ai/zeppelin-v1@f343f442. Receipt replays consistently offline against the frozen v1.0.0 corpus and registry 8e2eafa. Pending maintainer review and independent reproduction."
+      }
+    },
+    {
+      "id": "10a75123dbe3c364388d14ffb163b4be4558ab3906946a388d372f5ed6378c7d",
+      "envelope": {
+        "path": "submissions/v1/zils-ai/zeppelin-v1/public110/envelope.json",
+        "sha256": "32860fceab3f9b04b676aadf32a2d61c4efd9cbfd5116124c19e30391293ddc2"
+      },
+      "receipt": {
+        "path": "submissions/v1/zils-ai/zeppelin-v1/public110/receipt.json",
+        "sha256": "10a75123dbe3c364388d14ffb163b4be4558ab3906946a388d372f5ed6378c7d"
+      },
+      "review": {
+        "publication_authorized": true,
+        "receipt_consistent": true,
+        "identity": "declared",
+        "adapter": "pending",
+        "protocol": "pending",
+        "formal_gate_pass": null,
+        "inference_reproduction": "not_attested",
+        "note": "Self-reported by the Zils team on 2026-12-30 for zils-ai/zeppelin-v1@f343f442. Receipt replays consistently offline against the frozen v1.0.0 corpus and registry 8e2eafa. Pending maintainer review and independent reproduction."
+      }
+    },
+    {
+      "id": "fc961f9c4243700b0ce604c43ddbf236f2738c8efc7622fc8446e8c8aceedc98",
+      "envelope": {
+        "path": "submissions/v1/zils-ai/zeppelin-v1/workflow-gate-v1/envelope.json",
+        "sha256": "421face576f55d5d0fb868a548e0ff9d7aaa1e5c0eaf7f12e7496848b3425114"
+      },
+      "receipt": {
+        "path": "submissions/v1/zils-ai/zeppelin-v1/workflow-gate-v1/receipt.json",
+        "sha256": "fc961f9c4243700b0ce604c43ddbf236f2738c8efc7622fc8446e8c8aceedc98"
+      },
+      "review": {
+        "publication_authorized": true,
+        "receipt_consistent": true,
+        "identity": "declared",
+        "adapter": "pending",
+        "protocol": "pending",
+        "formal_gate_pass": true,
+        "inference_reproduction": "not_attested",
+        "note": "Self-reported by the Zils team on 2026-12-30 for zils-ai/zeppelin-v1@f343f442. Receipt replays consistently offline against the frozen v1.0.0 corpus and registry 8e2eafa. Pending maintainer review and independent reproduction."
+      }
+    },
+    {
+      "id": "b9c8c9fca7660404244ce8aff59f7a6531adae6f6fccf43edf3cb66276b7509d",
+      "envelope": {
+        "path": "submissions/v1/zils-ai/zeppelin-v1/workflow-gate-v2/envelope.json",
+        "sha256": "af14b633f4020011ab4eecd0e8897996eeee6f4617cda726bd6d60aa80fb4d10"
+      },
+      "receipt": {
+        "path": "submissions/v1/zils-ai/zeppelin-v1/workflow-gate-v2/receipt.json",
+        "sha256": "b9c8c9fca7660404244ce8aff59f7a6531adae6f6fccf43edf3cb66276b7509d"
+      },
+      "review": {
+        "publication_authorized": true,
+        "receipt_consistent": true,
+        "identity": "declared",
+        "adapter": "pending",
+        "protocol": "pending",
+        "formal_gate_pass": true,
+        "inference_reproduction": "not_attested",
+        "note": "Self-reported by the Zils team on 2026-12-30 for zils-ai/zeppelin-v1@f343f442. Receipt replays consistently offline against the frozen v1.0.0 corpus and registry 8e2eafa. Pending maintainer review and independent reproduction."
+      }
     }
   ]
 }
