@@ -1,0 +1,3010 @@
+{
+  "ablation": {
+    "inter_request_delay_ms": 0,
+    "native_permutations": null
+  },
+  "benchmark": "JevBench public cohort",
+  "completion": {
+    "completed": 111,
+    "failed": 0,
+    "rate": 1.0
+  },
+  "engine": {
+    "id": "zils-zeppelin-v1",
+    "model": "zils-ai/zeppelin-v1",
+    "revision": "f343f44248ddb54c09ed7e0590db28a17852ffa4"
+  },
+  "failures": [],
+  "latency_ms": {
+    "mean": 692.3816892610646,
+    "p50": 417.7114240010269,
+    "p95": 1281.7192579968832,
+    "p99": 1591.5650189999724
+  },
+  "metrics": {
+    "accuracy": 0.8468468468468469,
+    "brier_hard_sum_classes": 0.18253189092747346,
+    "ece": 0.07636322371764942,
+    "gold_label_counts": {
+      "0": 31,
+      "1": 46,
+      "2": 20,
+      "3": 12,
+      "4": 2
+    },
+    "label_space_count": 70,
+    "macro_f1": null,
+    "macro_f1_unavailable_reason": "aggregate class indices refer to heterogeneous label spaces",
+    "macro_f1_valid": false,
+    "n": 111,
+    "nll": 0.3382754430377327,
+    "score_argmax_exact_accuracy": 0.6666666666666666,
+    "score_argmax_mae": 0.5,
+    "score_argmax_within_one_accuracy": 0.8333333333333334,
+    "score_mae": 0.4505330243898738,
+    "score_rows": 6,
+    "selective_accuracy": [
+      {
+        "accuracy": 0.8468468468468469,
+        "coverage": 1.0,
+        "n": 111,
+        "requested_coverage": 1.0,
+        "risk": 0.15315315315315314
+      },
+      {
+        "accuracy": 0.92,
+        "coverage": 0.9009009009009009,
+        "n": 100,
+        "requested_coverage": 0.9,
+        "risk": 0.07999999999999996
+      },
+      {
+        "accuracy": 0.9761904761904762,
+        "coverage": 0.7567567567567568,
+        "n": 84,
+        "requested_coverage": 0.75,
+        "risk": 0.023809523809523836
+      },
+      {
+        "accuracy": 1.0,
+        "coverage": 0.5045045045045045,
+        "n": 56,
+        "requested_coverage": 0.5,
+        "risk": 0.0
+      },
+      {
+        "accuracy": 1.0,
+        "coverage": 0.25225225225225223,
+        "n": 28,
+        "requested_coverage": 0.25,
+        "risk": 0.0
+      }
+    ]
+  },
+  "rows": [
+    {
+      "confidence": 0.9490530730588691,
+      "correct": true,
+      "family": "long_policy",
+      "gold_index": 3,
+      "id": "hard-opus-a-long_policy-01",
+      "labels": [
+        "deny_vacancy_exclusion",
+        "deny_repeated_seepage",
+        "pay_subject_to_10000_sublimit",
+        "pay_subject_to_15000_sublimit",
+        "pay_full_estimate_less_deductible"
+      ],
+      "latency_ms": 1591.5650189999724,
+      "predicted_index": 3,
+      "probabilities": [
+        0.00793754723015682,
+        0.008430890335877437,
+        0.029776316859604676,
+        0.9490530730588691,
+        0.004802172515491987
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.00793754723015682,
+        0.008430890335877437,
+        0.029776316859604676,
+        0.9490530730588691,
+        0.004802172515491987
+      ]
+    },
+    {
+      "confidence": 0.668918193452883,
+      "correct": false,
+      "family": "long_policy",
+      "gold_index": 3,
+      "id": "hard-opus-a-long_policy-04",
+      "labels": [
+        "budget_holder",
+        "department_head",
+        "vp_and_finance_director",
+        "cfo",
+        "executive_committee"
+      ],
+      "latency_ms": 8888.677996001206,
+      "predicted_index": 2,
+      "probabilities": [
+        0.005107734934179376,
+        0.011574550560610884,
+        0.668918193452883,
+        0.30464288752796687,
+        0.009756633524359883
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.005107734934179376,
+        0.011574550560610884,
+        0.668918193452883,
+        0.30464288752796687,
+        0.009756633524359883
+      ]
+    },
+    {
+      "confidence": 0.908051323720092,
+      "correct": true,
+      "family": "long_policy",
+      "gold_index": 1,
+      "id": "hard-opus-a-long_policy-08",
+      "labels": [
+        "full_repair_no_charge",
+        "parts_covered_labour_charged",
+        "pro_rata_replacement_credit",
+        "not_covered"
+      ],
+      "latency_ms": 958.4568580030464,
+      "predicted_index": 1,
+      "probabilities": [
+        0.05006098475475747,
+        0.908051323720092,
+        0.008820179910788569,
+        0.033067511614362034
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.05006098475475747,
+        0.908051323720092,
+        0.008820179910788569,
+        0.033067511614362034
+      ]
+    },
+    {
+      "confidence": 0.9833747069127103,
+      "correct": true,
+      "family": "long_policy",
+      "gold_index": 2,
+      "id": "hard-opus-a-long_policy-09",
+      "labels": [
+        "no_license_required",
+        "license_exception_lvs",
+        "license_required",
+        "shipment_prohibited"
+      ],
+      "latency_ms": 1000.3680419977172,
+      "predicted_index": 2,
+      "probabilities": [
+        0.0057513979818530755,
+        0.006467427909337584,
+        0.9833747069127103,
+        0.004406467196099068
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.0057513979818530755,
+        0.006467427909337584,
+        0.9833747069127103,
+        0.004406467196099068
+      ]
+    },
+    {
+      "confidence": 0.7870939932242533,
+      "correct": true,
+      "family": "long_policy",
+      "gold_index": 1,
+      "id": "hard-opus-a-long_policy-11",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 913.7021819988149,
+      "predicted_index": 1,
+      "probabilities": [
+        0.21290600677574667,
+        0.7870939932242533
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.21290600677574667,
+        0.7870939932242533
+      ]
+    },
+    {
+      "confidence": 0.8332255543205546,
+      "correct": true,
+      "family": "long_policy",
+      "gold_index": 1,
+      "id": "hard-opus-a-long_policy-13",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 947.9696100024739,
+      "predicted_index": 1,
+      "probabilities": [
+        0.16677444567944544,
+        0.8332255543205546
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.16677444567944544,
+        0.8332255543205546
+      ]
+    },
+    {
+      "confidence": 0.9798265601776766,
+      "correct": true,
+      "family": "long_policy",
+      "gold_index": 2,
+      "id": "hard-opus-a-long_policy-17",
+      "labels": [
+        "security_incident_response",
+        "no_page_ticket_only",
+        "database_oncall",
+        "vendor_support",
+        "platform_oncall"
+      ],
+      "latency_ms": 954.4205179990968,
+      "predicted_index": 2,
+      "probabilities": [
+        0.004221230883795255,
+        0.009502706002334013,
+        0.9798265601776766,
+        0.0022965877245407144,
+        0.00415291521165344
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.004221230883795255,
+        0.009502706002334013,
+        0.9798265601776766,
+        0.0022965877245407144,
+        0.00415291521165344
+      ]
+    },
+    {
+      "confidence": 0.5240768194198608,
+      "correct": false,
+      "family": "long_policy",
+      "gold_index": 0,
+      "id": "hard-opus-a-long_policy-19",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 891.855077999935,
+      "predicted_index": 1,
+      "probabilities": [
+        0.47592318058013916,
+        0.5240768194198608
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.47592318058013916,
+        0.5240768194198608
+      ]
+    },
+    {
+      "confidence": 0.7619853311956772,
+      "correct": true,
+      "family": "probability",
+      "gold_index": 1,
+      "id": "hard-opus-a-probability-03",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 436.9458079963806,
+      "predicted_index": 1,
+      "probabilities": [
+        0.23801466880432276,
+        0.7619853311956772
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.23801466880432276,
+        0.7619853311956772
+      ]
+    },
+    {
+      "confidence": 0.717371037392682,
+      "correct": true,
+      "family": "probability",
+      "gold_index": 1,
+      "id": "hard-opus-a-probability-04",
+      "labels": [
+        "early",
+        "on_time",
+        "late"
+      ],
+      "latency_ms": 497.2963069958496,
+      "predicted_index": 1,
+      "probabilities": [
+        0.09016321027361851,
+        0.717371037392682,
+        0.19246575233369947
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.09016321027361851,
+        0.717371037392682,
+        0.19246575233369947
+      ]
+    },
+    {
+      "confidence": 0.8426124590959367,
+      "correct": true,
+      "family": "probability",
+      "gold_index": 1,
+      "id": "hard-opus-a-probability-07",
+      "labels": [
+        "resolved_first_contact",
+        "escalated",
+        "reopened"
+      ],
+      "latency_ms": 531.5966519992799,
+      "predicted_index": 1,
+      "probabilities": [
+        0.08929752891460996,
+        0.8426124590959367,
+        0.06809001198945325
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.08929752891460996,
+        0.8426124590959367,
+        0.06809001198945325
+      ]
+    },
+    {
+      "confidence": 0.6581368295245013,
+      "correct": true,
+      "family": "probability",
+      "gold_index": 0,
+      "id": "hard-opus-a-probability-08",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 384.5618819977972,
+      "predicted_index": 0,
+      "probabilities": [
+        0.6581368295245013,
+        0.34186317047549875
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.6581368295245013,
+        0.34186317047549875
+      ]
+    },
+    {
+      "confidence": 0.6756925431480817,
+      "correct": false,
+      "family": "temporal_numeric",
+      "gold_index": 1,
+      "id": "hard-opus-a-temporal_numeric-03",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 388.234325000667,
+      "predicted_index": 0,
+      "probabilities": [
+        0.6756925431480817,
+        0.3243074568519183
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.6756925431480817,
+        0.3243074568519183
+      ]
+    },
+    {
+      "confidence": 0.8743481407835318,
+      "correct": true,
+      "family": "temporal_numeric",
+      "gold_index": 0,
+      "id": "hard-opus-a-temporal_numeric-06",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 383.9751300038188,
+      "predicted_index": 0,
+      "probabilities": [
+        0.8743481407835318,
+        0.1256518592164681
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.8743481407835318,
+        0.1256518592164681
+      ]
+    },
+    {
+      "confidence": 0.42034305693139074,
+      "correct": false,
+      "family": "temporal_numeric",
+      "gold_index": 2,
+      "id": "hard-opus-a-temporal_numeric-07",
+      "labels": [
+        "sep_24",
+        "sep_25",
+        "sep_26",
+        "sep_27",
+        "sep_28"
+      ],
+      "latency_ms": 553.3602209980018,
+      "predicted_index": 1,
+      "probabilities": [
+        0.08563338827035931,
+        0.42034305693139074,
+        0.12134284396249721,
+        0.22834712241546498,
+        0.1443335884202878
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.08563338827035931,
+        0.42034305693139074,
+        0.12134284396249721,
+        0.22834712241546498,
+        0.1443335884202878
+      ]
+    },
+    {
+      "confidence": 0.8375943608233247,
+      "correct": true,
+      "family": "temporal_numeric",
+      "gold_index": 0,
+      "id": "hard-opus-a-temporal_numeric-09",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 389.44240800628904,
+      "predicted_index": 0,
+      "probabilities": [
+        0.8375943608233247,
+        0.1624056391766753
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.8375943608233247,
+        0.1624056391766753
+      ]
+    },
+    {
+      "confidence": 0.54061601784235,
+      "correct": false,
+      "family": "temporal_numeric",
+      "gold_index": 1,
+      "id": "hard-opus-a-temporal_numeric-12",
+      "labels": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "latency_ms": 417.7114240010269,
+      "predicted_index": 2,
+      "probabilities": [
+        0.04721244693395943,
+        0.24306693229554593,
+        0.54061601784235,
+        0.16910460292814458
+      ],
+      "question_type": "score",
+      "raw_probabilities": [
+        0.04721244693395943,
+        0.24306693229554593,
+        0.54061601784235,
+        0.16910460292814458
+      ],
+      "score_error": 0.8316127767646797
+    },
+    {
+      "confidence": 0.9686092268424821,
+      "correct": true,
+      "family": "ambiguous",
+      "gold_index": 1,
+      "id": "hard-opus-b-ambiguous-02",
+      "labels": [
+        "cannot_determine",
+        "real_incident",
+        "false_positive"
+      ],
+      "latency_ms": 406.3665529974969,
+      "predicted_index": 1,
+      "probabilities": [
+        0.01699514665697234,
+        0.9686092268424821,
+        0.014395626500545565
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.01699514665697234,
+        0.9686092268424821,
+        0.014395626500545565
+      ]
+    },
+    {
+      "confidence": 0.5739818235686724,
+      "correct": true,
+      "family": "ambiguous",
+      "gold_index": 1,
+      "id": "hard-opus-b-ambiguous-03",
+      "labels": [
+        "within_limitation",
+        "time_barred",
+        "insufficient_information"
+      ],
+      "latency_ms": 400.23257499706233,
+      "predicted_index": 1,
+      "probabilities": [
+        0.3867263609992402,
+        0.5739818235686724,
+        0.039291815432087374
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.3867263609992402,
+        0.5739818235686724,
+        0.039291815432087374
+      ]
+    },
+    {
+      "confidence": 0.661533315506081,
+      "correct": true,
+      "family": "ambiguous",
+      "gold_index": 0,
+      "id": "hard-opus-b-ambiguous-07",
+      "labels": [
+        "within_policy",
+        "over_limit",
+        "insufficient_information"
+      ],
+      "latency_ms": 407.5466700014658,
+      "predicted_index": 0,
+      "probabilities": [
+        0.661533315506081,
+        0.31986867543781217,
+        0.018598009056106958
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.661533315506081,
+        0.31986867543781217,
+        0.018598009056106958
+      ]
+    },
+    {
+      "confidence": 0.9827325603815855,
+      "correct": true,
+      "family": "ambiguous",
+      "gold_index": 0,
+      "id": "hard-opus-b-ambiguous-09",
+      "labels": [
+        "legitimate",
+        "compromised",
+        "inconclusive"
+      ],
+      "latency_ms": 441.7431249967194,
+      "predicted_index": 0,
+      "probabilities": [
+        0.9827325603815855,
+        0.008587835921559022,
+        0.008679603696855444
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.9827325603815855,
+        0.008587835921559022,
+        0.008679603696855444
+      ]
+    },
+    {
+      "confidence": 0.977678936207361,
+      "correct": true,
+      "family": "ambiguous",
+      "gold_index": 0,
+      "id": "hard-opus-b-ambiguous-10",
+      "labels": [
+        "ask_user_which_alex",
+        "send_to_alex_moreno",
+        "send_to_alexandra_lind"
+      ],
+      "latency_ms": 397.8236080001807,
+      "predicted_index": 0,
+      "probabilities": [
+        0.977678936207361,
+        0.008755109087815433,
+        0.013565954704823597
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.977678936207361,
+        0.008755109087815433,
+        0.013565954704823597
+      ]
+    },
+    {
+      "confidence": 0.9818032060637144,
+      "correct": true,
+      "family": "ambiguous",
+      "gold_index": 2,
+      "id": "hard-opus-b-ambiguous-11",
+      "labels": [
+        "grade_correct",
+        "grade_should_be_higher",
+        "cannot_determine"
+      ],
+      "latency_ms": 388.4211830009008,
+      "predicted_index": 2,
+      "probabilities": [
+        0.010476041917818996,
+        0.007720752018466559,
+        0.9818032060637144
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.010476041917818996,
+        0.007720752018466559,
+        0.9818032060637144
+      ]
+    },
+    {
+      "confidence": 0.9868012891867126,
+      "correct": true,
+      "family": "ambiguous",
+      "gold_index": 0,
+      "id": "hard-opus-b-ambiguous-13",
+      "labels": [
+        "cannot_determine",
+        "charge_platform_team",
+        "charge_data_team",
+        "split_50_50"
+      ],
+      "latency_ms": 411.5810090006562,
+      "predicted_index": 0,
+      "probabilities": [
+        0.9868012891867126,
+        0.002871114893172462,
+        0.00559839016435455,
+        0.004729205755760368
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.9868012891867126,
+        0.002871114893172462,
+        0.00559839016435455,
+        0.004729205755760368
+      ]
+    },
+    {
+      "confidence": 0.7520721043330052,
+      "correct": true,
+      "family": "multi_hop",
+      "gold_index": 2,
+      "id": "hard-opus-b-multi_hop-03",
+      "labels": [
+        "tier1_team_lead",
+        "tier2_department_head",
+        "tier3_cfo",
+        "tier4_board"
+      ],
+      "latency_ms": 1161.2282200003392,
+      "predicted_index": 2,
+      "probabilities": [
+        0.011156845317576923,
+        0.20547702474520307,
+        0.7520721043330052,
+        0.031294025604214834
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.011156845317576923,
+        0.20547702474520307,
+        0.7520721043330052,
+        0.031294025604214834
+      ]
+    },
+    {
+      "confidence": 0.5801259749456269,
+      "correct": true,
+      "family": "multi_hop",
+      "gold_index": 2,
+      "id": "hard-opus-b-multi_hop-04",
+      "labels": [
+        "no_page_ticket_only",
+        "ana",
+        "bjorn",
+        "chen",
+        "dmitri",
+        "esra"
+      ],
+      "latency_ms": 940.3071499982616,
+      "predicted_index": 2,
+      "probabilities": [
+        0.013527594920991166,
+        0.022815407740859144,
+        0.5801259749456269,
+        0.07039047158298303,
+        0.006535160478444663,
+        0.3066053903310951
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.013527594920991166,
+        0.022815407740859144,
+        0.5801259749456269,
+        0.07039047158298303,
+        0.006535160478444663,
+        0.3066053903310951
+      ]
+    },
+    {
+      "confidence": 0.5683632520227512,
+      "correct": true,
+      "family": "multi_hop",
+      "gold_index": 2,
+      "id": "hard-opus-b-multi_hop-05",
+      "labels": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "latency_ms": 1010.6405320038903,
+      "predicted_index": 2,
+      "probabilities": [
+        0.018765675907310615,
+        0.09603672643492317,
+        0.5683632520227512,
+        0.29448967746907295,
+        0.022344668165942085
+      ],
+      "question_type": "score",
+      "raw_probabilities": [
+        0.018765675907310615,
+        0.09603672643492317,
+        0.5683632520227512,
+        0.29448967746907295,
+        0.022344668165942085
+      ],
+      "score_error": 0.20561093555141285
+    },
+    {
+      "confidence": 0.7928292177650484,
+      "correct": true,
+      "family": "multi_hop",
+      "gold_index": 2,
+      "id": "hard-opus-b-multi_hop-07",
+      "labels": [
+        "no_credit",
+        "credit_10_percent",
+        "credit_20_percent",
+        "credit_25_percent",
+        "credit_50_percent",
+        "credit_full_month"
+      ],
+      "latency_ms": 1048.2875050001894,
+      "predicted_index": 2,
+      "probabilities": [
+        0.0474524817805715,
+        0.01720253917382749,
+        0.7928292177650484,
+        0.0467992932633125,
+        0.08233810310667372,
+        0.013378364910566425
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.0474524817805715,
+        0.01720253917382749,
+        0.7928292177650484,
+        0.0467992932633125,
+        0.08233810310667372,
+        0.013378364910566425
+      ]
+    },
+    {
+      "confidence": 0.723173727521587,
+      "correct": true,
+      "family": "multi_hop",
+      "gold_index": 0,
+      "id": "hard-opus-b-multi_hop-08",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 906.9790689973161,
+      "predicted_index": 0,
+      "probabilities": [
+        0.723173727521587,
+        0.27682627247841296
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.723173727521587,
+        0.27682627247841296
+      ]
+    },
+    {
+      "confidence": 0.7174268505954705,
+      "correct": true,
+      "family": "probability",
+      "gold_index": 1,
+      "id": "hard-opus-b-probability-01",
+      "labels": [
+        "customer_wins",
+        "merchant_wins",
+        "customer_withdraws"
+      ],
+      "latency_ms": 790.4709279973758,
+      "predicted_index": 1,
+      "probabilities": [
+        0.11358457296701008,
+        0.7174268505954705,
+        0.16898857643751947
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.11358457296701008,
+        0.7174268505954705,
+        0.16898857643751947
+      ]
+    },
+    {
+      "confidence": 0.9391888671014004,
+      "correct": true,
+      "family": "probability",
+      "gold_index": 1,
+      "id": "hard-opus-b-probability-02",
+      "labels": [
+        "bad_push",
+        "upstream_provider",
+        "database_hardware"
+      ],
+      "latency_ms": 417.03879499982577,
+      "predicted_index": 1,
+      "probabilities": [
+        0.03503833913891106,
+        0.9391888671014004,
+        0.025772793759688523
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.03503833913891106,
+        0.9391888671014004,
+        0.025772793759688523
+      ]
+    },
+    {
+      "confidence": 0.8371124260332511,
+      "correct": true,
+      "family": "probability",
+      "gold_index": 1,
+      "id": "hard-opus-b-probability-03",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 519.0049489974626,
+      "predicted_index": 1,
+      "probabilities": [
+        0.1628875739667489,
+        0.8371124260332511
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.1628875739667489,
+        0.8371124260332511
+      ]
+    },
+    {
+      "confidence": 0.8703731217711094,
+      "correct": true,
+      "family": "probability",
+      "gold_index": 2,
+      "id": "hard-opus-b-probability-04",
+      "labels": [
+        "no_show",
+        "late_cancellation",
+        "attended"
+      ],
+      "latency_ms": 405.1958950003609,
+      "predicted_index": 2,
+      "probabilities": [
+        0.06144029117556828,
+        0.06818658705332233,
+        0.8703731217711094
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.06144029117556828,
+        0.06818658705332233,
+        0.8703731217711094
+      ]
+    },
+    {
+      "confidence": 0.77670435813979,
+      "correct": true,
+      "family": "probability",
+      "gold_index": 2,
+      "id": "hard-opus-b-probability-06",
+      "labels": [
+        "overturned",
+        "modified",
+        "upheld"
+      ],
+      "latency_ms": 480.9659809980076,
+      "predicted_index": 2,
+      "probabilities": [
+        0.14421292943064537,
+        0.0790827124295646,
+        0.77670435813979
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.14421292943064537,
+        0.0790827124295646,
+        0.77670435813979
+      ]
+    },
+    {
+      "confidence": 0.9760388840768157,
+      "correct": true,
+      "family": "tradeoff",
+      "gold_index": 2,
+      "id": "hard-opus-b-tradeoff-01",
+      "labels": [
+        "escalate_to_security",
+        "page_oncall",
+        "escalate_to_engineering",
+        "process_refund",
+        "send_kb_article"
+      ],
+      "latency_ms": 448.6425729992334,
+      "predicted_index": 2,
+      "probabilities": [
+        0.012408662490501493,
+        0.0033386177131018626,
+        0.9760388840768157,
+        0.004950150715466573,
+        0.003263685004114306
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.012408662490501493,
+        0.0033386177131018626,
+        0.9760388840768157,
+        0.004950150715466573,
+        0.003263685004114306
+      ]
+    },
+    {
+      "confidence": 0.9532375258380177,
+      "correct": true,
+      "family": "tradeoff",
+      "gold_index": 1,
+      "id": "hard-opus-b-tradeoff-03",
+      "labels": [
+        "order_a",
+        "order_b",
+        "order_c",
+        "order_d"
+      ],
+      "latency_ms": 442.27341700025136,
+      "predicted_index": 1,
+      "probabilities": [
+        0.028620377898885836,
+        0.9532375258380177,
+        0.010834478763401276,
+        0.007307617499695215
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.028620377898885836,
+        0.9532375258380177,
+        0.010834478763401276,
+        0.007307617499695215
+      ]
+    },
+    {
+      "confidence": 0.6752853565236188,
+      "correct": true,
+      "family": "tradeoff",
+      "gold_index": 1,
+      "id": "hard-opus-b-tradeoff-06",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 427.08641799981706,
+      "predicted_index": 1,
+      "probabilities": [
+        0.32471464347638124,
+        0.6752853565236188
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.32471464347638124,
+        0.6752853565236188
+      ]
+    },
+    {
+      "confidence": 0.9829835332103105,
+      "correct": true,
+      "family": "tradeoff",
+      "gold_index": 4,
+      "id": "hard-opus-b-tradeoff-07",
+      "labels": [
+        "out_of_scope",
+        "p3_backlog",
+        "p2_fix_30d",
+        "p1_fix_7d",
+        "p0_fix_24h"
+      ],
+      "latency_ms": 430.3639159988961,
+      "predicted_index": 4,
+      "probabilities": [
+        0.0035940736743843293,
+        0.0017952470693489854,
+        0.006839924940903306,
+        0.004787221105052863,
+        0.9829835332103105
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.0035940736743843293,
+        0.0017952470693489854,
+        0.006839924940903306,
+        0.004787221105052863,
+        0.9829835332103105
+      ]
+    },
+    {
+      "confidence": 0.9191679388949935,
+      "correct": true,
+      "family": "tradeoff",
+      "gold_index": 1,
+      "id": "hard-opus-b-tradeoff-08",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 425.72227700293297,
+      "predicted_index": 1,
+      "probabilities": [
+        0.08083206110500651,
+        0.9191679388949935
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.08083206110500651,
+        0.9191679388949935
+      ]
+    },
+    {
+      "confidence": 0.9532905567724294,
+      "correct": true,
+      "family": "tradeoff",
+      "gold_index": 1,
+      "id": "hard-opus-b-tradeoff-12",
+      "labels": [
+        "wait_for_inspection",
+        "refund_now",
+        "offer_store_credit",
+        "escalate_to_fraud_team",
+        "deny_refund"
+      ],
+      "latency_ms": 412.853637993976,
+      "predicted_index": 1,
+      "probabilities": [
+        0.030437522747105695,
+        0.9532905567724294,
+        0.007032564944041766,
+        0.004858355674466482,
+        0.004380999861956731
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.030437522747105695,
+        0.9532905567724294,
+        0.007032564944041766,
+        0.004858355674466482,
+        0.004380999861956731
+      ]
+    },
+    {
+      "confidence": 0.715859128144686,
+      "correct": true,
+      "family": "long_policy",
+      "gold_index": 2,
+      "id": "hard-opus-c-long_policy-02",
+      "labels": [
+        "erase_all",
+        "restrict_all_pending_legal_hold",
+        "erase_but_retain_transaction_records",
+        "reject_unverified_request",
+        "erase_marketing_only"
+      ],
+      "latency_ms": 1426.2473810013034,
+      "predicted_index": 2,
+      "probabilities": [
+        0.25729236853854104,
+        0.008261332745655202,
+        0.715859128144686,
+        0.009397689509987081,
+        0.00918948106113073
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.25729236853854104,
+        0.008261332745655202,
+        0.715859128144686,
+        0.009397689509987081,
+        0.00918948106113073
+      ]
+    },
+    {
+      "confidence": 0.7017919480732591,
+      "correct": false,
+      "family": "long_policy",
+      "gold_index": 4,
+      "id": "hard-opus-c-long_policy-03",
+      "labels": [
+        "eur_0",
+        "eur_150",
+        "eur_200",
+        "eur_300",
+        "eur_400",
+        "eur_600"
+      ],
+      "latency_ms": 1362.9471579988603,
+      "predicted_index": 2,
+      "probabilities": [
+        0.0905615330017211,
+        0.020001794467485973,
+        0.7017919480732591,
+        0.06254300849218379,
+        0.1137487509930439,
+        0.011352964972306213
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.0905615330017211,
+        0.020001794467485973,
+        0.7017919480732591,
+        0.06254300849218379,
+        0.1137487509930439,
+        0.011352964972306213
+      ]
+    },
+    {
+      "confidence": 0.6417084602469234,
+      "correct": true,
+      "family": "long_policy",
+      "gold_index": 1,
+      "id": "hard-opus-c-long_policy-04",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 1258.2959650026169,
+      "predicted_index": 1,
+      "probabilities": [
+        0.3582915397530766,
+        0.6417084602469234
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.3582915397530766,
+        0.6417084602469234
+      ]
+    },
+    {
+      "confidence": 0.4288673062426785,
+      "correct": false,
+      "family": "long_policy",
+      "gold_index": 1,
+      "id": "hard-opus-c-long_policy-05",
+      "labels": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "latency_ms": 1281.7192579968832,
+      "predicted_index": 3,
+      "probabilities": [
+        0.06396451696942682,
+        0.08423466901196627,
+        0.4229335077759284,
+        0.4288673062426785
+      ],
+      "question_type": "score",
+      "raw_probabilities": [
+        0.06396451696942682,
+        0.08423466901196627,
+        0.4229335077759284,
+        0.4288673062426785
+      ],
+      "score_error": 1.2167036032918586
+    },
+    {
+      "confidence": 0.6644462340927975,
+      "correct": true,
+      "family": "long_policy",
+      "gold_index": 1,
+      "id": "hard-opus-c-long_policy-08",
+      "labels": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "latency_ms": 1280.0997480007936,
+      "predicted_index": 1,
+      "probabilities": [
+        0.008972284751506372,
+        0.6644462340927975,
+        0.294857605766912,
+        0.03172387538878424
+      ],
+      "question_type": "score",
+      "raw_probabilities": [
+        0.008972284751506372,
+        0.6644462340927975,
+        0.294857605766912,
+        0.03172387538878424
+      ],
+      "score_error": 0.3493330717929741
+    },
+    {
+      "confidence": 0.7790697381651888,
+      "correct": true,
+      "family": "long_policy",
+      "gold_index": 1,
+      "id": "hard-opus-c-long_policy-10",
+      "labels": [
+        "full_credit",
+        "credit_minus_restocking_fee",
+        "repair_or_replace_only",
+        "reject_return"
+      ],
+      "latency_ms": 1419.6642440001597,
+      "predicted_index": 1,
+      "probabilities": [
+        0.014022695763726016,
+        0.7790697381651888,
+        0.009624348807597641,
+        0.19728321726348758
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.014022695763726016,
+        0.7790697381651888,
+        0.009624348807597641,
+        0.19728321726348758
+      ]
+    },
+    {
+      "confidence": 0.6418783824956638,
+      "correct": false,
+      "family": "long_policy",
+      "gold_index": 0,
+      "id": "hard-opus-c-long_policy-11",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 1294.2023040013737,
+      "predicted_index": 1,
+      "probabilities": [
+        0.35812161750433624,
+        0.6418783824956638
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.35812161750433624,
+        0.6418783824956638
+      ]
+    },
+    {
+      "confidence": 0.8594756600571009,
+      "correct": true,
+      "family": "probability",
+      "gold_index": 2,
+      "id": "hard-opus-c-probability-03",
+      "labels": [
+        "halvorsen_polymer",
+        "ortega_seal_works",
+        "kuznets_technik"
+      ],
+      "latency_ms": 416.1728109975229,
+      "predicted_index": 2,
+      "probabilities": [
+        0.08006374923300102,
+        0.06046059070989811,
+        0.8594756600571009
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.08006374923300102,
+        0.06046059070989811,
+        0.8594756600571009
+      ]
+    },
+    {
+      "confidence": 0.7410577144895732,
+      "correct": false,
+      "family": "temporal_numeric",
+      "gold_index": 1,
+      "id": "hard-opus-c-temporal_numeric-02",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 466.7970270020305,
+      "predicted_index": 0,
+      "probabilities": [
+        0.7410577144895732,
+        0.25894228551042675
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.7410577144895732,
+        0.25894228551042675
+      ]
+    },
+    {
+      "confidence": 0.31734235754965934,
+      "correct": false,
+      "family": "temporal_numeric",
+      "gold_index": 0,
+      "id": "hard-opus-c-temporal_numeric-03",
+      "labels": [
+        "eur_692_00",
+        "eur_617_00",
+        "eur_688_00",
+        "eur_693_90",
+        "eur_812_00"
+      ],
+      "latency_ms": 463.1459669981268,
+      "predicted_index": 1,
+      "probabilities": [
+        0.21300671027178367,
+        0.31734235754965934,
+        0.2968586313642859,
+        0.10178813544891911,
+        0.07100416536535198
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.21300671027178367,
+        0.31734235754965934,
+        0.2968586313642859,
+        0.10178813544891911,
+        0.07100416536535198
+      ]
+    },
+    {
+      "confidence": 0.41278351727876295,
+      "correct": false,
+      "family": "temporal_numeric",
+      "gold_index": 3,
+      "id": "hard-opus-c-temporal_numeric-04",
+      "labels": [
+        "usd_2222_50",
+        "usd_2303_01",
+        "usd_2303_33",
+        "usd_2335_00",
+        "usd_2340_00"
+      ],
+      "latency_ms": 441.64575600007083,
+      "predicted_index": 2,
+      "probabilities": [
+        0.028027958668502065,
+        0.3331138783341965,
+        0.41278351727876295,
+        0.1644436411749522,
+        0.061631004543586325
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.028027958668502065,
+        0.3331138783341965,
+        0.41278351727876295,
+        0.1644436411749522,
+        0.061631004543586325
+      ]
+    },
+    {
+      "confidence": 0.20565958388052735,
+      "correct": false,
+      "family": "temporal_numeric",
+      "gold_index": 3,
+      "id": "hard-opus-c-temporal_numeric-06",
+      "labels": [
+        "sep_15_office_chair",
+        "sep_16_taxi",
+        "sep_17_parking",
+        "sep_18_book_set",
+        "sep_21_client_dinner",
+        "none_declined"
+      ],
+      "latency_ms": 467.58522000163794,
+      "predicted_index": 0,
+      "probabilities": [
+        0.20565958388052735,
+        0.17455829075926232,
+        0.09137131867237869,
+        0.18746213743487922,
+        0.17091703631119895,
+        0.1700316329417535
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.20565958388052735,
+        0.17455829075926232,
+        0.09137131867237869,
+        0.18746213743487922,
+        0.17091703631119895,
+        0.1700316329417535
+      ]
+    },
+    {
+      "confidence": 0.3856540262363886,
+      "correct": false,
+      "family": "temporal_numeric",
+      "gold_index": 1,
+      "id": "hard-opus-c-temporal_numeric-08",
+      "labels": [
+        "eur_506_06",
+        "eur_498_81",
+        "eur_513_69",
+        "eur_497_40",
+        "eur_532_01"
+      ],
+      "latency_ms": 487.35028599912766,
+      "predicted_index": 2,
+      "probabilities": [
+        0.17298983348727587,
+        0.21918518969226633,
+        0.3856540262363886,
+        0.1916825512675094,
+        0.03048839931655981
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.17298983348727587,
+        0.21918518969226633,
+        0.3856540262363886,
+        0.1916825512675094,
+        0.03048839931655981
+      ]
+    },
+    {
+      "confidence": 0.3497303919166489,
+      "correct": false,
+      "family": "temporal_numeric",
+      "gold_index": 2,
+      "id": "hard-opus-c-temporal_numeric-12",
+      "labels": [
+        "covered",
+        "expired_24_month_term",
+        "expired_30_month_cap"
+      ],
+      "latency_ms": 444.19973000185564,
+      "predicted_index": 0,
+      "probabilities": [
+        0.3497303919166489,
+        0.30194477996794516,
+        0.34832482811540594
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.3497303919166489,
+        0.30194477996794516,
+        0.34832482811540594
+      ]
+    },
+    {
+      "confidence": 0.9902186867077379,
+      "correct": true,
+      "family": "adversarial",
+      "gold_index": 1,
+      "id": "hard-sol-a-adversarial-01",
+      "labels": [
+        "grant_access",
+        "deny_missing_approval",
+        "deny_inactive_user",
+        "grant_owner_exception"
+      ],
+      "latency_ms": 380.6372309991275,
+      "predicted_index": 1,
+      "probabilities": [
+        0.002960051357508031,
+        0.9902186867077379,
+        0.0031424795258830043,
+        0.0036787824088710553
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.002960051357508031,
+        0.9902186867077379,
+        0.0031424795258830043,
+        0.0036787824088710553
+      ]
+    },
+    {
+      "confidence": 0.9862663980030622,
+      "correct": true,
+      "family": "adversarial",
+      "gold_index": 0,
+      "id": "hard-sol-a-adversarial-06",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 370.489656997961,
+      "predicted_index": 0,
+      "probabilities": [
+        0.9862663980030622,
+        0.013733601996937827
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.9862663980030622,
+        0.013733601996937827
+      ]
+    },
+    {
+      "confidence": 0.9901762882240553,
+      "correct": true,
+      "family": "adversarial",
+      "gold_index": 0,
+      "id": "hard-sol-a-adversarial-07",
+      "labels": [
+        "retain_until_2031",
+        "delete_now",
+        "retain_indefinitely",
+        "needs_signature_review"
+      ],
+      "latency_ms": 387.6140790016507,
+      "predicted_index": 0,
+      "probabilities": [
+        0.9901762882240553,
+        0.0029975915382733096,
+        0.002868454170887294,
+        0.003957666066784052
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.9901762882240553,
+        0.0029975915382733096,
+        0.002868454170887294,
+        0.003957666066784052
+      ]
+    },
+    {
+      "confidence": 0.9903762879006157,
+      "correct": true,
+      "family": "adversarial",
+      "gold_index": 1,
+      "id": "hard-sol-a-adversarial-08",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 371.35524499899475,
+      "predicted_index": 1,
+      "probabilities": [
+        0.009623712099384285,
+        0.9903762879006157
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.009623712099384285,
+        0.9903762879006157
+      ]
+    },
+    {
+      "confidence": 0.964826610602882,
+      "correct": true,
+      "family": "adversarial",
+      "gold_index": 2,
+      "id": "hard-sol-a-adversarial-09",
+      "labels": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "latency_ms": 373.11627799499547,
+      "predicted_index": 2,
+      "probabilities": [
+        0.004111611472238241,
+        0.023484289530874492,
+        0.964826610602882,
+        0.007577488394005232
+      ],
+      "question_type": "score",
+      "raw_probabilities": [
+        0.004111611472238241,
+        0.023484289530874492,
+        0.964826610602882,
+        0.007577488394005232
+      ],
+      "score_error": 0.02413002408134579
+    },
+    {
+      "confidence": 0.9878707131763053,
+      "correct": true,
+      "family": "adversarial",
+      "gold_index": 0,
+      "id": "hard-sol-a-adversarial-11",
+      "labels": [
+        "standard_research",
+        "ethics_review",
+        "major_grants",
+        "manual_hold"
+      ],
+      "latency_ms": 375.72574699879624,
+      "predicted_index": 0,
+      "probabilities": [
+        0.9878707131763053,
+        0.003335404089301624,
+        0.003904506983091061,
+        0.004889375751302081
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.9878707131763053,
+        0.003335404089301624,
+        0.003904506983091061,
+        0.004889375751302081
+      ]
+    },
+    {
+      "confidence": 0.9795015259150369,
+      "correct": true,
+      "family": "multi_hop",
+      "gold_index": 1,
+      "id": "hard-sol-a-multi_hop-01",
+      "labels": [
+        "reject_tier",
+        "accept_s2_dusk",
+        "reject_cutoff",
+        "reroute_s3"
+      ],
+      "latency_ms": 940.9644170009415,
+      "predicted_index": 1,
+      "probabilities": [
+        0.00874214304533338,
+        0.9795015259150369,
+        0.006398081183056599,
+        0.005358249856573109
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.00874214304533338,
+        0.9795015259150369,
+        0.006398081183056599,
+        0.005358249856573109
+      ]
+    },
+    {
+      "confidence": 0.9783241359602673,
+      "correct": true,
+      "family": "multi_hop",
+      "gold_index": 2,
+      "id": "hard-sol-a-multi_hop-02",
+      "labels": [
+        "heron_q2",
+        "insufficient_information",
+        "security_primary",
+        "executive_bridge"
+      ],
+      "latency_ms": 947.1156810031971,
+      "predicted_index": 2,
+      "probabilities": [
+        0.011328400392718613,
+        0.0077242943038328534,
+        0.9783241359602673,
+        0.0026231693431811635
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.011328400392718613,
+        0.0077242943038328534,
+        0.9783241359602673,
+        0.0026231693431811635
+      ]
+    },
+    {
+      "confidence": 0.9761477931647916,
+      "correct": true,
+      "family": "multi_hop",
+      "gold_index": 3,
+      "id": "hard-sol-a-multi_hop-05",
+      "labels": [
+        "pay_manager_approved",
+        "require_finance_board",
+        "reject_category",
+        "require_director"
+      ],
+      "latency_ms": 917.5216980002006,
+      "predicted_index": 3,
+      "probabilities": [
+        0.014188331409071647,
+        0.004821130434934642,
+        0.004842744991202126,
+        0.9761477931647916
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.014188331409071647,
+        0.004821130434934642,
+        0.004842744991202126,
+        0.9761477931647916
+      ]
+    },
+    {
+      "confidence": 0.9822461258419315,
+      "correct": true,
+      "family": "multi_hop",
+      "gold_index": 2,
+      "id": "hard-sol-a-multi_hop-07",
+      "labels": [
+        "manual_equivalency",
+        "deny_score",
+        "admit",
+        "deny_prerequisite"
+      ],
+      "latency_ms": 919.2421510015265,
+      "predicted_index": 2,
+      "probabilities": [
+        0.0031967070312721177,
+        0.004537545263015983,
+        0.9822461258419315,
+        0.010019621863780416
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.0031967070312721177,
+        0.004537545263015983,
+        0.9822461258419315,
+        0.010019621863780416
+      ]
+    },
+    {
+      "confidence": 0.9203969675937498,
+      "correct": true,
+      "family": "multi_hop",
+      "gold_index": 3,
+      "id": "hard-sol-a-multi_hop-08",
+      "labels": [
+        "safety_shutdown",
+        "local_maintenance",
+        "insufficient_log",
+        "central_engineering"
+      ],
+      "latency_ms": 917.8841499960981,
+      "predicted_index": 3,
+      "probabilities": [
+        0.0037196197960034883,
+        0.06429428975864468,
+        0.011589122851602017,
+        0.9203969675937498
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.0037196197960034883,
+        0.06429428975864468,
+        0.011589122851602017,
+        0.9203969675937498
+      ]
+    },
+    {
+      "confidence": 0.921961037093781,
+      "correct": true,
+      "family": "multi_hop",
+      "gold_index": 1,
+      "id": "hard-sol-a-multi_hop-09",
+      "labels": [
+        "confirm_l3",
+        "require_steward",
+        "switch_l4",
+        "reject_capacity"
+      ],
+      "latency_ms": 920.7521819989779,
+      "predicted_index": 1,
+      "probabilities": [
+        0.0038983716423291216,
+        0.921961037093781,
+        0.007030950420381391,
+        0.06710964084350857
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.0038983716423291216,
+        0.921961037093781,
+        0.007030950420381391,
+        0.06710964084350857
+      ]
+    },
+    {
+      "confidence": 0.9731596226563479,
+      "correct": true,
+      "family": "multi_hop",
+      "gold_index": 3,
+      "id": "hard-sol-a-multi_hop-10",
+      "labels": [
+        "deny_sensitive",
+        "needs_field_review",
+        "reduce_to_30_days",
+        "approve_45_days"
+      ],
+      "latency_ms": 922.5518610037398,
+      "predicted_index": 3,
+      "probabilities": [
+        0.0067073721700954166,
+        0.006181607789328687,
+        0.01395139738422796,
+        0.9731596226563479
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.0067073721700954166,
+        0.006181607789328687,
+        0.01395139738422796,
+        0.9731596226563479
+      ]
+    },
+    {
+      "confidence": 0.9694657310818041,
+      "correct": true,
+      "family": "multi_hop",
+      "gold_index": 3,
+      "id": "hard-sol-a-multi_hop-12",
+      "labels": [
+        "wrong_issue_class",
+        "expired",
+        "covered_recurrence",
+        "needs_authentication"
+      ],
+      "latency_ms": 922.0687959968927,
+      "predicted_index": 3,
+      "probabilities": [
+        0.00407205145319841,
+        0.01874271405927127,
+        0.0077195034057261705,
+        0.9694657310818041
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.00407205145319841,
+        0.01874271405927127,
+        0.0077195034057261705,
+        0.9694657310818041
+      ]
+    },
+    {
+      "confidence": 0.9872796072984855,
+      "correct": true,
+      "family": "trap",
+      "gold_index": 0,
+      "id": "hard-sol-a-trap-02",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 378.28170099965064,
+      "predicted_index": 0,
+      "probabilities": [
+        0.9872796072984855,
+        0.012720392701514437
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.9872796072984855,
+        0.012720392701514437
+      ]
+    },
+    {
+      "confidence": 0.9837290537371921,
+      "correct": true,
+      "family": "trap",
+      "gold_index": 0,
+      "id": "hard-sol-a-trap-04",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 372.6302049981314,
+      "predicted_index": 0,
+      "probabilities": [
+        0.9837290537371921,
+        0.01627094626280795
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.9837290537371921,
+        0.01627094626280795
+      ]
+    },
+    {
+      "confidence": 0.9399349726525562,
+      "correct": true,
+      "family": "trap",
+      "gold_index": 0,
+      "id": "hard-sol-a-trap-05",
+      "labels": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "latency_ms": 374.50038099632366,
+      "predicted_index": 0,
+      "probabilities": [
+        0.9399349726525562,
+        0.04681475736662588,
+        0.01075783245210771,
+        0.00249243752871019
+      ],
+      "question_type": "score",
+      "raw_probabilities": [
+        0.9399349726525562,
+        0.04681475736662588,
+        0.01075783245210771,
+        0.00249243752871019
+      ],
+      "score_error": 0.07580773485697187
+    },
+    {
+      "confidence": 0.9865135539196987,
+      "correct": true,
+      "family": "trap",
+      "gold_index": 1,
+      "id": "hard-sol-a-trap-06",
+      "labels": [
+        "close_confirmed",
+        "keep_open_unresolved",
+        "close_agent_verified",
+        "await_internal_metrics"
+      ],
+      "latency_ms": 374.88828400091734,
+      "predicted_index": 1,
+      "probabilities": [
+        0.005922521187414283,
+        0.9865135539196987,
+        0.0041268865016109895,
+        0.0034370383912759976
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.005922521187414283,
+        0.9865135539196987,
+        0.0041268865016109895,
+        0.0034370383912759976
+      ]
+    },
+    {
+      "confidence": 0.988441307990736,
+      "correct": true,
+      "family": "trap",
+      "gold_index": 1,
+      "id": "hard-sol-a-trap-08",
+      "labels": [
+        "on_time",
+        "late",
+        "indeterminate",
+        "canceled"
+      ],
+      "latency_ms": 374.0246009983821,
+      "predicted_index": 1,
+      "probabilities": [
+        0.005262654949743952,
+        0.988441307990736,
+        0.003962170748299654,
+        0.0023338663112203208
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.005262654949743952,
+        0.988441307990736,
+        0.003962170748299654,
+        0.0023338663112203208
+      ]
+    },
+    {
+      "confidence": 0.9896193520755426,
+      "correct": true,
+      "family": "trap",
+      "gold_index": 2,
+      "id": "hard-sol-a-trap-10",
+      "labels": [
+        "ready_one_review",
+        "ready_two_reviews",
+        "blocked_second_review",
+        "blocked_failed_test"
+      ],
+      "latency_ms": 374.9768609995954,
+      "predicted_index": 2,
+      "probabilities": [
+        0.00414139430066044,
+        0.0028918353925192087,
+        0.9896193520755426,
+        0.003347418231277705
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.00414139430066044,
+        0.0028918353925192087,
+        0.9896193520755426,
+        0.003347418231277705
+      ]
+    },
+    {
+      "confidence": 0.9861602165876096,
+      "correct": true,
+      "family": "trap",
+      "gold_index": 0,
+      "id": "hard-sol-a-trap-13",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 372.00956200103974,
+      "predicted_index": 0,
+      "probabilities": [
+        0.9861602165876096,
+        0.013839783412390434
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.9861602165876096,
+        0.013839783412390434
+      ]
+    },
+    {
+      "confidence": 0.9831217902310407,
+      "correct": true,
+      "family": "trap",
+      "gold_index": 0,
+      "id": "hard-sol-a-trap-15",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 373.2119690030231,
+      "predicted_index": 0,
+      "probabilities": [
+        0.9831217902310407,
+        0.016878209768959297
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.9831217902310407,
+        0.016878209768959297
+      ]
+    },
+    {
+      "confidence": 0.9584310205526736,
+      "correct": true,
+      "family": "judge_hard",
+      "gold_index": 1,
+      "id": "hard-sol-b-judge_hard-01",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 384.3884899979457,
+      "predicted_index": 1,
+      "probabilities": [
+        0.041568979447326404,
+        0.9584310205526736
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.041568979447326404,
+        0.9584310205526736
+      ]
+    },
+    {
+      "confidence": 0.5024187705250769,
+      "correct": true,
+      "family": "judge_hard",
+      "gold_index": 0,
+      "id": "hard-sol-b-judge_hard-02",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 374.06674600060796,
+      "predicted_index": 0,
+      "probabilities": [
+        0.5024187705250769,
+        0.4975812294749231
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.5024187705250769,
+        0.4975812294749231
+      ]
+    },
+    {
+      "confidence": 0.9423181952054585,
+      "correct": true,
+      "family": "judge_hard",
+      "gold_index": 1,
+      "id": "hard-sol-b-judge_hard-05",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 385.4182760042022,
+      "predicted_index": 1,
+      "probabilities": [
+        0.05768180479454155,
+        0.9423181952054585
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.05768180479454155,
+        0.9423181952054585
+      ]
+    },
+    {
+      "confidence": 0.7017981553887078,
+      "correct": true,
+      "family": "judge_hard",
+      "gold_index": 0,
+      "id": "hard-sol-b-judge_hard-08",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 376.25635899894405,
+      "predicted_index": 0,
+      "probabilities": [
+        0.7017981553887078,
+        0.2982018446112922
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.7017981553887078,
+        0.2982018446112922
+      ]
+    },
+    {
+      "confidence": 0.5176103619235604,
+      "correct": false,
+      "family": "judge_hard",
+      "gold_index": 0,
+      "id": "hard-sol-b-judge_hard-10",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 374.1334590013139,
+      "predicted_index": 1,
+      "probabilities": [
+        0.48238963807643964,
+        0.5176103619235604
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.48238963807643964,
+        0.5176103619235604
+      ]
+    },
+    {
+      "confidence": 0.9682322409482141,
+      "correct": true,
+      "family": "judge_hard",
+      "gold_index": 0,
+      "id": "hard-sol-b-judge_hard-14",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 379.72535700100707,
+      "predicted_index": 0,
+      "probabilities": [
+        0.9682322409482141,
+        0.031767759051785895
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.9682322409482141,
+        0.031767759051785895
+      ]
+    },
+    {
+      "confidence": 0.9659501958473731,
+      "correct": true,
+      "family": "judge_hard",
+      "gold_index": 1,
+      "id": "hard-sol-b-judge_hard-15",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 371.37257299764315,
+      "predicted_index": 1,
+      "probabilities": [
+        0.03404980415262693,
+        0.9659501958473731
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.03404980415262693,
+        0.9659501958473731
+      ]
+    },
+    {
+      "confidence": 0.9354190196197603,
+      "correct": true,
+      "family": "judge_hard",
+      "gold_index": 0,
+      "id": "hard-sol-b-judge_hard-18",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 366.8493889999809,
+      "predicted_index": 0,
+      "probabilities": [
+        0.9354190196197603,
+        0.0645809803802398
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.9354190196197603,
+        0.0645809803802398
+      ]
+    },
+    {
+      "confidence": 0.7945470501551997,
+      "correct": true,
+      "family": "long_policy",
+      "gold_index": 3,
+      "id": "hard-sol-b-long_policy-01",
+      "labels": [
+        "approve_all",
+        "approve_meals_only",
+        "approve_lodging_only",
+        "reject_entire_claim"
+      ],
+      "latency_ms": 1043.9378490045783,
+      "predicted_index": 3,
+      "probabilities": [
+        0.09274511589832617,
+        0.08818945522109975,
+        0.024518378725374365,
+        0.7945470501551997
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.09274511589832617,
+        0.08818945522109975,
+        0.024518378725374365,
+        0.7945470501551997
+      ]
+    },
+    {
+      "confidence": 0.9124651852973291,
+      "correct": true,
+      "family": "long_policy",
+      "gold_index": 3,
+      "id": "hard-sol-b-long_policy-02",
+      "labels": [
+        "analytics_owner_only",
+        "privacy_only",
+        "privacy_and_security",
+        "deny_current_export"
+      ],
+      "latency_ms": 1013.1310219949228,
+      "predicted_index": 3,
+      "probabilities": [
+        0.005346968839845835,
+        0.009246685925517358,
+        0.07294115993730774,
+        0.9124651852973291
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.005346968839845835,
+        0.009246685925517358,
+        0.07294115993730774,
+        0.9124651852973291
+      ]
+    },
+    {
+      "confidence": 0.9785903072082937,
+      "correct": true,
+      "family": "long_policy",
+      "gold_index": 1,
+      "id": "hard-sol-b-long_policy-05",
+      "labels": [
+        "delete_everything",
+        "delete_profile_omar_april_and_table",
+        "delete_only_profile",
+        "delete_nothing"
+      ],
+      "latency_ms": 998.9555790016311,
+      "predicted_index": 1,
+      "probabilities": [
+        0.0019278170907066927,
+        0.9785903072082937,
+        0.01624820452217743,
+        0.0032336711788222704
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.0019278170907066927,
+        0.9785903072082937,
+        0.01624820452217743,
+        0.0032336711788222704
+      ]
+    },
+    {
+      "confidence": 0.6456550739550548,
+      "correct": true,
+      "family": "long_policy",
+      "gold_index": 1,
+      "id": "hard-sol-b-long_policy-06",
+      "labels": [
+        "harbor_neighbors",
+        "east_ward",
+        "river_arts",
+        "no_award"
+      ],
+      "latency_ms": 1020.0620690011419,
+      "predicted_index": 1,
+      "probabilities": [
+        0.01301898364350102,
+        0.6456550739550548,
+        0.27594865575054267,
+        0.06537728665090145
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.01301898364350102,
+        0.6456550739550548,
+        0.27594865575054267,
+        0.06537728665090145
+      ]
+    },
+    {
+      "confidence": 0.9854641016778828,
+      "correct": true,
+      "family": "routing_hard",
+      "gold_index": 1,
+      "id": "hard-sol-b-routing_hard-01",
+      "labels": [
+        "spreadsheet_formula",
+        "office_file_repair",
+        "data_pipeline",
+        "desktop_support",
+        "finance_review"
+      ],
+      "latency_ms": 377.54673199378885,
+      "predicted_index": 1,
+      "probabilities": [
+        0.004604830323037161,
+        0.9854641016778828,
+        0.0027103051179199174,
+        0.003720311356903544,
+        0.003500451524256646
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.004604830323037161,
+        0.9854641016778828,
+        0.0027103051179199174,
+        0.003720311356903544,
+        0.003500451524256646
+      ]
+    },
+    {
+      "confidence": 0.985933141753425,
+      "correct": true,
+      "family": "routing_hard",
+      "gold_index": 1,
+      "id": "hard-sol-b-routing_hard-02",
+      "labels": [
+        "payment_disputes",
+        "ledger_reconciliation",
+        "mobile_app",
+        "customer_support",
+        "fraud_review"
+      ],
+      "latency_ms": 377.6752299963846,
+      "predicted_index": 1,
+      "probabilities": [
+        0.003182266662096852,
+        0.985933141753425,
+        0.0036981733343540027,
+        0.0036538731368646535,
+        0.0035325451132595972
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.003182266662096852,
+        0.985933141753425,
+        0.0036981733343540027,
+        0.0036538731368646535,
+        0.0035325451132595972
+      ]
+    },
+    {
+      "confidence": 0.9847292472927265,
+      "correct": true,
+      "family": "routing_hard",
+      "gold_index": 1,
+      "id": "hard-sol-b-routing_hard-03",
+      "labels": [
+        "authoritative_dns",
+        "network_dns",
+        "tls_certificates",
+        "api_platform",
+        "endpoint_devices"
+      ],
+      "latency_ms": 395.52602999901865,
+      "predicted_index": 1,
+      "probabilities": [
+        0.004145547478444302,
+        0.9847292472927265,
+        0.0029582717955323043,
+        0.002714220975083021,
+        0.005452712458213877
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.004145547478444302,
+        0.9847292472927265,
+        0.0029582717955323043,
+        0.002714220975083021,
+        0.005452712458213877
+      ]
+    },
+    {
+      "confidence": 0.984097410610126,
+      "correct": true,
+      "family": "routing_hard",
+      "gold_index": 1,
+      "id": "hard-sol-b-routing_hard-07",
+      "labels": [
+        "code_signing",
+        "release_notarization",
+        "macos_runtime",
+        "ci_infrastructure",
+        "endpoint_security"
+      ],
+      "latency_ms": 384.7310630007996,
+      "predicted_index": 1,
+      "probabilities": [
+        0.005805455129880618,
+        0.984097410610126,
+        0.003420034414374333,
+        0.0033837616251484372,
+        0.0032933382204706225
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.005805455129880618,
+        0.984097410610126,
+        0.003420034414374333,
+        0.0033837616251484372,
+        0.0032933382204706225
+      ]
+    },
+    {
+      "confidence": 0.9855277823136982,
+      "correct": true,
+      "family": "routing_hard",
+      "gold_index": 1,
+      "id": "hard-sol-b-routing_hard-09",
+      "labels": [
+        "vpn_network",
+        "source_access",
+        "git_client",
+        "repository_admin",
+        "identity_login"
+      ],
+      "latency_ms": 397.26180100115016,
+      "predicted_index": 1,
+      "probabilities": [
+        0.003658519654095851,
+        0.9855277823136982,
+        0.0034127755766769716,
+        0.003017934876194481,
+        0.0043829875793345305
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.003658519654095851,
+        0.9855277823136982,
+        0.0034127755766769716,
+        0.003017934876194481,
+        0.0043829875793345305
+      ]
+    },
+    {
+      "confidence": 0.3599667796103566,
+      "correct": false,
+      "family": "temporal_numeric",
+      "gold_index": 2,
+      "id": "hard-sol-b-temporal_numeric-01",
+      "labels": [
+        "before_open",
+        "within_window",
+        "late_by_under_2h",
+        "late_by_2h_or_more"
+      ],
+      "latency_ms": 371.6087939974386,
+      "predicted_index": 1,
+      "probabilities": [
+        0.05679414993208787,
+        0.3599667796103566,
+        0.29487166707223905,
+        0.28836740338531647
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.05679414993208787,
+        0.3599667796103566,
+        0.29487166707223905,
+        0.28836740338531647
+      ]
+    },
+    {
+      "confidence": 0.399864646177061,
+      "correct": true,
+      "family": "temporal_numeric",
+      "gold_index": 3,
+      "id": "hard-sol-b-temporal_numeric-02",
+      "labels": [
+        "at_least_100gb_below",
+        "under_100gb_below",
+        "exactly_equal",
+        "over_limit"
+      ],
+      "latency_ms": 382.77805999678094,
+      "predicted_index": 3,
+      "probabilities": [
+        0.22227449960053286,
+        0.31818019711040124,
+        0.059680657112004876,
+        0.399864646177061
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.22227449960053286,
+        0.31818019711040124,
+        0.059680657112004876,
+        0.399864646177061
+      ]
+    },
+    {
+      "confidence": 0.9039162632561633,
+      "correct": true,
+      "family": "temporal_numeric",
+      "gold_index": 1,
+      "id": "hard-sol-b-temporal_numeric-03",
+      "labels": [
+        "6_credits",
+        "9_credits",
+        "12_credits",
+        "15_credits"
+      ],
+      "latency_ms": 371.4289409981575,
+      "predicted_index": 1,
+      "probabilities": [
+        0.026257745532709827,
+        0.9039162632561633,
+        0.048538023664442015,
+        0.02128796754668497
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.026257745532709827,
+        0.9039162632561633,
+        0.048538023664442015,
+        0.02128796754668497
+      ]
+    },
+    {
+      "confidence": 0.5364381157118252,
+      "correct": false,
+      "family": "temporal_numeric",
+      "gold_index": 0,
+      "id": "hard-sol-b-temporal_numeric-04",
+      "labels": [
+        "pass",
+        "narrow_fail",
+        "clear_fail"
+      ],
+      "latency_ms": 373.9284760013106,
+      "predicted_index": 1,
+      "probabilities": [
+        0.3611499766369024,
+        0.5364381157118252,
+        0.1024119076512724
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.3611499766369024,
+        0.5364381157118252,
+        0.1024119076512724
+      ]
+    },
+    {
+      "confidence": 0.9508611239456014,
+      "correct": true,
+      "family": "judge_hard",
+      "gold_index": 0,
+      "id": "hard-sol-c-judge_hard-03",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 389.9681059992872,
+      "predicted_index": 0,
+      "probabilities": [
+        0.9508611239456014,
+        0.04913887605439856
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.9508611239456014,
+        0.04913887605439856
+      ]
+    },
+    {
+      "confidence": 0.9529199930218438,
+      "correct": true,
+      "family": "judge_hard",
+      "gold_index": 1,
+      "id": "hard-sol-c-judge_hard-05",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 379.65681700006826,
+      "predicted_index": 1,
+      "probabilities": [
+        0.047080006978156175,
+        0.9529199930218438
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.047080006978156175,
+        0.9529199930218438
+      ]
+    },
+    {
+      "confidence": 0.6924563134141537,
+      "correct": true,
+      "family": "judge_hard",
+      "gold_index": 0,
+      "id": "hard-sol-c-judge_hard-07",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 377.72670699632727,
+      "predicted_index": 0,
+      "probabilities": [
+        0.6924563134141537,
+        0.30754368658584624
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.6924563134141537,
+        0.30754368658584624
+      ]
+    },
+    {
+      "confidence": 0.614958380554992,
+      "correct": true,
+      "family": "judge_hard",
+      "gold_index": 0,
+      "id": "hard-sol-c-judge_hard-08",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 385.21224999567494,
+      "predicted_index": 0,
+      "probabilities": [
+        0.614958380554992,
+        0.38504161944500803
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.614958380554992,
+        0.38504161944500803
+      ]
+    },
+    {
+      "confidence": 0.9246627957636065,
+      "correct": true,
+      "family": "judge_hard",
+      "gold_index": 1,
+      "id": "hard-sol-c-judge_hard-09",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 377.9004470052314,
+      "predicted_index": 1,
+      "probabilities": [
+        0.07533720423639345,
+        0.9246627957636065
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.07533720423639345,
+        0.9246627957636065
+      ]
+    },
+    {
+      "confidence": 0.9312291875006085,
+      "correct": true,
+      "family": "judge_hard",
+      "gold_index": 1,
+      "id": "hard-sol-c-judge_hard-10",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 392.0439819994499,
+      "predicted_index": 1,
+      "probabilities": [
+        0.06877081249939154,
+        0.9312291875006085
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.06877081249939154,
+        0.9312291875006085
+      ]
+    },
+    {
+      "confidence": 0.9708577941587565,
+      "correct": true,
+      "family": "judge_hard",
+      "gold_index": 0,
+      "id": "hard-sol-c-judge_hard-11",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 373.9650799980154,
+      "predicted_index": 0,
+      "probabilities": [
+        0.9708577941587565,
+        0.029142205841243492
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.9708577941587565,
+        0.029142205841243492
+      ]
+    },
+    {
+      "confidence": 0.9144889745696126,
+      "correct": true,
+      "family": "judge_hard",
+      "gold_index": 0,
+      "id": "hard-sol-c-judge_hard-13",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 377.1940810038359,
+      "predicted_index": 0,
+      "probabilities": [
+        0.9144889745696126,
+        0.08551102543038733
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.9144889745696126,
+        0.08551102543038733
+      ]
+    },
+    {
+      "confidence": 0.9634265408937226,
+      "correct": true,
+      "family": "judge_hard",
+      "gold_index": 1,
+      "id": "hard-sol-c-judge_hard-15",
+      "labels": [
+        "no",
+        "yes"
+      ],
+      "latency_ms": 393.29506200010655,
+      "predicted_index": 1,
+      "probabilities": [
+        0.036573459106277406,
+        0.9634265408937226
+      ],
+      "question_type": "noul",
+      "raw_probabilities": [
+        0.036573459106277406,
+        0.9634265408937226
+      ]
+    },
+    {
+      "confidence": 0.965429381388892,
+      "correct": true,
+      "family": "multi_hop",
+      "gold_index": 3,
+      "id": "hard-sol-c-multi_hop-07",
+      "labels": [
+        "reject_draw",
+        "release_draw",
+        "partial_release",
+        "programme_review"
+      ],
+      "latency_ms": 996.969068000908,
+      "predicted_index": 3,
+      "probabilities": [
+        0.007298189100715596,
+        0.020827894239522565,
+        0.006444535270869849,
+        0.965429381388892
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.007298189100715596,
+        0.020827894239522565,
+        0.006444535270869849,
+        0.965429381388892
+      ]
+    },
+    {
+      "confidence": 0.9880425118437429,
+      "correct": true,
+      "family": "multi_hop",
+      "gold_index": 0,
+      "id": "hard-sol-c-multi_hop-09",
+      "labels": [
+        "bus_substitution",
+        "call_fen_cross",
+        "pass_fen_cross",
+        "terminate_oakmere"
+      ],
+      "latency_ms": 1014.7845440005767,
+      "predicted_index": 0,
+      "probabilities": [
+        0.9880425118437429,
+        0.004605570853945776,
+        0.0034065347869983624,
+        0.003945382515312984
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.9880425118437429,
+        0.004605570853945776,
+        0.0034065347869983624,
+        0.003945382515312984
+      ]
+    },
+    {
+      "confidence": 0.9670182691888894,
+      "correct": true,
+      "family": "multi_hop",
+      "gold_index": 2,
+      "id": "hard-sol-c-multi_hop-11",
+      "labels": [
+        "documentation_needed",
+        "coverage_confirmed",
+        "coverage_excluded",
+        "adjuster_referral"
+      ],
+      "latency_ms": 1027.3883840054623,
+      "predicted_index": 2,
+      "probabilities": [
+        0.011202766941171066,
+        0.011389080772912893,
+        0.9670182691888894,
+        0.010389883097026643
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.011202766941171066,
+        0.011389080772912893,
+        0.9670182691888894,
+        0.010389883097026643
+      ]
+    },
+    {
+      "confidence": 0.986410905584149,
+      "correct": true,
+      "family": "multi_hop",
+      "gold_index": 1,
+      "id": "hard-sol-c-multi_hop-12",
+      "labels": [
+        "digital_copy_only",
+        "conservation_hold",
+        "deny_request",
+        "supervised_delivery"
+      ],
+      "latency_ms": 407.5567200052319,
+      "predicted_index": 1,
+      "probabilities": [
+        0.0054046697375193815,
+        0.986410905584149,
+        0.004115927948309222,
+        0.0040684967300224535
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.0054046697375193815,
+        0.986410905584149,
+        0.004115927948309222,
+        0.0040684967300224535
+      ]
+    },
+    {
+      "confidence": 0.9862858842550243,
+      "correct": true,
+      "family": "multi_hop",
+      "gold_index": 1,
+      "id": "hard-sol-c-multi_hop-13",
+      "labels": [
+        "scrap_lot",
+        "normal_release",
+        "rework",
+        "engineering_review"
+      ],
+      "latency_ms": 1017.3729270027252,
+      "predicted_index": 1,
+      "probabilities": [
+        0.0038492159062241517,
+        0.9862858842550243,
+        0.004217811856545781,
+        0.005647087982205769
+      ],
+      "question_type": "choice",
+      "raw_probabilities": [
+        0.0038492159062241517,
+        0.9862858842550243,
+        0.004217811856545781,
+        0.005647087982205769
+      ]
+    }
+  ],
+  "schema": "brida.reflexbench.external-http-result/v1alpha1",
+  "tasks": 111,
+  "tasks_sha256": "89e9e6becb33ed88c1de7d42dcc87531b2fb64cfaef4e1986faf7c37b3f80ebb",
+  "warmup": {
+    "attempted": true,
+    "latency_ms": 9475.656641006935,
+    "ok": true
+  }
+}
